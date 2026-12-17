@@ -71,6 +71,22 @@
   .sq svg{width:20px;height:20px}
   .tpl{font-size:13px;color:#6b6b80}
   .tpl b{color:#191919}
+  @media (min-width:900px){
+    .wrap{max-width:940px;padding-top:40px}
+    .card{padding:36px 40px}
+    h1{font-size:28px}
+    .new{font-size:36px}
+    .note{font-size:15px;max-width:720px}
+    #tarifBox{padding:24px}
+    #tarifList{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    #tarifList label{margin-top:0!important;flex-direction:column;padding:18px!important}
+    #tarifList label b{font-size:17px}
+    #tarifList label s{display:block;font-size:14px;margin:2px 0 4px}
+    #tarifList label span{display:block}
+    .detgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+    .detgrid details{margin-top:14px}
+    .row{gap:16px}
+  }
 </style>
 </head>
 <body>
@@ -107,6 +123,7 @@
       </div>
 
 
+      <div id="detWrap">
       <details>
         <summary>✅ Alle Leistungen von ACE Comfort+</summary>
         <div class="dbody"><table><tr class="grp"><td colspan="2">Unfall &amp; Panne</td></tr><tr><td>Unfall- und Pannenhilfe für private Fahrzeuge bis 3,5 t (Pkw, Motorrad, Wohnmobil, Fahrrad, E-Bike, Pedelec, Scooter)</td><td class="v ace">✓</td></tr><tr><td>Beihilfe bei Unfall/Panne außerhalb Europas</td><td class="v ace">bis 200 €</td></tr><tr><td>Schutz als Fahrer/in fremder Fahrzeuge</td><td class="v ace">✓</td></tr><tr><td>Schutz bei fremden Fahrer/innen Ihres Fahrzeugs</td><td class="v ace">✓</td></tr><tr><td>Fahrradschutzbrief</td><td class="v ace">✓</td></tr><tr><td>Fahrzeugöffnung</td><td class="v ace">bis 200 €</td></tr><tr><td>Fahrzeugbergung</td><td class="v ace">✓</td></tr><tr><td>Abschleppen in Wunschwerkstatt <small style="color:#6b7280">– Umkreis bis 50 km vom Schadenort (gilt nur fürs Abschleppen)</small></td><td class="v ace">bis 50 km</td></tr><tr><td>Erweiterte Pannenhilfe / Beteiligung an Reparaturkosten</td><td class="v ace">bis 100 €</td></tr><tr class="grp"><td colspan="2">Nach Fahrzeugausfall</td></tr><tr><td>Weiter- oder Rückfahrt <small style="color:#6b7280">– ohne Kilometergrenze, schon direkt ab Wohnort</small></td><td class="v ace">✓</td></tr><tr><td>Mietwagen</td><td class="v ace">ab Haustür</td></tr><tr><td>Übernachtungskosten</td><td class="v ace">bis 5 Nächte</td></tr><tr><td>Mobilitätshilfe ab Haustür</td><td class="v ace">bis 100 €</td></tr><tr><td>Fahrzeugrücktransport</td><td class="v ace">✓</td></tr><tr><td>Gepäcktransport</td><td class="v ace">✓</td></tr><tr class="grp"><td colspan="2">Gesundheit &amp; Familie</td></tr><tr><td>Krankenrücktransport</td><td class="v ace">✓</td></tr><tr><td>Rückfahrt nach Krankenhausaufenthalt</td><td class="v ace">✓</td></tr><tr><td>Krankenbesuche</td><td class="v ace">bis 1.000 €</td></tr><tr><td>Rückholung von Kindern unter 18</td><td class="v ace">✓</td></tr><tr><td>Rückholung und Versorgung von Haustieren</td><td class="v ace">✓</td></tr><tr class="grp"><td colspan="2">Reise</td></tr><tr><td>Such-, Rettungs- und Bergungskosten</td><td class="v ace">bis 5.000 €</td></tr><tr><td>Hilfe bei Reiseabbruch</td><td class="v ace">bis 5.000 €</td></tr><tr><td>Hilfeleistungen in besonderen Notfällen</td><td class="v ace">bis 1.000 €</td></tr><tr><td>Arzneimittel- und Brillenversand ins Ausland</td><td class="v ace">✓</td></tr><tr><td>Reisedokumentenservice</td><td class="v ace">✓</td></tr><tr><td>Kreditleistung bei Strafverfolgung im Ausland</td><td class="v ace">bis 2.500 €</td></tr><tr><td>Kreditleistung bei Strafkautionen im Ausland</td><td class="v ace">bis 15.000 €</td></tr><tr class="grp"><td colspan="2">Fahrzeugschäden</td></tr><tr><td>Beihilfe bei Glasbruch, Tierbiss und Elementarschaden</td><td class="v ace">bis 75 €</td></tr><tr><td>Beihilfe bei Tierkollision</td><td class="v ace">bis 300 €</td></tr><tr class="grp"><td colspan="2">Zuhause &amp; Service</td></tr><tr><td>ACE HomeAssist Haustüröffnung</td><td class="v ace">bis 500 €</td></tr><tr><td>Beihilfe für neues Haustürschloss</td><td class="v ace">bis 100 €</td></tr><tr><td>ACE HomeAssist Wespennestentfernung</td><td class="v ace">bis 500 €</td></tr><tr><td>Kostenlose juristische Erstauskunft</td><td class="v ace">✓</td></tr><tr><td>Kostenlose Service-App</td><td class="v ace">✓</td></tr></table>
@@ -127,6 +144,8 @@
           <p class="src">Quelle: ace.de – Tarifseite ACE Classic. Es gelten die Versicherungsbedingungen des ACE.</p>
         </div>
       </details>
+
+      </div>
 
       <details>
         <summary>⚖️ ACE vs. ADAC – der Vergleich</summary>
@@ -316,6 +335,7 @@
       document.getElementById('tarif').value=t[0]+' (Neumitgliedschaft)';
       document.getElementById('preis').value=np(t[1])+' € statt '+t[1]+' € ('+pct+' % Rabatt)'}
     document.querySelectorAll('input[name=tarifWahl]').forEach(function(r){r.addEventListener('change',setT)});setT();
+    document.getElementById('detWrap').className='detgrid';
     document.getElementById('detComfort').style.display='';document.getElementById('detClassic').style.display='';
     document.getElementById('refId').value=REF;
     document.querySelector('input[name=_subject]').value='Neue ACE-Anfrage – Vermittler '+REF;
