@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Verträge hier kündigen – Freera Apply</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#14161a}h1{font-weight:500}label{display:grid;gap:6px;font-weight:600;margin:14px 0}input{font:16px system-ui;padding:11px;border:1px solid #ccc;border-radius:8px}button{background:#0b5d63;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:16px;cursor:pointer}</style></head>
+<body><p><a href="./">← Freera Apply</a></p><h1>Verträge hier kündigen</h1>
+<p>Geben Sie Ihren Lizenzschlüssel ein. Sie werden zu unserem Zahlungsdienstleister Stripe weitergeleitet und können dort Ihr Abonnement sofort kündigen („Jetzt kündigen“). Die Kündigung wird Ihnen per E-Mail bestätigt.</p>
+<form id="f"><label>Lizenzschlüssel<input id="k" required placeholder="FA-XXXX-XXXX-XXXX"></label><button type="submit">Weiter zur Kündigung</button></form>
+<p id="m" role="status"></p>
+<p>Schlüssel nicht zur Hand? Kündigen Sie formlos per E-Mail an <b>contact@freeraconsulting.com</b> mit Ihrem Namen und der E-Mail-Adresse des Kaufs.</p>
+<script>{const f=document.getElementById('f'),m=document.getElementById('m');f.addEventListener('submit',async e=>{e.preventDefault();m.textContent='Einen Moment …';try{const r=await fetch((/freeraconsulting\.com$/.test(location.hostname)?'https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api':'')+'/v1/portal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:document.getElementById('k').value.trim()})});const j=await r.json();if(j.url)location.href=j.url;else m.textContent='Schlüssel nicht gefunden. Bitte per E-Mail kündigen.'}catch(x){m.textContent='Nicht erreichbar. Bitte per E-Mail kündigen.'}})}</script>
+</body></html>
