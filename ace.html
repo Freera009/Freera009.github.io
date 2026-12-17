@@ -76,18 +76,25 @@
 <body>
 <div class="wrap">
   <div class="card">
-    <h1>ACE Comfort+ (Premium) – 1 Jahr</h1>
-    <div class="price"><span class="new">ab 20 €</span><span class="old">statt 140 €</span></div>
-    <p class="note">Aktion gültig bis Ende dieses Monats. Drehen Sie am Glücksrad – der Betrag, den Sie erdrehen, ist Ihr Preis für das erste Jahr. Danach Formular ausfüllen – wir melden uns bei Ihnen.</p>
+    <h1 id="title">ACE Comfort+ (Premium) – 1 Jahr</h1>
+    <div class="price" id="priceBox"><span class="new" id="priceNew">ab 20 €</span><span class="old">statt 140 €</span></div>
+    <p class="note" id="priceNote">Aktion gültig bis Ende dieses Monats. Drehen Sie am Glücksrad – der Betrag, den Sie erdrehen, ist Ihr Preis für das erste Jahr. Danach Formular ausfüllen – wir melden uns bei Ihnen.</p>
 
     <form action="https://formsubmit.co/contact@freeraconsulting.com" method="POST">
       <input type="hidden" name="_subject" value="Neue ACE Comfort+ Anfrage">
       <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="Tarif" value="ACE Comfort+ (Neumitgliedschaft)">
+      <input type="hidden" name="Tarif" id="tarif" value="ACE Comfort+ (Neumitgliedschaft)">
       <input type="text" name="_honey" style="display:none">
       <input type="hidden" name="Glücksrad-Preis" id="preis">
+      <input type="hidden" name="Vermittler-ID" id="refId" value="">
 
-      <div class="wheel-box">
+      <div class="wheel-box" id="tarifBox" style="display:none">
+        <h3>Wählen Sie Ihren Tarif</h3>
+        <p>40 % Rabatt im ersten Jahr – auf alle drei ACE-Tarife.</p>
+        <div id="tarifList" style="text-align:left"></div>
+      </div>
+
+      <div class="wheel-box" id="wheelBox">
         <h3>🎡 Ihr Glücksrad</h3>
         <p>Einmal drehen: 20, 30, 40, 50 oder 60 € – jeder Betrag hat die gleiche Chance.</p>
         <div class="wheel-wrap">
@@ -274,7 +281,30 @@
     <a href="https://freeraconsulting.com/privacy.html" target="_blank" rel="noopener" style="color:#9ca3af">Impressum &amp; Datenschutz</a></p>
 </div>
 <script>
-  (function(){
+  // Vermittler-Links: ace.html?ref=ID  -> fester Rabatt statt Glücksrad, ID kommt mit der Anfrage
+  var REFS={'MAR-4821':{rabatt:40}};
+  var REF=null;(function(){var q=(new URLSearchParams(location.search).get('ref')||'').toUpperCase();
+    if(!q){try{q=localStorage.getItem('aceRef')||''}catch(e){}}
+    if(REFS[q]){REF=q;try{localStorage.setItem('aceRef',q)}catch(e){}}})();
+  if(REF){
+    var pct=REFS[REF].rabatt,T=[['ACE Classic',82,'Unfall- und Pannenhilfe europaweit, Familie inklusive · Mietwagen ab 50 km vom Wohnort · 3 Übernachtungen'],['ACE Comfort',105,'Alles aus Classic + Abschleppen in Wunschwerkstatt bis 30 km · Mietwagen ab 30 km vom Wohnort · Beihilfe weltweit bis 200 €'],['ACE Comfort+',140,'Alles aus Comfort + Wunschwerkstatt bis 50 km · Mietwagen ab Haustür · 5 Übernachtungen · HomeAssist Haustüröffnung bis 500 €']];
+    function np(r){return Math.round(r*(100-pct)/100)}
+    document.getElementById('title').textContent='ACE-Mitgliedschaft – '+pct+' % Rabatt im 1. Jahr';
+    document.getElementById('priceNew').textContent='ab '+np(82)+' €';
+    document.querySelector('#priceBox .old').textContent='statt 82 €';
+    document.getElementById('priceNote').textContent='Exklusives Angebot: '+pct+' % Rabatt auf das erste Jahr – für ACE Classic, ACE Comfort und ACE Comfort+. Tarif wählen, Formular ausfüllen – wir melden uns bei Ihnen.';
+    document.getElementById('wheelBox').style.display='none';
+    document.getElementById('tarifBox').style.display='block';
+    var h='';T.forEach(function(t,i){h+='<label style="display:flex;gap:10px;align-items:flex-start;border:1px solid #d1d5db;border-radius:10px;padding:12px;margin-top:10px;cursor:pointer;font-weight:400"><input type="radio" name="tarifWahl" value="'+i+'" required style="width:auto;margin-top:3px"'+(i==2?' checked':'')+'><span><b>'+t[0]+' – '+np(t[1])+' €</b> <s style="color:#9ca3af">'+t[1]+' €</s><br><small style="color:#6b7280">'+t[2]+'</small></span></label>'});
+    document.getElementById('tarifList').innerHTML=h;
+    function setT(){var i=+document.querySelector('input[name=tarifWahl]:checked').value,t=T[i];
+      document.getElementById('tarif').value=t[0]+' (Neumitgliedschaft)';
+      document.getElementById('preis').value=np(t[1])+' € statt '+t[1]+' € ('+pct+' % Rabatt)'}
+    document.querySelectorAll('input[name=tarifWahl]').forEach(function(r){r.addEventListener('change',setT)});setT();
+    document.getElementById('refId').value=REF;
+    document.querySelector('input[name=_subject]').value='Neue ACE-Anfrage – Vermittler '+REF;
+  }
+  if(!REF)(function(){
     var vals=[20,30,40,50,60],cols=['#047857','#f59e0b','#2563eb','#db2777','#7c3aed'],w=document.getElementById('wheel'),n=vals.length,seg=360/n,svg='';
     for(var i=0;i<n;i++){var a0=(i*seg-90)*Math.PI/180,a1=((i+1)*seg-90)*Math.PI/180,r=125;
       svg+='<path d="M0 0 L'+(r*Math.cos(a0))+' '+(r*Math.sin(a0))+' A'+r+' '+r+' 0 0 1 '+(r*Math.cos(a1))+' '+(r*Math.sin(a1))+' Z" fill="'+cols[i]+'" stroke="#fff" stroke-width="3"/>';
