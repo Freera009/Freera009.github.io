@@ -287,7 +287,7 @@
     if(!q){try{q=localStorage.getItem('aceRef')||''}catch(e){}}
     if(REFS[q]){REF=q;try{localStorage.setItem('aceRef',q)}catch(e){}}})();
   if(REF){
-    var pct=REFS[REF].rabatt,T=[['ACE Classic',82,'Unfall- und Pannenhilfe europaweit, Familie inklusive · Mietwagen ab 50 km vom Wohnort · 3 Übernachtungen'],['ACE Comfort',105,'Alles aus Classic + Abschleppen in Wunschwerkstatt bis 30 km · Mietwagen ab 30 km vom Wohnort · Beihilfe weltweit bis 200 €'],['ACE Comfort+',140,'Alles aus Comfort + Wunschwerkstatt bis 50 km · Mietwagen ab Haustür · 5 Übernachtungen · HomeAssist Haustüröffnung bis 500 €']];
+    var pct=REFS[REF].rabatt,T=[['ACE Comfort+',140,'Alles aus Comfort + Wunschwerkstatt bis 50 km · Mietwagen ab Haustür · 5 Übernachtungen · HomeAssist Haustüröffnung bis 500 €'],['ACE Comfort',105,'Alles aus Classic + Abschleppen in Wunschwerkstatt bis 30 km · Mietwagen ab 30 km vom Wohnort · Beihilfe weltweit bis 200 €'],['ACE Classic',82,'Unfall- und Pannenhilfe europaweit, Familie inklusive · Mietwagen ab 50 km vom Wohnort · 3 Übernachtungen']];
     function np(r){return Math.round(r*(100-pct)/100)}
     document.getElementById('title').textContent='ACE-Mitgliedschaft – '+pct+' % Rabatt im 1. Jahr';
     document.getElementById('priceNew').textContent='ab '+np(82)+' €';
@@ -295,7 +295,7 @@
     document.getElementById('priceNote').textContent='Exklusives Angebot: '+pct+' % Rabatt auf das erste Jahr – für ACE Classic, ACE Comfort und ACE Comfort+. Tarif wählen, Formular ausfüllen – wir melden uns bei Ihnen.';
     document.getElementById('wheelBox').style.display='none';
     document.getElementById('tarifBox').style.display='block';
-    var h='';T.forEach(function(t,i){h+='<label style="display:flex;gap:10px;align-items:flex-start;border:1px solid #d1d5db;border-radius:10px;padding:12px;margin-top:10px;cursor:pointer;font-weight:400"><input type="radio" name="tarifWahl" value="'+i+'" required style="width:auto;margin-top:3px"'+(i==2?' checked':'')+'><span><b>'+t[0]+' – '+np(t[1])+' €</b> <s style="color:#9ca3af">'+t[1]+' €</s><br><small style="color:#6b7280">'+t[2]+'</small></span></label>'});
+    var h='';T.forEach(function(t,i){h+='<label style="display:flex;gap:10px;align-items:flex-start;border:1px solid #d1d5db;border-radius:10px;padding:12px;margin-top:10px;cursor:pointer;font-weight:400"><input type="radio" name="tarifWahl" value="'+i+'" required style="width:auto;margin-top:3px"'+(i==0?' checked':'')+'><span><b>'+t[0]+' – '+np(t[1])+' €</b> <s style="color:#9ca3af">'+t[1]+' €</s><br><small style="color:#6b7280">'+t[2]+'</small></span></label>'});
     document.getElementById('tarifList').innerHTML=h;
     function setT(){var i=+document.querySelector('input[name=tarifWahl]:checked').value,t=T[i];
       document.getElementById('tarif').value=t[0]+' (Neumitgliedschaft)';
