@@ -12,6 +12,31 @@ h1{font-weight:500;margin-bottom:6px}h2{font-weight:500;font-size:20px;margin-to
 ol li{margin:6px 0}.muted{color:#5b6168;font-size:15px}
 nav a{margin-right:14px;color:#0b5d63;font-size:15px}</style></head>
 <body>
+<div id="mobil" hidden style="background:#fff7e8;border-bottom:1px solid #f0d9a8;padding:14px 18px;font-size:15px;line-height:1.5;color:#14161a">
+<b>Sie sind am Handy?</b> Freera Apply läuft auf Ihrem Computer (Mac oder Windows). Kaufen können Sie auch hier am Handy – den Download-Link schicken wir Ihnen per E-Mail.
+<form id="mobilForm" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+<input id="mobilMail" type="email" required placeholder="Ihre E-Mail-Adresse" autocomplete="email" style="flex:1;min-width:200px;padding:11px 12px;border:1px solid #c9ced3;border-radius:8px;font-size:16px">
+<button type="submit" style="background:#0b5d63;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:16px;font-weight:600">Link senden</button>
+</form>
+<div id="mobilMsg" style="margin-top:8px;font-size:14px"></div>
+</div>
+<script>
+{
+  const mobil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent) && innerWidth < 1100);
+  const box = document.getElementById('mobil');
+  if (mobil) box.hidden = false;
+  document.getElementById('mobilForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = document.getElementById('mobilMsg'), email = document.getElementById('mobilMail').value.trim();
+    msg.textContent = 'Wird gesendet …';
+    try {
+      const r = await fetch('https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api/v1/download-link', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });
+      msg.textContent = r.ok ? 'Gesendet. Öffnen Sie die E-Mail später auf Ihrem Computer.' : 'Bitte prüfen Sie die E-Mail-Adresse.';
+    } catch { msg.textContent = 'Senden hat nicht geklappt. Schreiben Sie uns: contact@freeraconsulting.com'; }
+  });
+}
+</script>
+
 <nav><a href="index.html">← Freera Apply</a><a href="agb.html">AGB</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></nav>
 <h1>Freera Apply herunterladen</h1>
 <p class="muted">Version 0.4 · Ihre Daten bleiben auf Ihrem Computer. Zum Starten brauchen Sie einen Lizenzschlüssel aus Ihrem Abo.</p>

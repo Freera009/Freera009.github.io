@@ -31,6 +31,31 @@ nav .w{display:flex;justify-content:space-between;align-items:center;gap:16px;mi
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav ul a{color:var(--ink);text-decoration:none;font-size:15px}
 </style>
+<div id="mobil" hidden style="background:#fff7e8;border-bottom:1px solid #f0d9a8;padding:14px 18px;font-size:15px;line-height:1.5;color:#14161a">
+<b>Sie sind am Handy?</b> Freera Apply läuft auf Ihrem Computer (Mac oder Windows). Kaufen können Sie auch hier am Handy – den Download-Link schicken wir Ihnen per E-Mail.
+<form id="mobilForm" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+<input id="mobilMail" type="email" required placeholder="Ihre E-Mail-Adresse" autocomplete="email" style="flex:1;min-width:200px;padding:11px 12px;border:1px solid #c9ced3;border-radius:8px;font-size:16px">
+<button type="submit" style="background:#0b5d63;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:16px;font-weight:600">Link senden</button>
+</form>
+<div id="mobilMsg" style="margin-top:8px;font-size:14px"></div>
+</div>
+<script>
+{
+  const mobil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent) && innerWidth < 1100);
+  const box = document.getElementById('mobil');
+  if (mobil) box.hidden = false;
+  document.getElementById('mobilForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = document.getElementById('mobilMsg'), email = document.getElementById('mobilMail').value.trim();
+    msg.textContent = 'Wird gesendet …';
+    try {
+      const r = await fetch('https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api/v1/download-link', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });
+      msg.textContent = r.ok ? 'Gesendet. Öffnen Sie die E-Mail später auf Ihrem Computer.' : 'Bitte prüfen Sie die E-Mail-Adresse.';
+    } catch { msg.textContent = 'Senden hat nicht geklappt. Schreiben Sie uns: contact@freeraconsulting.com'; }
+  });
+}
+</script>
+
 <nav><div class="w"><a class="logo" href="#">Freera <span>Apply</span></a>
 <ul><li><a href="#so">So funktioniert's</a></li><li><a href="#preise">Preise</a></li><li><a href="#faq">Fragen</a></li><li><a href="#warteliste">Beta</a></li></ul></div></nav>
 
