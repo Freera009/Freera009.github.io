@@ -1,9 +1,81 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Verträge hier kündigen – Freera Apply</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#14161a}h1{font-weight:500}label{display:grid;gap:6px;font-weight:600;margin:14px 0}input{font:16px system-ui;padding:11px;border:1px solid #ccc;border-radius:8px}button{background:#0b5d63;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:16px;cursor:pointer}</style></head>
-<body><p><a href="./">← Freera Apply</a></p><h1>Verträge hier kündigen</h1>
-<p>Geben Sie Ihren Lizenzschlüssel ein. Sie werden zu unserem Zahlungsdienstleister Stripe weitergeleitet und können dort Ihr Abonnement sofort kündigen („Jetzt kündigen“). Die Kündigung wird Ihnen per E-Mail bestätigt.</p>
-<form id="f"><label>Lizenzschlüssel<input id="k" required placeholder="FA-XXXX-XXXX-XXXX"></label><button type="submit">Weiter zur Kündigung</button></form>
-<p id="m" role="status"></p>
-<p>Schlüssel nicht zur Hand? Kündigen Sie formlos per E-Mail an <b>contact@freeraconsulting.com</b> mit Ihrem Namen und der E-Mail-Adresse des Kaufs.</p>
-<script>{const f=document.getElementById('f'),m=document.getElementById('m');f.addEventListener('submit',async e=>{e.preventDefault();m.textContent='Einen Moment …';try{const r=await fetch((/freeraconsulting\.com$/.test(location.hostname)?'https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api':'')+'/v1/portal',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:document.getElementById('k').value.trim()})});const j=await r.json();if(j.url)location.href=j.url;else m.textContent='Schlüssel nicht gefunden. Bitte per E-Mail kündigen.'}catch(x){m.textContent='Nicht erreichbar. Bitte per E-Mail kündigen.'}})}</script>
-</body></html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verträge hier kündigen – Freera Apply</title>
+<style>
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#14161a}
+h1{font-weight:600;font-size:26px}a{color:#0b5d63}
+label{display:grid;gap:6px;font-weight:600;margin:16px 0}label small{font-weight:400;color:#5a6068}
+fieldset{border:1px solid #d5dadd;border-radius:10px;padding:10px 16px;margin:16px 0}legend{font-weight:600;padding:0 6px}
+fieldset label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0}fieldset label.grund{display:grid;font-weight:600}[hidden]{display:none!important}
+input[type=text],input[type=email],textarea{font:16px system-ui;padding:11px;border:1px solid #b9c0c4;border-radius:8px}
+input:focus,textarea:focus{outline:3px solid #9fd3d6;border-color:#0b5d63}
+button{background:#0b5d63;color:#fff;border:0;border-radius:8px;padding:13px 20px;font-size:17px;font-weight:600;cursor:pointer}
+button[disabled]{opacity:.6;cursor:wait}.err{color:#b42318}
+.ok{background:#eef8f2;border:1px solid #9fd8b5;border-radius:10px;padding:16px 18px}
+.ok dt{font-weight:600}.ok dd{margin:0 0 8px}.note{color:#5a6068;font-size:14px}
+</style>
+</head>
+<body>
+<p><a href="./">← Freera Apply</a></p>
+<h1>Verträge hier kündigen</h1>
+<div id="step1">
+<p>Hier können Sie Ihr Abonnement von Freera Apply kündigen, ohne sich anzumelden.</p>
+<form id="f" novalidate>
+ <fieldset><legend>Art der Kündigung</legend>
+  <label><input type="radio" name="art" value="ordentlich" checked> Ordentliche Kündigung zum nächstmöglichen Zeitpunkt (Ende des laufenden Abrechnungsmonats)</label>
+  <label><input type="radio" name="art" value="ausserordentlich"> Außerordentliche Kündigung aus wichtigem Grund</label>
+  <label id="grundWrap" class="grund" hidden>Grund (freiwillig)<textarea id="grund" rows="3" maxlength="1000"></textarea></label>
+ </fieldset>
+ <label>Ihr Name<input type="text" id="name" autocomplete="name" required maxlength="120"></label>
+ <label>Welchen Vertrag möchten Sie kündigen?<small>Lizenzschlüssel (FA-…) oder bestelltes Paket. Ohne Angabe ordnen wir den Vertrag über Ihre E-Mail-Adresse zu.</small><input type="text" id="vertrag" maxlength="200" placeholder="z. B. FA-XXXX-XXXX-XXXX-XXXX"></label>
+ <label>E-Mail-Adresse für die Bestätigung<small>Am besten die E-Mail-Adresse, mit der Sie bestellt haben.</small><input type="email" id="email" autocomplete="email" required maxlength="200"></label>
+ <p id="err" class="err" role="alert"></p>
+ <button id="go" type="submit">jetzt kündigen</button>
+</form>
+<p class="note">Sie können auch per E-Mail an contact@freeraconsulting.com kündigen.</p>
+</div>
+<div id="step2" hidden>
+ <div class="ok" role="status">
+  <h2 style="margin-top:0">Ihre Kündigung ist bei uns eingegangen.</h2>
+  <dl>
+   <dt>Eingang</dt><dd id="r_eingang"></dd>
+   <dt>Vorgangsnummer</dt><dd id="r_id"></dd>
+   <dt>Inhalt</dt><dd id="r_inhalt"></dd>
+   <dt>Vertragsende</dt><dd id="r_ergebnis"></dd>
+  </dl>
+ </div>
+ <p class="note" id="r_mail"></p>
+ <p class="note">Bitte speichern oder drucken Sie diese Seite für Ihre Unterlagen. <a href="#" onclick="print();return false">Seite drucken</a></p>
+</div>
+<script>
+{
+  const API = (/freeraconsulting\.com$/.test(location.hostname) ? 'https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api' : '');
+  const $ = id => document.getElementById(id);
+  document.querySelectorAll('input[name=art]').forEach(r => r.addEventListener('change', () => { $('grundWrap').hidden = document.querySelector('input[name=art]:checked').value !== 'ausserordentlich'; }));
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault(); $('err').textContent = '';
+    const name = $('name').value.trim(), email = $('email').value.trim(), vertrag = $('vertrag').value.trim();
+    const kuendigungsart = document.querySelector('input[name=art]:checked').value, grund = $('grund').value.trim();
+    if (!name) return $('err').textContent = 'Bitte geben Sie Ihren Namen an.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return $('err').textContent = 'Bitte geben Sie eine gültige E-Mail-Adresse an.';
+    $('go').disabled = true; $('go').textContent = 'Wird gesendet …';
+    try {
+      const r = await fetch(API + '/v1/erklaerung', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ art: 'kuendigung', kuendigungsart, grund, name, email, vertrag }) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Fehler');
+      $('r_eingang').textContent = j.eingangText; $('r_id').textContent = j.id;
+      $('r_inhalt').textContent = `${j.details} · Name: ${j.name} · E-Mail: ${j.email} · Vertrag: ${j.vertrag || '(über E-Mail zugeordnet)'}`;
+      $('r_ergebnis').textContent = j.ergebnis;
+      $('r_mail').textContent = j.mail === 'gesendet' ? `Eine Bestätigung mit diesen Angaben haben wir an ${j.email} gesendet.` : `Eine Bestätigung per E-Mail an ${j.email} folgt.`;
+      $('step1').hidden = true; $('step2').hidden = false; scrollTo(0, 0);
+    } catch (x) {
+      $('err').textContent = 'Ihre Kündigung konnte gerade nicht übermittelt werden. Bitte versuchen Sie es erneut oder kündigen Sie per E-Mail an contact@freeraconsulting.com.';
+      $('go').disabled = false; $('go').textContent = 'jetzt kündigen';
+    }
+  });
+}
+</script>
+</body>
+</html>

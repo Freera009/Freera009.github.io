@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertrag widerrufen – Freera Apply</title>
+<style>
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#14161a}
+h1{font-weight:600;font-size:26px}a{color:#0b5d63}
+label{display:grid;gap:6px;font-weight:600;margin:16px 0}label small{font-weight:400;color:#5a6068}
+input,textarea{font:16px system-ui;padding:11px;border:1px solid #b9c0c4;border-radius:8px}
+input:focus,textarea:focus{outline:3px solid #9fd3d6;border-color:#0b5d63}
+button{background:#0b5d63;color:#fff;border:0;border-radius:8px;padding:13px 20px;font-size:17px;font-weight:600;cursor:pointer}
+button[disabled]{opacity:.6;cursor:wait}.err{color:#b42318}
+.ok{background:#eef8f2;border:1px solid #9fd8b5;border-radius:10px;padding:16px 18px}
+.ok dt{font-weight:600}.ok dd{margin:0 0 8px}.note{color:#5a6068;font-size:14px}
+</style>
+</head>
+<body>
+<p><a href="./">← Freera Apply</a></p>
+<h1>Vertrag widerrufen</h1>
+<div id="step1">
+<p>Hier können Sie Ihren Vertrag über Freera Apply innerhalb der Widerrufsfrist von 14 Tagen widerrufen, ohne sich anzumelden und ohne Angabe von Gründen. Einzelheiten finden Sie in der <a href="widerruf.html">Widerrufsbelehrung</a>.</p>
+<form id="f" novalidate>
+ <label>Ihr Name<input id="name" autocomplete="name" required maxlength="120"></label>
+ <label>Welchen Vertrag möchten Sie widerrufen?<small>Lizenzschlüssel (FA-…) oder Datum der Bestellung bzw. bestelltes Paket</small><input id="vertrag" maxlength="200" placeholder="z. B. FA-XXXX-XXXX-XXXX-XXXX oder „Pro, bestellt am 18.12.2026“"></label>
+ <label>E-Mail-Adresse für die Eingangsbestätigung<small>Am besten die E-Mail-Adresse, mit der Sie bestellt haben.</small><input id="email" type="email" autocomplete="email" required maxlength="200"></label>
+ <p id="err" class="err" role="alert"></p>
+ <button id="go" type="submit">Widerruf bestätigen</button>
+</form>
+<p class="note">Sie können auch weiterhin per E-Mail an contact@freeraconsulting.com oder per Brief an Freera UG (haftungsbeschränkt), Im Beckerfelde 8, 45475 Mülheim an der Ruhr widerrufen.</p>
+</div>
+<div id="step2" hidden>
+ <div class="ok" role="status">
+  <h2 style="margin-top:0">Ihr Widerruf ist bei uns eingegangen.</h2>
+  <dl>
+   <dt>Eingang</dt><dd id="r_eingang"></dd>
+   <dt>Vorgangsnummer</dt><dd id="r_id"></dd>
+   <dt>Inhalt</dt><dd id="r_inhalt"></dd>
+   <dt>Wie geht es weiter?</dt><dd id="r_ergebnis"></dd>
+  </dl>
+ </div>
+ <p class="note" id="r_mail"></p>
+ <p class="note">Bitte speichern oder drucken Sie diese Seite für Ihre Unterlagen. <a href="#" onclick="print();return false">Seite drucken</a></p>
+</div>
+<script>
+{
+  const API = (/freeraconsulting\.com$/.test(location.hostname) ? 'https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api' : '');
+  const $ = id => document.getElementById(id);
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault(); $('err').textContent = '';
+    const name = $('name').value.trim(), email = $('email').value.trim(), vertrag = $('vertrag').value.trim();
+    if (!name) return $('err').textContent = 'Bitte geben Sie Ihren Namen an.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return $('err').textContent = 'Bitte geben Sie eine gültige E-Mail-Adresse an.';
+    $('go').disabled = true; $('go').textContent = 'Wird gesendet …';
+    try {
+      const r = await fetch(API + '/v1/erklaerung', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ art: 'widerruf', name, email, vertrag }) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Fehler');
+      $('r_eingang').textContent = j.eingangText; $('r_id').textContent = j.id;
+      $('r_inhalt').textContent = `${j.details} · Name: ${j.name} · E-Mail: ${j.email} · Vertrag: ${j.vertrag || '(keine Angabe)'}`;
+      $('r_ergebnis').textContent = j.ergebnis;
+      $('r_mail').textContent = j.mail === 'gesendet' ? `Eine Bestätigung mit diesen Angaben haben wir an ${j.email} gesendet.` : `Eine Bestätigung per E-Mail an ${j.email} folgt.`;
+      $('step1').hidden = true; $('step2').hidden = false; scrollTo(0, 0);
+    } catch (x) {
+      $('err').textContent = 'Ihr Widerruf konnte gerade nicht übermittelt werden. Bitte versuchen Sie es erneut oder senden Sie ihn per E-Mail an contact@freeraconsulting.com.';
+      $('go').disabled = false; $('go').textContent = 'Widerruf bestätigen';
+    }
+  });
+}
+</script>
+</body>
+</html>
