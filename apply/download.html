@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freera Apply herunterladen</title>
+<meta name="description" content="Freera Apply für Mac und Windows herunterladen, mit Installationsanleitung.">
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:720px;margin:50px auto;padding:0 20px;color:#14161a}
+h1{font-weight:500;margin-bottom:6px}h2{font-weight:500;font-size:20px;margin-top:34px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.btn{display:inline-block;background:#0b5d63;color:#fff;text-decoration:none;border-radius:8px;padding:13px 20px;font-size:16px}
+.btn.alt{background:#fff;color:#0b5d63;border:1px solid #0b5d63}
+.btn small{display:block;font-size:13px;opacity:.85}
+.rec{outline:3px solid #e8a33a;outline-offset:2px}
+ol li{margin:6px 0}.muted{color:#5b6168;font-size:15px}
+nav a{margin-right:14px;color:#0b5d63;font-size:15px}</style></head>
+<body>
+<nav><a href="index.html">← Freera Apply</a><a href="agb.html">AGB</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></nav>
+<h1>Freera Apply herunterladen</h1>
+<p class="muted">Version 0.4 · Ihre Daten bleiben auf Ihrem Computer. Zum Starten brauchen Sie einen Lizenzschlüssel aus Ihrem Abo.</p>
+<div class="btns">
+<a class="btn" id="mac" href="https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api/download/mac">Mac (Apple-Chip M1–M5)<small>macOS 12 oder neuer</small></a>
+<a class="btn alt" id="intel" href="https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api/download/mac-intel">Mac (Intel-Prozessor)<small>ältere Macs bis 2020</small></a>
+<a class="btn" id="win" href="https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api/download/windows">Windows 10/11<small>64 Bit</small></a>
+</div>
+<p class="muted">Welcher Mac? Apple-Menü (oben links) → „Über diesen Mac“: Steht dort „Chip Apple M…“, nehmen Sie den ersten Button, steht dort „Prozessor Intel“, den zweiten.</p>
+
+<h2>Installation auf dem Mac</h2>
+<ol>
+<li>Öffnen Sie die heruntergeladene Datei <b>Freera-Apply-mac-….dmg</b> und ziehen Sie „Freera Apply“ in den Ordner „Programme“.</li>
+<li>Öffnen Sie Freera Apply aus dem Ordner „Programme“. Beim ersten Start meldet macOS, dass der Entwickler nicht überprüft werden konnte. Klicken Sie auf „Fertig“ bzw. „OK“.</li>
+<li>Öffnen Sie <b>Systemeinstellungen → Datenschutz &amp; Sicherheit</b>, scrollen Sie nach unten und klicken Sie bei „Freera Apply“ auf <b>„Trotzdem öffnen“</b>. Bestätigen Sie mit Ihrem Mac-Passwort. Danach startet das Programm normal.</li>
+</ol>
+
+<h2>Installation unter Windows</h2>
+<ol>
+<li>Starten Sie die heruntergeladene Datei <b>Freera-Apply-Windows-Setup.exe</b>.</li>
+<li>Falls Windows „Der Computer wurde durch Windows geschützt“ anzeigt: Klicken Sie auf <b>„Weitere Informationen“</b> und dann auf <b>„Trotzdem ausführen“</b>.</li>
+<li>Folgen Sie dem Installationsassistenten. Freera Apply erscheint danach im Startmenü und auf dem Desktop.</li>
+</ol>
+
+<h2>Nach der Installation</h2>
+<ol>
+<li>Fügen Sie Ihren Lizenzschlüssel unter „Lizenz“ ein. Sie finden ihn auf der Bestätigungsseite nach dem Kauf.</li>
+<li>Neue Versionen zeigt das Programm beim Start automatisch an.</li>
+</ol>
+<p class="muted">Die Hinweise beim ersten Start erscheinen, weil das Programm (noch) nicht bei Apple bzw. Microsoft signiert ist. Fragen? <b>contact@freeraconsulting.com</b> · Freera UG (haftungsbeschränkt), Im Beckerfelde 8, 45475 Mülheim an der Ruhr</p>
+<script>
+{
+  // Passenden Button hervorheben
+  const ua = navigator.userAgent;
+  const el = /Windows/.test(ua) ? 'win' : /Mac/.test(ua) ? 'mac' : '';
+  if (el) document.getElementById(el).classList.add('rec');
+}
+</script>
+</body></html>
