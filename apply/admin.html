@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#16262f"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Freera Apply – Admin</title>
+<style>
+:root{--navy:#16262f;--org:#ff5a1f;--mute:#55606b;--rule:#e6e9ec}
+body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;color:#0f1720;background:#f4f6f7}
+header{background:var(--navy);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ff5a1f,#e5341b);display:grid;place-items:center;font-style:normal;font-weight:800}
+header b{font-size:17px}header nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+header nav button{background:transparent;border:1px solid #2d4352;color:#cfdbe3;border-radius:999px;padding:6px 14px;cursor:pointer;font:600 14px Inter,system-ui,sans-serif}
+header nav button.on{background:var(--org);border-color:var(--org);color:#fff}
+main{max-width:1200px;margin:0 auto;padding:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.k{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:16px}.k b{display:block;font-size:28px;line-height:1.1}.k span{color:var(--mute);font-size:13px}.k.o{background:var(--navy);color:#fff}.k.o b{color:var(--org)}.k.o span{color:#a9bccb}
+.card{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:16px;margin-bottom:16px;overflow:auto}
+h2{font-size:17px;margin:0 0 10px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eef1f3;white-space:nowrap}th{color:var(--mute);font-weight:600;font-size:12.5px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}.ok{background:#e6f6ec;color:#16794a}.no{background:#fdecea;color:#b42318}.wait{background:#fff6e5;color:#8a5a00}
+button.s{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:4px 11px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}button.s.p{background:var(--org);border-color:var(--org);color:#fff}
+a{color:var(--navy)}input{padding:10px 12px;border:1.5px solid #d6dbe0;border-radius:10px;font:15px Inter,system-ui,sans-serif;width:100%;box-sizing:border-box}
+.login{max-width:420px;margin:80px auto}.mute{color:var(--mute);font-size:13.5px}.bar{height:6px;background:#eef1f3;border-radius:3px;min-width:70px}.bar i{display:block;height:6px;background:var(--org);border-radius:3px}
+#q{max-width:320px;margin-bottom:10px}
+</style></head>
+<body>
+<header><i>F</i><b>Freera Apply · Admin</b><nav id="nav" hidden></nav></header>
+<main id="app"></main>
+<script>
+{
+const API = 'https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api';
+const STRIPE = 'https://dashboard.stripe.com/acct_1UnnfHFN4wW6yocL';
+const SB = 'https://supabase.com/dashboard/project/zsmtyajbbyqnximmsrzn';
+const app = document.getElementById('app'), nav = document.getElementById('nav');
+const eur = c => (c / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+const dt = v => v ? new Date(v).toLocaleDateString('de-DE') : '–';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PLAN = { start: 'Start', pro: 'Pro', premium: 'Premium' };
+let tok = ''; try { tok = localStorage.getItem('fa-admin') || ''; } catch (e) {}
+const h = location.hash.match(/t=([^&]+)/); if (h) { tok = decodeURIComponent(h[1]); try { localStorage.setItem('fa-admin', tok); } catch (e) {} history.replaceState(null, '', location.pathname); }
+let data = null, tab = 'overview';
+
+function login(msg) {
+  nav.hidden = true;
+  app.innerHTML = '<div class="login card"><h2>Admin-ə giriş</h2><p class="mute">E-poçtunuza 12 saatlıq giriş linki göndərəcəyik. Şifrə yoxdur.</p><form id="lf"><input id="le" type="email" required value="contact@freeraconsulting.com"><p><button class="s p" style="padding:9px 18px">Link göndər</button></p><p class="mute" id="lm">' + (msg || '') + '</p></form></div>';
+  document.getElementById('lf').onsubmit = async e => { e.preventDefault(); await fetch(API + '/v1/admin/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: document.getElementById('le').value }) }); document.getElementById('lm').textContent = 'Göndərildi. E-poçtunuzu yoxlayın (bir neçə dəqiqə çəkə bilər).'; };
+}
+async function load() {
+  if (!tok) return login();
+  app.innerHTML = '<p class="mute">Yüklənir …</p>';
+  const r = await fetch(API + '/v1/admin/data', { headers: { 'x-admin-token': tok } });
+  if (r.status === 403) { try { localStorage.removeItem('fa-admin'); } catch (e) {} tok = ''; return login('Linkin vaxtı bitib, yenisini istəyin.'); }
+  data = await r.json(); render();
+}
+async function act(b) {
+  const r = await fetch(API + '/v1/admin/action', { method: 'POST', headers: { 'content-type': 'application/json', 'x-admin-token': tok }, body: JSON.stringify(b) });
+  if (!r.ok) alert('Alınmadı'); await load();
+}
+function render() {
+  nav.hidden = false;
+  const T = [['overview', 'İcmal'], ['customers', 'Müştərilər'], ['partners', 'Partnyorlar' + (data.summary.partners_pending ? ' (' + data.summary.partners_pending + ')' : '')], ['legal', 'Widerruf / Kündigung'], ['links', 'Keçidlər']];
+  nav.innerHTML = T.map(([k, l]) => '<button data-t="' + k + '" class="' + (tab === k ? 'on' : '') + '">' + l + '</button>').join('') + '<button id="out">Çıxış</button>';
+  nav.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
+  document.getElementById('out').onclick = () => { try { localStorage.removeItem('fa-admin'); } catch (e) {} tok = ''; login(); };
+  const s = data.summary;
+  if (tab === 'overview') {
+    app.innerHTML = '<div class="kpis">' +
+      '<div class="k o"><b>' + eur(s.mrr_cents) + '</b><span>Aylıq gəlir (aktiv abunələr, ƏDV daxil)</span></div>' +
+      '<div class="k"><b>' + s.active + '</b><span>Aktiv müştəri · Start ' + (s.byPlan.start || 0) + ' · Pro ' + (s.byPlan.pro || 0) + ' · Premium ' + (s.byPlan.premium || 0) + '</span></div>' +
+      '<div class="k"><b>' + s.new30 + '</b><span>Son 30 gündə yeni</span></div>' +
+      '<div class="k"><b>' + s.activated + ' / ' + s.total + '</b><span>Proqramı aktivləşdirən / cəmi alan</span></div>' +
+      '<div class="k"><b>' + s.inactive + '</b><span>Ləğv olunmuş / bitmiş</span></div>' +
+      '<div class="k"><b>' + s.applications_month + '</b><span>Bu ay müraciət (təxmini, ' + s.ai_calls_month + ' AI sorğusu)</span></div>' +
+      '<div class="k"><b>' + eur(s.commissions_open_cents) + '</b><span>Ödənilməmiş partnyor komissiyası</span></div></div>' +
+      '<div class="card"><h2>Son müştərilər</h2>' + custTable(data.customers.slice(0, 8)) + '</div>' +
+      '<p class="mute">Ödənişlər, qaytarmalar və hesab-fakturalar: <a href="' + STRIPE + '/payments" target="_blank">Stripe → Payments</a> · <a href="' + STRIPE + '/subscriptions" target="_blank">Subscriptions</a>. Telefonda: Stripe tətbiqi (iOS/Android) hər ödənişdə bildiriş göndərir.</p>';
+  }
+  if (tab === 'customers') {
+    app.innerHTML = '<div class="card"><h2>Müştərilər (' + data.customers.length + ')</h2><input id="q" placeholder="Axtar: e-poçt, açar, paket …">' + '<div id="ct">' + custTable(data.customers) + '</div></div>';
+    document.getElementById('q').oninput = e => { const v = e.target.value.toLowerCase(); document.getElementById('ct').innerHTML = custTable(data.customers.filter(c => JSON.stringify(c).toLowerCase().includes(v))); bind(); };
+  }
+  if (tab === 'partners') {
+    app.innerHTML = '<div class="card"><h2>Partnyorlar</h2><table><tr><th>Kod</th><th>Ad / e-poçt</th><th>Kanal</th><th>Status</th><th>Müştəri</th><th>Qazanıb</th><th>Ödənilməyib</th><th></th></tr>' +
+      data.partners.map(p => '<tr><td><b>' + esc(p.code) + '</b></td><td>' + esc(p.name) + '<br><span class="mute">' + esc(p.email) + '</span></td><td style="white-space:normal;max-width:260px">' + esc(p.channel || '') + '</td><td>' + (p.active ? '<span class="pill ok">aktiv</span>' : '<span class="pill wait">gözləyir</span>') + '</td><td>' + p.customers + '</td><td>' + eur(p.earned_cents) + '</td><td>' + eur(p.open_cents) + '</td><td>' +
+        (p.active ? '<button class="s" data-a="off" data-c="' + esc(p.code) + '">Dayandır</button>' : '<button class="s p" data-a="on" data-c="' + esc(p.code) + '">Təsdiqlə</button>') +
+        (p.open_cents ? ' <button class="s" data-a="paid" data-c="' + esc(p.code) + '">Ödədim</button>' : '') + '</td></tr>').join('') + '</table>' +
+      (data.partners.length ? '' : '<p class="mute">Hələ müraciət yoxdur. Partnyor səhifəsi: <a href="partner.html" target="_blank">freeraconsulting.com/apply/partner.html</a></p>') +
+      '<p class="mute">"Ödədim" – komissiyanı bank köçürməsi ilə ödədikdən sonra basın; açıq məbləğ sıfırlanır.</p></div>';
+  }
+  if (tab === 'legal') {
+    app.innerHTML = '<div class="card"><h2>Widerruf və Kündigung (son 50)</h2><table><tr><th>Tarix</th><th>Növ</th><th>Ad / e-poçt</th><th>Müqavilə</th><th>Nəticə</th></tr>' +
+      data.erklaerungen.map(e => '<tr><td>' + new Date(e.eingang).toLocaleString('de-DE') + '</td><td>' + (e.art === 'widerruf' ? 'Widerruf' : 'Kündigung') + '</td><td>' + esc(e.name) + '<br><span class="mute">' + esc(e.email) + '</span></td><td>' + esc(e.vertrag) + '</td><td style="white-space:normal;max-width:380px">' + esc(e.ergebnis || '') + '</td></tr>').join('') + '</table>' + (data.erklaerungen.length ? '' : '<p class="mute">Hələ heç nə yoxdur.</p>') + '</div>';
+  }
+  if (tab === 'links') {
+    const L = [['Stripe – ödənişlər', STRIPE + '/payments'], ['Stripe – abunələr', STRIPE + '/subscriptions'], ['Stripe – müştərilər', STRIPE + '/customers'], ['Stripe – kuponlar / promo kodlar', STRIPE + '/coupons'], ['Stripe – vergilər/hesabatlar', STRIPE + '/reports/hub'], ['Supabase – cədvəllər', SB + '/editor'], ['Supabase – server logları', SB + '/functions/api/logs'], ['Brevo – e-poçt statistikası', 'https://app.brevo.com/statistics/transactional'], ['GitHub – proqram versiyaları', 'https://github.com/Freera-UG-Avidelux/freera-apply/releases'], ['Sayt', './']];
+    app.innerHTML = '<div class="card"><h2>Faydalı keçidlər</h2><ul>' + L.map(([t, u]) => '<li><a href="' + u + '" target="_blank">' + t + '</a></li>').join('') + '</ul></div>';
+  }
+  bind();
+}
+function custTable(list) {
+  return '<table><tr><th>Tarix</th><th>E-poçt</th><th>Paket</th><th>Status</th><th>Aktivləşib</th><th>Cihaz</th><th>Bu ay istifadə</th><th>Mənbə</th><th></th></tr>' + list.map(c =>
+    '<tr><td>' + dt(c.created) + '</td><td>' + (esc(c.email) || '<span class="mute">–</span>') + '<br><span class="mute">' + esc(c.key) + '</span></td><td>' + (PLAN[c.plan] || c.plan) + '</td><td>' + (c.status === 'active' ? '<span class="pill ok">aktiv</span>' : '<span class="pill no">ləğv olunub</span>') + '</td><td>' + dt(c.activated) + '</td><td>' + c.devices + '/2</td>' +
+    '<td><div class="bar"><i style="width:' + Math.min(100, Math.round(c.calls / c.limit * 100)) + '%"></i></div><span class="mute">' + Math.round(c.calls / 3) + ' müraciət</span></td><td>' + (c.partner ? 'Partnyor ' + esc(c.partner) : c.ref_by ? 'Dəvət' : '–') + '</td>' +
+    '<td>' + (c.customer ? '<a class="s" style="text-decoration:none;display:inline-block;border:1px solid #16262f;border-radius:999px;padding:3px 11px;font-weight:600;font-size:13px" href="' + STRIPE + '/customers/' + esc(c.customer) + '" target="_blank">Stripe</a> ' : '') + (c.devices ? '<button class="s" data-a="dev" data-k="' + esc(c.key) + '">Cihazları sıfırla</button>' : '') + '</td></tr>').join('') + '</table>';
+}
+function bind() {
+  app.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+    const a = b.dataset.a, c = b.dataset.c, k = b.dataset.k;
+    if (a === 'on') act({ type: 'partner_active', code: c, active: true });
+    if (a === 'off' && confirm(c + ' kodunu dayandırmaq?')) act({ type: 'partner_active', code: c, active: false });
+    if (a === 'paid' && confirm(c + ' üçün açıq komissiyanı ödənmiş kimi qeyd edim?')) act({ type: 'commissions_paid', code: c });
+    if (a === 'dev' && confirm('Bu açarın cihazlarını sıfırlayım? Müştəri yeni kompüterdə yenidən aktivləşdirə biləcək.')) act({ type: 'devices_reset', key: k });
+  });
+}
+load();
+}
+</script>
+</body></html>
