@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#16262f"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partnerprogramm – Freera Apply</title>
+<meta name="description" content="Empfehlen Sie Freera Apply: Ihre Follower erhalten 20 % Rabatt im ersten Monat, Sie erhalten 20 % Provision für 12 Monate.">
+<style>body{font:17px/1.6 Inter,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:30px 20px 60px;color:#0f1720;background:#f4f6f7}
+h1{font-size:34px;line-height:1.15;margin:18px 0 6px}h2{font-size:21px;margin-top:34px}a{color:#16262f}
+.card{background:#fff;border:1px solid #e6e9ec;border-radius:18px;padding:20px 22px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.k{background:#16262f;color:#fff;border-radius:16px;padding:16px}.k b{display:block;font-size:30px;color:#ff5a1f}
+label{display:block;font-weight:600;font-size:14px;margin-top:12px}input,textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #d6dbe0;border-radius:10px;font:16px Inter,system-ui,sans-serif;margin-top:4px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:500}.chk input{width:auto;margin-top:5px}
+button{background:#ff5a1f;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:16px;cursor:pointer;margin-top:16px}
+.msg{margin-top:10px;font-weight:600}.mute{color:#55606b;font-size:15px}nav a{margin-right:14px}</style></head>
+<body>
+<nav><a href="./">← Freera Apply</a><a href="partner-bedingungen.html">Partnerbedingungen</a></nav>
+<div id="stats" hidden></div>
+<div id="main">
+<h1>Partnerprogramm</h1>
+<p class="mute">Für Creator, Karriere-Coaches, Communities und alle, die Menschen bei der Jobsuche in Deutschland helfen.</p>
+<div class="grid">
+<div class="k"><b>20 %</b>Rabatt im ersten Monat für Ihre Follower mit Ihrem Code</div>
+<div class="k"><b>20 %</b>Provision vom Nettobetrag jeder Zahlung</div>
+<div class="k"><b>12 Monate</b>lang für jeden geworbenen Kunden</div>
+</div>
+<p class="mute">Beispiel: Ein Kunde im Paket Pro (59 € inkl. MwSt.) bringt Ihnen rund 9,90 € pro Monat, bis zu rund 117 € in 12 Monaten. Auszahlung monatlich per Überweisung ab 50 €. Werbung muss als Werbung gekennzeichnet sein.</p>
+<h2>Jetzt bewerben</h2>
+<form class="card" id="apply">
+<label>Name oder Kanalname<input name="name" required maxlength="120"></label>
+<label>E-Mail<input name="email" type="email" required></label>
+<label>Wunsch-Code (3–16 Zeichen, A–Z und 0–9, z. B. LAURA20)<input name="code" required pattern="[A-Za-z0-9]{3,16}" style="text-transform:uppercase"></label>
+<label>Wo werben Sie? (Links zu Kanälen, Reichweite)<textarea name="channel" rows="3" maxlength="300"></textarea></label>
+<label class="chk"><input type="checkbox" name="terms" required> <span>Ich akzeptiere die <a href="partner-bedingungen.html" target="_blank">Partnerbedingungen</a>.</span></label>
+<button type="submit">Bewerbung senden</button><p class="msg" id="applyMsg"></p>
+</form>
+<h2>Schon Partner?</h2>
+<form class="card" id="login"><p class="mute" style="margin:0">Wir senden Ihnen den Link zu Ihrer Statistik per E-Mail.</p>
+<label>Ihr Code<input name="code" required style="text-transform:uppercase"></label><label>E-Mail<input name="email" type="email" required></label>
+<button type="submit">Link senden</button><p class="msg" id="loginMsg"></p></form>
+</div>
+<p class="mute">Freera UG (haftungsbeschränkt) · Im Beckerfelde 8 · 45475 Mülheim an der Ruhr · contact@freeraconsulting.com · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+<script>
+{
+const API = 'https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api';
+const eur = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
+const q = new URLSearchParams(location.search);
+if (q.get('code') && q.get('t')) {
+  fetch(API + '/v1/partner/stats?code=' + encodeURIComponent(q.get('code')) + '&t=' + encodeURIComponent(q.get('t'))).then(r => r.ok ? r.json() : null).then(s => {
+    if (!s) return;
+    document.getElementById('main').hidden = true; const el = document.getElementById('stats'); el.hidden = false;
+    el.innerHTML = '<h1>Hallo, ' + s.name.replace(/[<>&]/g, '') + '</h1>' + (s.active ? '' : '<p class="card">Ihr Code ist noch nicht freigeschaltet.</p>') +
+      '<div class="grid"><div class="k"><b>' + s.customers + '</b>Kunden über Ihren Code</div><div class="k"><b>' + eur(s.earned_cents) + '</b>Provision gesamt</div><div class="k"><b>' + eur(s.open_cents) + '</b>noch nicht ausgezahlt</div></div>' +
+      '<div class="card"><b>Ihr Code:</b> ' + s.code + '<br><b>Ihr Link:</b> <a href="' + s.link + '">' + s.link + '</a><br><span class="mute">Ihre Follower erhalten 20 % Rabatt im ersten Monat. Sie erhalten ' + s.pct + ' % vom Nettobetrag für ' + s.months + ' Monate.</span></div>';
+  });
+}
+const send = async (form, path, msg, ok) => {
+  const f = Object.fromEntries(new FormData(form)); f.terms = !!form.terms?.checked; if (f.code) f.code = f.code.toUpperCase();
+  const m = document.getElementById(msg); m.textContent = 'Wird gesendet …';
+  try { const r = await fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(f) }); m.textContent = r.ok ? ok : r.status === 409 ? 'Dieser Code ist schon vergeben. Bitte einen anderen wählen.' : 'Bitte prüfen Sie Ihre Angaben.'; if (r.ok) form.reset(); }
+  catch (e) { m.textContent = 'Senden hat nicht geklappt. Schreiben Sie uns: contact@freeraconsulting.com'; }
+};
+document.getElementById('apply').onsubmit = e => { e.preventDefault(); send(e.target, '/v1/partner/apply', 'applyMsg', 'Danke! Wir prüfen Ihre Bewerbung und melden uns per E-Mail.'); };
+document.getElementById('login').onsubmit = e => { e.preventDefault(); send(e.target, '/v1/partner/link', 'loginMsg', 'Wenn Code und E-Mail zusammenpassen, ist der Link unterwegs.'); };
+}
+</script>
+</body></html>

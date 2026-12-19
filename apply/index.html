@@ -1,10 +1,18 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#16262f">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Freera Apply – Ihr Bewerbungsprogramm für Mac und Windows</title>
 <meta name="description" content="Freera Apply findet passende Stellen in Deutschland, schreibt zu jeder Stelle ein eigenes Anschreiben und füllt Bewerbungsformulare aus – abgeschickt wird erst nach Ihrer Freigabe. Ihre Daten bleiben auf Ihrem Computer.">
+<link rel="canonical" href="https://freeraconsulting.com/apply/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://freeraconsulting.com/apply/">
+<meta property="og:title" content="Freera Apply – Bewerben. Automatisch. Mit Ihrer Freigabe.">
+<meta property="og:description" content="Findet passende Stellen in Deutschland, schreibt zu jeder ein eigenes Anschreiben und füllt das Formular aus. Für Mac und Windows, ab 29 € im Monat.">
+<meta property="og:image" content="https://freeraconsulting.com/apply/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Freera Apply","operatingSystem":"macOS, Windows","applicationCategory":"BusinessApplication","url":"https://freeraconsulting.com/apply/","offers":[{"@type":"Offer","price":"29","priceCurrency":"EUR","name":"Start"},{"@type":"Offer","price":"59","priceCurrency":"EUR","name":"Pro"},{"@type":"Offer","price":"129","priceCurrency":"EUR","name":"Premium"}],"publisher":{"@type":"Organization","name":"Freera UG (haftungsbeschränkt)","url":"https://freeraconsulting.com/"}}</script>
+<script>if (/\/index\.html$/.test(location.pathname) || location.href.endsWith('#')) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + (location.hash.length > 1 ? location.hash : ''));</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -147,6 +155,8 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .navr{display:flex;align-items:center;gap:10px}
 .langsel{font:600 14px Inter,system-ui,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--rule);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
 @media(max-width:480px){nav .btn{display:none}}
+.after{background:#fff;border:1px solid var(--rule);border-radius:22px;padding:22px 26px;margin:22px 0 10px}.after h3{margin:0 0 14px;font:800 20px "Inter Tight",Inter,sans-serif}.after ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}.after li{counter-increment:s;display:flex;flex-direction:column;gap:4px}.after li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--org);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:4px}.after span{color:var(--mute);font-size:14.5px;line-height:1.45}@media(max-width:860px){.after ol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.after ol{grid-template-columns:1fr}}
+.promo{background:#ff5a1f;color:#fff;text-align:center;font-weight:700;padding:10px 16px;font-size:15px}.disc{margin:-6px 0 10px;color:#e5341b;font-weight:700}
 [dir=rtl] .btn::after{content:"←"}[dir=rtl] .card .go::after{content:"←"}[dir=rtl] .cap li{padding-left:0;padding-right:30px}[dir=rtl] .cap li::before{left:auto;right:0}
 </style>
 <script src="i18n.js"></script>
@@ -162,9 +172,10 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div id="mobilMsg" style="margin-top:8px;font-size:14px"></div>
 </div>
 
+<div id="promo" class="promo" hidden></div>
 <div class="blk">
 <nav><div class="w">
-<a class="logo" href="#"><span class="mark">F</span>Freera Apply</a>
+<a class="logo" href="./"><span class="mark">F</span>Freera Apply</a>
 <ul><li><a href="#was">Funktionen</a></li><li><a href="#rundgang">Rundgang</a></li><li><a href="#preise">Preise</a></li><li><a href="#faq">Fragen</a></li></ul>
 <span class="navr"><span id="langSlot"></span><a class="btn" href="#preise">Jetzt starten</a></span>
 </div></nav>
@@ -230,6 +241,12 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="sec" id="preise"><div class="w">
 <div class="center"><h2>Monatlich kündbar.<br>Kein Mindestvertrag.</h2></div>
 <div class="plans" id="plans"></div>
+<div class="after"><h3>So geht es nach dem Kauf</h3><ol>
+<li><b>Bezahlen</b><span>Sicher über Stripe – Karte, Apple Pay, Google Pay, Revolut Pay oder Klarna.</span></li>
+<li><b>Lizenzschlüssel sofort</b><span>Direkt auf der Bestätigungsseite und per E-Mail, zusammen mit Rechnung und AGB.</span></li>
+<li><b>Programm installieren</b><span>Für Mac oder Windows herunterladen – die Anleitung führt Sie in wenigen Minuten durch.</span></li>
+<li><b>Schlüssel eingeben, fertig</b><span>Lebenslauf einlesen, kurzes KI-Interview – nach etwa 10 Minuten kommen die ersten Stellen.</span></li>
+</ol></div>
 <div class="pay"><span>Karte</span><span>Apple Pay</span><span>Google Pay</span><span>Revolut Pay</span><span>Klarna</span></div>
 <p class="note">Preise inkl. MwSt. Lizenz für bis zu 2 eigene Geräte. Kündigung mit 2 Wochen Frist zum Monatsende. Wir garantieren keine Einladung und keinen Job – nur saubere, passende Bewerbungen. <a href="agb.html">AGB</a> · <a href="widerruf.html">Widerrufsbelehrung</a></p>
 </div></section>
@@ -246,7 +263,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <p style="text-align:center;margin-top:28px" class="mute">Noch Fragen? Schreiben Sie uns: <b>contact@freeraconsulting.com</b></p>
 </div></section>
 
-<footer><div class="w"><span>Freera Apply ist ein Angebot der Freera UG (haftungsbeschränkt), Mülheim an der Ruhr. Keine Arbeitsvermittlung.</span><span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a> · <a href="widerruf.html">Widerrufsbelehrung</a></span></div><div class="w legalbtns" data-no-t><a class="legalbtn" href="widerrufen.html">Vertrag widerrufen</a><a class="legalbtn" href="kuendigen.html">Verträge hier kündigen</a></div></footer>
+<footer><div class="w"><span>Freera Apply ist ein Angebot der Freera UG (haftungsbeschränkt), Mülheim an der Ruhr. Keine Arbeitsvermittlung.</span><span><a href="partner.html">Partnerprogramm</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a> · <a href="widerruf.html">Widerrufsbelehrung</a></span></div><div class="w legalbtns" data-no-t><a class="legalbtn" href="widerrufen.html">Vertrag widerrufen</a><a class="legalbtn" href="kuendigen.html">Verträge hier kündigen</a></div></footer>
 
 <script>
 {
@@ -290,14 +307,33 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 // Preise
 const plans = [['Start', '29', ['60 Bewerbungen pro Monat', '1 Suchprofil', 'Anschreiben für jede Stelle', 'KI-Assistent und Status-Übersicht']], ['Pro', '59', ['150 Bewerbungen pro Monat', '3 Suchprofile', 'Lebenslauf je Stelle angepasst', 'Antworten auf Formularfragen']], ['Premium', '129', ['300 Bewerbungen pro Monat', 'Zusätzliche Prüfung durch einen Menschen', 'Überarbeitung von Lebenslauf und LinkedIn-Profil', '30 Minuten Beratung im Monat']]];
 const base = /freeraconsulting\.com$/.test(location.hostname) ? API : API;
-function renderPlans() { $('plans').innerHTML = plans.map(([n, p, f], i) => `<div class="plan${i == 1 ? ' main' : ''}">${i == 1 ? `<span class="tag">${t('Empfohlen')}</span>` : ''}<h3>${n}</h3><div class="price">${p} € <small>${t('/ Monat')}</small></div><ul>${f.map(x => `<li>${t(x)}</li>`).join('')}</ul><a class="btn${i == 1 ? '' : ' ghost'}" style="justify-content:center" href="${base}/checkout/${n.toLowerCase()}">${t('{p} kaufen', { p: n })}</a></div>`).join(''); }
-renderPlans();
+// Empfehlung (?ref=) oder Partner-Rabattcode (?code=): 30 Tage merken und an den Kauf-Link hängen.
+const att = (() => {
+  const q = new URLSearchParams(location.search); let a = {};
+  try { a = JSON.parse(localStorage.getItem('fa-att') || '{}'); if (a.at && Date.now() - a.at > 30 * 864e5) a = {}; } catch (e) {}
+  const ref = (q.get('ref') || '').toUpperCase(), code = (q.get('code') || '').toUpperCase();
+  if (/^R[A-Z0-9]{6}$/.test(ref)) a = { ref, at: Date.now() };
+  if (/^[A-Z0-9]{3,16}$/.test(code)) a = { code, at: Date.now() };
+  try { localStorage.setItem('fa-att', JSON.stringify(a)); } catch (e) {}
+  return a;
+})();
+const attQ = att.code ? '?code=' + att.code : att.ref ? '?ref=' + att.ref : '';
+let promoOk = false;
+function renderPromo() {
+  const b = $('promo'); if (!b) return;
+  if (promoOk) { b.hidden = false; b.textContent = t('Rabattcode {c} aktiv: 20 % Rabatt im ersten Monat.', { c: att.code }); }
+  else if (att.ref) { b.hidden = false; b.textContent = t('Sie wurden von einem Freera-Apply-Kunden eingeladen.'); }
+  else b.hidden = true;
+}
+if (att.code) fetch(API + '/v1/partner/check?code=' + att.code).then(r => r.json()).then(j => { promoOk = !!j.valid; renderPromo(); renderPlans(); }).catch(() => {});
+function renderPlans() { $('plans').innerHTML = plans.map(([n, p, f], i) => `<div class="plan${i == 1 ? ' main' : ''}">${i == 1 ? `<span class="tag">${t('Empfohlen')}</span>` : ''}<h3>${n}</h3><div class="price">${p} € <small>${t('/ Monat')}</small></div>${promoOk ? `<p class="disc">${t('Erster Monat: {x} €', { x: (p * 0.8).toFixed(2).replace('.', ',') })}</p>` : ''}<ul>${f.map(x => `<li>${t(x)}</li>`).join('')}</ul><a class="btn${i == 1 ? '' : ' ghost'}" style="justify-content:center" href="${base}/checkout/${n.toLowerCase()}${attQ}">${t('{p} kaufen', { p: n })}</a></div>`).join(''); }
+renderPlans(); renderPromo();
 
 // FAQ
 const qa = [['Wird etwas ohne meine Zustimmung verschickt?', 'Nur wenn Sie es wollen. Standardmäßig braucht jede Bewerbung Ihre Freigabe. Im Automatik-Modus, den Sie selbst einschalten, versendet Freera Apply nur ab der von Ihnen gewählten Passung und mit Tageslimit. Jeden Abend bekommen Sie eine E-Mail-Zusammenfassung des Tages.'], ['Brauchen Sie meine Passwörter?', 'Nein. Wenn ein Portal eine Anmeldung verlangt, melden Sie sich im Programmfenster selbst an. Wir sehen und speichern keine Passwörter.'], ['Sind Sie eine Arbeitsvermittlung?', 'Nein. Freera Apply ist eine Software auf Ihrem Rechner. Sie bewerben sich selbst, wir sprechen nicht mit Arbeitgebern und erhalten von ihnen kein Geld.'], ['Wo liegen meine Daten?', 'Auf Ihrem Rechner, verschlüsselt. Für das Anschreiben geht nur Ihr berufliches Profil ohne Name, Adresse, Telefon und E-Mail an die KI, und es wird nicht gespeichert.'], ['Kann ich mich auch aus dem Ausland bewerben?', 'Ja. Freera Apply sucht Stellen in Deutschland, Sie können es aber von jedem Land aus nutzen. Oberfläche und KI-Assistent sprechen Ihre Sprache, die Anschreiben schreibt das Programm auf Deutsch oder Englisch – je nach Stelle.'], ['Läuft das Programm auch auf dem Handy?', 'Freera Apply läuft auf Mac und Windows. Kaufen können Sie auch am Handy – den Download-Link schicken wir Ihnen per E-Mail.'], ['Wie kann ich kündigen?', 'Mit 2 Wochen Frist zum Ende des Abrechnungsmonats – im Programm unter Einstellungen oder über „Verträge hier kündigen“ unten auf dieser Seite.']];
 const renderQa = () => { $('qa').innerHTML = qa.map(([q, a]) => `<details><summary>${t(q)}</summary><p>${t(a)}</p></details>`).join(''); };
 renderQa();
-window.siteI18n.onChange(() => { renderPlans(); renderQa(); [...$('tabs').children].forEach((b, k) => b.textContent = t(S[k][0])); go(cur); });
+window.siteI18n.onChange(() => { renderPromo(); renderPlans(); renderQa(); [...$('tabs').children].forEach((b, k) => b.textContent = t(S[k][0])); go(cur); });
 
 // Handy
 const mobil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent) && innerWidth < 1100);
@@ -309,5 +345,6 @@ $('mobilForm').addEventListener('submit', async e => {
 });
 }
 </script>
+<script src="chat.js" defer></script>
 </body>
 </html>
