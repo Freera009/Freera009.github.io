@@ -2,16 +2,18 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Freera Apply – Ihr Lizenzschlüssel</title>
 <style>body{font:17px/1.6 system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;color:#14161a}
-h1{font-weight:500}code{display:block;font-size:22px;background:#eef5f5;border:1px solid #0b5d63;padding:16px;border-radius:8px;margin:14px 0;letter-spacing:1px}
-button{background:#0b5d63;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:16px;cursor:pointer}</style></head>
+h1{font-weight:500}code{display:block;font-size:22px;background:#eef1f3;border:1px solid #16262f;padding:16px;border-radius:8px;margin:14px 0;letter-spacing:1px}
+button{background:#ff5a1f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:16px;cursor:pointer}.langsel{font:15px system-ui,sans-serif;border:1px solid #c9ced3;border-radius:8px;padding:6px 8px;background:#fff}</style><script src="i18n.js"></script>
+</head>
 <body>
+<div id="langSlot" style="float:right"></div>
 <h1>Vielen Dank! Ihr Abonnement ist aktiv.</h1>
 <p id="s">Ihr Lizenzschlüssel wird erstellt …</p>
 <code id="k" hidden></code>
 <button id="c" hidden type="button">Schlüssel kopieren</button>
-<ol><li>Laden Sie Freera Apply für Mac oder Windows herunter: <a href="download.html">Download und Installationsanleitung</a>.</li>
+<ol><li data-t>Laden Sie Freera Apply für Mac oder Windows herunter: <a href="download.html">Download und Installationsanleitung</a>.</li>
 <li>Öffnen Sie das Programm und fügen Sie den Schlüssel unter „Lizenz“ ein.</li>
-<li>Bewahren Sie den Schlüssel auf. Kündigen können Sie jederzeit im Programm unter „Lizenz → Abo verwalten / kündigen“.</li></ol>
+<li>Bewahren Sie den Schlüssel auf. Ihr Abo verwalten oder kündigen können Sie im Programm unter „Lizenz → Abo verwalten / kündigen“.</li></ol>
 <script>
 {
 const id = new URLSearchParams(location.search).get('session_id'), s = document.getElementById('s'), k = document.getElementById('k'), c = document.getElementById('c');
@@ -19,12 +21,12 @@ let tries = 0;
 async function poll() {
   try {
     const r = await fetch((/freeraconsulting\.com$/.test(location.hostname)?'https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api':'')+'/v1/license/by-session?session_id=' + encodeURIComponent(id || ''));
-    if (r.status === 200) { const j = await r.json(); k.textContent = j.key; k.hidden = false; c.hidden = false; s.textContent = 'Paket: ' + j.plan + '. Ihr Lizenzschlüssel:'; return; }
+    if (r.status === 200) { const j = await r.json(); k.textContent = j.key; k.hidden = false; c.hidden = false; s.textContent = window.siteI18n.t('Paket: {p}. Ihr Lizenzschlüssel:', { p: j.plan }); return; }
   } catch (e) {}
-  if (++tries < 20) setTimeout(poll, 1500); else s.textContent = 'Das dauert länger als üblich. Bitte schreiben Sie an contact@freeraconsulting.com, wir senden Ihnen den Schlüssel.';
+  if (++tries < 20) setTimeout(poll, 1500); else s.textContent = window.siteI18n.t('Das dauert länger als üblich. Bitte schreiben Sie an contact@freeraconsulting.com, wir senden Ihnen den Schlüssel.');
 }
 poll();
-c.addEventListener('click', () => navigator.clipboard.writeText(k.textContent).then(() => c.textContent = 'Kopiert'));
+c.addEventListener('click', () => navigator.clipboard.writeText(k.textContent).then(() => c.textContent = window.siteI18n.t('Kopiert')));
 }
 </script>
 </body></html>

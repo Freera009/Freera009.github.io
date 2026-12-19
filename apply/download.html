@@ -5,18 +5,20 @@
 <style>body{font:17px/1.6 system-ui,sans-serif;max-width:720px;margin:50px auto;padding:0 20px;color:#14161a}
 h1{font-weight:500;margin-bottom:6px}h2{font-weight:500;font-size:20px;margin-top:34px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
-.btn{display:inline-block;background:#0b5d63;color:#fff;text-decoration:none;border-radius:8px;padding:13px 20px;font-size:16px}
-.btn.alt{background:#fff;color:#0b5d63;border:1px solid #0b5d63}
+.langsel{font:15px system-ui,sans-serif;border:1px solid #c9ced3;border-radius:8px;padding:6px 8px;background:#fff}
+.btn{display:inline-block;background:#ff5a1f;color:#fff;text-decoration:none;border-radius:8px;padding:13px 20px;font-size:16px}
+.btn.alt{background:#fff;color:#16262f;border:1px solid #16262f}
 .btn small{display:block;font-size:13px;opacity:.85}
 .rec{outline:3px solid #e8a33a;outline-offset:2px}
 ol li{margin:6px 0}.muted{color:#5b6168;font-size:15px}
-nav a{margin-right:14px;color:#0b5d63;font-size:15px}</style></head>
+nav a{margin-right:14px;color:#16262f;font-size:15px}</style><script src="i18n.js"></script>
+</head>
 <body>
 <div id="mobil" hidden style="background:#fff7e8;border-bottom:1px solid #f0d9a8;padding:14px 18px;font-size:15px;line-height:1.5;color:#14161a">
 <b>Sie sind am Handy?</b> Freera Apply läuft auf Ihrem Computer (Mac oder Windows). Kaufen können Sie auch hier am Handy – den Download-Link schicken wir Ihnen per E-Mail.
 <form id="mobilForm" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
 <input id="mobilMail" type="email" required placeholder="Ihre E-Mail-Adresse" autocomplete="email" style="flex:1;min-width:200px;padding:11px 12px;border:1px solid #c9ced3;border-radius:8px;font-size:16px">
-<button type="submit" style="background:#0b5d63;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:16px;font-weight:600">Link senden</button>
+<button type="submit" style="background:#ff5a1f;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:16px;font-weight:600">Link senden</button>
 </form>
 <div id="mobilMsg" style="margin-top:8px;font-size:14px"></div>
 </div>
@@ -28,16 +30,16 @@ nav a{margin-right:14px;color:#0b5d63;font-size:15px}</style></head>
   document.getElementById('mobilForm').addEventListener('submit', async e => {
     e.preventDefault();
     const msg = document.getElementById('mobilMsg'), email = document.getElementById('mobilMail').value.trim();
-    msg.textContent = 'Wird gesendet …';
+    msg.textContent = window.siteI18n.t('Wird gesendet …');
     try {
       const r = await fetch('https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api/v1/download-link', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });
-      msg.textContent = r.ok ? 'Gesendet. Öffnen Sie die E-Mail später auf Ihrem Computer.' : 'Bitte prüfen Sie die E-Mail-Adresse.';
-    } catch { msg.textContent = 'Senden hat nicht geklappt. Schreiben Sie uns: contact@freeraconsulting.com'; }
+      msg.textContent = r.ok ? window.siteI18n.t('Gesendet. Öffnen Sie die E-Mail später auf Ihrem Computer.') : window.siteI18n.t('Bitte prüfen Sie die E-Mail-Adresse.');
+    } catch { msg.textContent = window.siteI18n.t('Senden hat nicht geklappt. Schreiben Sie uns: contact@freeraconsulting.com'); }
   });
 }
 </script>
 
-<nav><a href="index.html">← Freera Apply</a><a href="agb.html">AGB</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></nav>
+<nav><span id="langSlot" style="float:right"></span><a href="index.html">← Freera Apply</a><a href="agb.html">AGB</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></nav>
 <h1>Freera Apply herunterladen</h1>
 <p class="muted">Version 0.4 · Ihre Daten bleiben auf Ihrem Computer. Zum Starten brauchen Sie einen Lizenzschlüssel aus Ihrem Abo.</p>
 <div class="btns">
@@ -49,15 +51,15 @@ nav a{margin-right:14px;color:#0b5d63;font-size:15px}</style></head>
 
 <h2>Installation auf dem Mac</h2>
 <ol>
-<li>Öffnen Sie die heruntergeladene Datei <b>Freera-Apply-mac-….dmg</b> und ziehen Sie „Freera Apply“ in den Ordner „Programme“.</li>
+<li data-t>Öffnen Sie die heruntergeladene Datei <b>Freera-Apply-mac-….dmg</b> und ziehen Sie „Freera Apply“ in den Ordner „Programme“.</li>
 <li>Öffnen Sie Freera Apply aus dem Ordner „Programme“. Beim ersten Start meldet macOS, dass der Entwickler nicht überprüft werden konnte. Klicken Sie auf „Fertig“ bzw. „OK“.</li>
-<li>Öffnen Sie <b>Systemeinstellungen → Datenschutz &amp; Sicherheit</b>, scrollen Sie nach unten und klicken Sie bei „Freera Apply“ auf <b>„Trotzdem öffnen“</b>. Bestätigen Sie mit Ihrem Mac-Passwort. Danach startet das Programm normal.</li>
+<li data-t>Öffnen Sie <b>Systemeinstellungen → Datenschutz &amp; Sicherheit</b>, scrollen Sie nach unten und klicken Sie bei „Freera Apply“ auf <b>„Trotzdem öffnen“</b>. Bestätigen Sie mit Ihrem Mac-Passwort. Danach startet das Programm normal.</li>
 </ol>
 
 <h2>Installation unter Windows</h2>
 <ol>
-<li>Starten Sie die heruntergeladene Datei <b>Freera-Apply-Windows-Setup.exe</b>.</li>
-<li>Falls Windows „Der Computer wurde durch Windows geschützt“ anzeigt: Klicken Sie auf <b>„Weitere Informationen“</b> und dann auf <b>„Trotzdem ausführen“</b>.</li>
+<li data-t>Starten Sie die heruntergeladene Datei <b>Freera-Apply-Windows-Setup.exe</b>.</li>
+<li data-t>Falls Windows „Der Computer wurde durch Windows geschützt“ anzeigt: Klicken Sie auf <b>„Weitere Informationen“</b> und dann auf <b>„Trotzdem ausführen“</b>.</li>
 <li>Folgen Sie dem Installationsassistenten. Freera Apply erscheint danach im Startmenü und auf dem Desktop.</li>
 </ol>
 
