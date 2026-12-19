@@ -263,14 +263,15 @@ function set(l) { if (!ok(l)) return; lang = l; try { localStorage.setItem('fa-l
 function picker() {
   const sel = document.createElement('select'); sel.id = 'langSel'; sel.setAttribute('aria-label', 'Sprache / Language');
   sel.setAttribute('data-no-t', ''); sel.className = 'langsel';
-  for (const [v, l] of LANGS) { const o = document.createElement('option'); o.value = v; o.textContent = l; sel.append(o); }
+  // Oben nur Deutsch und Englisch, alle anderen Sprachen darunter (alphabetisch)
+  for (const [v, l] of LANGS.slice(0, 2)) { const o = document.createElement('option'); o.value = v; o.textContent = l; sel.append(o); }
   const g = document.createElement('optgroup'); g.label = '────────';
-  for (const [v, l] of [...MORE].sort((a, b) => a[1].localeCompare(b[1]))) { const o = document.createElement('option'); o.value = v; o.textContent = l; g.append(o); }
+  for (const [v, l] of [...LANGS.slice(2), ...MORE].sort((a, b) => a[1].localeCompare(b[1]))) { const o = document.createElement('option'); o.value = v; o.textContent = l; g.append(o); }
   sel.append(g);
   sel.value = lang; sel.onchange = () => set(sel.value);
   return sel;
 }
-window.siteI18n = { keys: () => Object.keys(T), t, set, picker, onChange: f => listeners.push(f), get lang() { return lang; } };
+window.siteI18n = { keys: () => Object.keys(T), pairs: () => Object.entries(T).map(([k, v]) => [k, v[0]]), t, set, picker, onChange: f => listeners.push(f), get lang() { return lang; } };
 document.addEventListener('DOMContentLoaded', () => {
   const slot = document.getElementById('langSlot'); if (slot) slot.append(picker());
   if (builtIn(lang)) apply(); else loadRemote(lang);
