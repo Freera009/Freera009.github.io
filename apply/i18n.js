@@ -2,8 +2,21 @@
 // Sprachen der Website. Quelle: Deutsch. Spalten: [English, Türkçe, Azərbaycanca, Русский]
 (() => {
 const LANGS = [['de', 'Deutsch'], ['en', 'English'], ['tr', 'Türkçe'], ['az', 'Azərbaycanca'], ['ru', 'Русский']];
+// Weitere Sprachen: einmal per KI übersetzt (Server), danach aus dem Speicher. Solange sie laden, erscheint Englisch.
+const MORE = [['ar', 'العربية'], ['am', 'አማርኛ'], ['bn', 'বাংলা'], ['bs', 'Bosanski'], ['bg', 'Български'], ['cs', 'Čeština'], ['da', 'Dansk'], ['el', 'Ελληνικά'], ['es', 'Español'], ['et', 'Eesti'],
+  ['fa', 'فارسی'], ['fi', 'Suomi'], ['fr', 'Français'], ['he', 'עברית'], ['hi', 'हिन्दी'], ['hr', 'Hrvatski'], ['hu', 'Magyar'], ['hy', 'Հայերեն'], ['id', 'Bahasa Indonesia'], ['it', 'Italiano'],
+  ['ja', '日本語'], ['ka', 'ქართული'], ['kk', 'Қазақша'], ['ko', '한국어'], ['ku', 'Kurdî'], ['lt', 'Lietuvių'], ['lv', 'Latviešu'], ['mk', 'Македонски'], ['ms', 'Bahasa Melayu'], ['nl', 'Nederlands'],
+  ['no', 'Norsk'], ['pl', 'Polski'], ['ps', 'پښتو'], ['pt', 'Português'], ['ro', 'Română'], ['sk', 'Slovenčina'], ['sl', 'Slovenščina'], ['so', 'Soomaali'], ['sq', 'Shqip'], ['sr', 'Srpski'],
+  ['sv', 'Svenska'], ['ta', 'தமிழ்'], ['th', 'ไทย'], ['ti', 'ትግርኛ'], ['tl', 'Filipino'], ['uk', 'Українська'], ['ur', 'اردو'], ['uz', 'Oʻzbekcha'], ['vi', 'Tiếng Việt'], ['zh', '中文']];
+const RTL = ['ar', 'fa', 'he', 'ur', 'ps'];
+const ALIAS = { nb: 'no', nn: 'no', fil: 'tl', iw: 'he', in: 'id' };
+const API = 'https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api';
 const COL = { en: 0, tr: 1, az: 2, ru: 3 };
 const T = {
+"Freera Apply findet jeden Tag passende Stellen in Deutschland, schreibt zu jeder ein eigenes Anschreiben und füllt das Formular aus. Sie geben jede Bewerbung frei – oder schalten den Automatik-Modus ein.": ["Every day Freera Apply finds matching jobs in Germany, writes a cover letter for each one and fills in the form. You approve every application – or switch on auto mode.", "Freera Apply her gün Almanya’da size uygun ilanları bulur, her biri için ayrı bir ön yazı yazar ve formu doldurur. Her başvuruyu siz onaylarsınız – ya da otomatik modu açarsınız.", "Freera Apply hər gün Almaniyada sizə uyğun vakansiyaları tapır, hər biri üçün ayrıca məktub yazır və formu doldurur. Hər müraciəti siz təsdiqləyirsiniz – ya da avtomatik rejimi yandırırsınız.", "Freera Apply каждый день находит подходящие вакансии в Германии, пишет к каждой письмо и заполняет форму. Вы одобряете каждый отклик – или включаете автоматический режим."],
+"Sie entscheiden": ["You decide", "Karar sizin", "Qərar sizindir", "Решаете вы"],
+"Jede Bewerbung freigeben – oder Automatik mit Ihren Regeln.": ["Approve each application – or go automatic with your rules.", "Her başvuruyu onaylayın – ya da kurallarınızla otomatik.", "Hər müraciəti təsdiqləyin – ya da öz qaydalarınızla avtomatik.", "Одобряйте каждый отклик – или автоматически по вашим правилам."],
+"Nur wenn Sie es wollen. Standardmäßig braucht jede Bewerbung Ihre Freigabe. Im Automatik-Modus, den Sie selbst einschalten, versendet Freera Apply nur ab der von Ihnen gewählten Passung und mit Tageslimit. Jeden Abend bekommen Sie eine E-Mail-Zusammenfassung des Tages.": ["Only if you want it. By default every application needs your approval. In auto mode, which you switch on yourself, Freera Apply only sends from the match level you chose and with a daily limit. Every evening you get an email summary of the day.", "Yalnızca siz isterseniz. Varsayılan olarak her başvuru onayınızı gerektirir. Kendiniz açtığınız otomatik modda Freera Apply yalnızca seçtiğiniz uyum düzeyinden itibaren ve günlük limitle gönderir. Her akşam günün e-posta özetini alırsınız.", "Yalnız siz istəsəniz. Standart olaraq hər müraciət sizin təsdiqinizi tələb edir. Özünüz yandırdığınız avtomatik rejimdə Freera Apply yalnız seçdiyiniz uyğunluqdan yuxarı və gündəlik limitlə göndərir. Hər axşam günün e-poçt xülasəsini alırsınız.", "Только если вы этого хотите. По умолчанию каждый отклик требует вашего одобрения. В автоматическом режиме, который вы включаете сами, Freera Apply отправляет только от выбранного вами уровня совпадения и с дневным лимитом. Каждый вечер вы получаете e-mail со сводкой за день."],
 // Titel
 'Freera Apply – Ihr Bewerbungsprogramm für Mac und Windows': ['Freera Apply – your job application app for Mac and Windows', 'Freera Apply – Mac ve Windows için başvuru programınız', 'Freera Apply – Mac və Windows üçün müraciət proqramınız', 'Freera Apply – программа для откликов на Mac и Windows'],
 'Freera Apply herunterladen': ['Download Freera Apply', 'Freera Apply’ı indirin', 'Freera Apply-ı yükləyin', 'Скачать Freera Apply'],
@@ -190,28 +203,35 @@ const T = {
 };
 
 const norm = s => s.replace(/\s+/g, ' ').trim();
-const ok = l => LANGS.some(x => x[0] === l);
+const builtIn = l => LANGS.some(x => x[0] === l);
+const ok = l => builtIn(l) || MORE.some(x => x[0] === l);
 function pick() {
   const q = new URLSearchParams(location.search).get('lang');
   if (q && ok(q)) return q;
   try { const s = localStorage.getItem('fa-lang'); if (s && ok(s)) return s; } catch (e) {}
   for (const l of navigator.languages || [navigator.language || 'de']) {
-    const p = String(l).slice(0, 2).toLowerCase();
+    const full = String(l).toLowerCase().split('-')[0], p = ALIAS[full] || full;
     if (ok(p)) return p;
   }
   return 'en';
 }
 let lang = pick();
 const listeners = [];
+let remote = null; // Übersetzung einer weiteren Sprache (deutscher Text -> Übersetzung)
 function t(s, v) {
   let r = s;
-  if (lang !== 'de') { const row = T[norm(s)]; if (row) r = row[COL[lang]]; }
+  if (lang !== 'de') {
+    const k = norm(s), row = T[k];
+    if (builtIn(lang)) { if (row) r = row[COL[lang]]; }
+    else if (remote && remote[k]) r = remote[k];
+    else if (row) r = row[COL.en];
+  }
   if (v) for (const k in v) r = r.split('{' + k + '}').join(v[k]);
   return r;
 }
 const ATTRS = ['placeholder', 'alt', 'aria-label'];
 function apply() {
-  document.documentElement.lang = lang;
+  document.documentElement.lang = lang; document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
   const titleEl = document.querySelector('title');
   if (titleEl) { titleEl.dataset.de ??= titleEl.textContent; document.title = t(titleEl.dataset.de); }
   for (const el of document.querySelectorAll('[data-t]')) { el.dataset.de ??= norm(el.innerHTML); el.innerHTML = t(el.dataset.de); }
@@ -227,17 +247,32 @@ function apply() {
   const sel = document.getElementById('langSel'); if (sel) { sel.value = lang; sel.setAttribute('aria-label', 'Sprache / Language'); }
   listeners.forEach(f => f());
 }
-function set(l) { if (!ok(l)) return; lang = l; try { localStorage.setItem('fa-lang', l); } catch (e) {} apply(); }
+async function loadRemote(l) {
+  remote = null;
+  try { const c = JSON.parse(localStorage.getItem('fa-i18n-' + l) || 'null'); if (c && c.map) remote = c.map; } catch (e) {}
+  apply();
+  try {
+    const r = await fetch(API + '/v1/site-lang?l=' + l);
+    if (!r.ok || lang !== l) return;
+    const j = await r.json(); remote = j.map || {};
+    try { localStorage.setItem('fa-i18n-' + l, JSON.stringify({ at: Date.now(), map: remote })); } catch (e) {}
+    apply();
+  } catch (e) { /* bleibt Englisch */ }
+}
+function set(l) { if (!ok(l)) return; lang = l; try { localStorage.setItem('fa-lang', l); } catch (e) {} if (builtIn(l)) { remote = null; apply(); } else loadRemote(l); }
 function picker() {
   const sel = document.createElement('select'); sel.id = 'langSel'; sel.setAttribute('aria-label', 'Sprache / Language');
   sel.setAttribute('data-no-t', ''); sel.className = 'langsel';
   for (const [v, l] of LANGS) { const o = document.createElement('option'); o.value = v; o.textContent = l; sel.append(o); }
+  const g = document.createElement('optgroup'); g.label = '────────';
+  for (const [v, l] of [...MORE].sort((a, b) => a[1].localeCompare(b[1]))) { const o = document.createElement('option'); o.value = v; o.textContent = l; g.append(o); }
+  sel.append(g);
   sel.value = lang; sel.onchange = () => set(sel.value);
   return sel;
 }
-window.siteI18n = { t, set, picker, onChange: f => listeners.push(f), get lang() { return lang; } };
+window.siteI18n = { keys: () => Object.keys(T), t, set, picker, onChange: f => listeners.push(f), get lang() { return lang; } };
 document.addEventListener('DOMContentLoaded', () => {
   const slot = document.getElementById('langSlot'); if (slot) slot.append(picker());
-  apply();
+  if (builtIn(lang)) apply(); else loadRemote(lang);
 });
 })();

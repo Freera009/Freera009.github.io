@@ -147,6 +147,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .navr{display:flex;align-items:center;gap:10px}
 .langsel{font:600 14px Inter,system-ui,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--rule);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
 @media(max-width:480px){nav .btn{display:none}}
+[dir=rtl] .btn::after{content:"←"}[dir=rtl] .card .go::after{content:"←"}[dir=rtl] .cap li{padding-left:0;padding-right:30px}[dir=rtl] .cap li::before{left:auto;right:0}
 </style>
 <script src="i18n.js"></script>
 </head>
@@ -171,7 +172,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header class="hero"><div class="w">
 <div>
 <h1>Bewerben.<br>Automatisch.<br><span class="hl">Mit Ihrer Freigabe.</span></h1>
-<p class="lead">Freera Apply findet jeden Tag passende Stellen in Deutschland, schreibt zu jeder ein eigenes Anschreiben und füllt das Formular aus. Abgeschickt wird erst, wenn Sie zustimmen.</p>
+<p class="lead">Freera Apply findet jeden Tag passende Stellen in Deutschland, schreibt zu jeder ein eigenes Anschreiben und füllt das Formular aus. Sie geben jede Bewerbung frei – oder schalten den Automatik-Modus ein.</p>
 <div class="ctas"><a class="btn" href="#preise">Pakete ansehen</a><a class="btn ghost" href="#rundgang">Programm ansehen</a></div>
 <p class="meta">Für Mac und Windows · ab 29 € im Monat · monatlich kündbar</p>
 </div>
@@ -186,7 +187,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </div>
 
 <div class="strip"><div class="w">
-<div><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><b>Nichts ohne Ihre Freigabe</b><span>Jeden Entwurf sehen, ändern oder ablehnen.</span></div>
+<div><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><b>Sie entscheiden</b><span>Jede Bewerbung freigeben – oder Automatik mit Ihren Regeln.</span></div>
 <div><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><b>Daten auf Ihrem Rechner</b><span>Profil, Lebenslauf und Anmeldungen verschlüsselt bei Ihnen.</span></div>
 <div><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg></div><b>Anschreiben nach DIN 5008</b><span>Für jede Stelle neu – aus Ihren echten Erfahrungen.</span></div>
 <div><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><b>In vielen Sprachen</b><span>Deutsch, Englisch, Türkisch, Aserbaidschanisch, Russisch – weitere Sprachen per KI.</span></div>
@@ -293,7 +294,7 @@ function renderPlans() { $('plans').innerHTML = plans.map(([n, p, f], i) => `<di
 renderPlans();
 
 // FAQ
-const qa = [['Wird etwas ohne meine Zustimmung verschickt?', 'Nein. Jede Bewerbung braucht Ihre Freigabe. Sie können jeden Entwurf vorher ändern oder ablehnen.'], ['Brauchen Sie meine Passwörter?', 'Nein. Wenn ein Portal eine Anmeldung verlangt, melden Sie sich im Programmfenster selbst an. Wir sehen und speichern keine Passwörter.'], ['Sind Sie eine Arbeitsvermittlung?', 'Nein. Freera Apply ist eine Software auf Ihrem Rechner. Sie bewerben sich selbst, wir sprechen nicht mit Arbeitgebern und erhalten von ihnen kein Geld.'], ['Wo liegen meine Daten?', 'Auf Ihrem Rechner, verschlüsselt. Für das Anschreiben geht nur Ihr berufliches Profil ohne Name, Adresse, Telefon und E-Mail an die KI, und es wird nicht gespeichert.'], ['Kann ich mich auch aus dem Ausland bewerben?', 'Ja. Freera Apply sucht Stellen in Deutschland, Sie können es aber von jedem Land aus nutzen. Oberfläche und KI-Assistent sprechen Ihre Sprache, die Anschreiben schreibt das Programm auf Deutsch oder Englisch – je nach Stelle.'], ['Läuft das Programm auch auf dem Handy?', 'Freera Apply läuft auf Mac und Windows. Kaufen können Sie auch am Handy – den Download-Link schicken wir Ihnen per E-Mail.'], ['Wie kann ich kündigen?', 'Mit 2 Wochen Frist zum Ende des Abrechnungsmonats – im Programm unter Einstellungen oder über „Verträge hier kündigen“ unten auf dieser Seite.']];
+const qa = [['Wird etwas ohne meine Zustimmung verschickt?', 'Nur wenn Sie es wollen. Standardmäßig braucht jede Bewerbung Ihre Freigabe. Im Automatik-Modus, den Sie selbst einschalten, versendet Freera Apply nur ab der von Ihnen gewählten Passung und mit Tageslimit. Jeden Abend bekommen Sie eine E-Mail-Zusammenfassung des Tages.'], ['Brauchen Sie meine Passwörter?', 'Nein. Wenn ein Portal eine Anmeldung verlangt, melden Sie sich im Programmfenster selbst an. Wir sehen und speichern keine Passwörter.'], ['Sind Sie eine Arbeitsvermittlung?', 'Nein. Freera Apply ist eine Software auf Ihrem Rechner. Sie bewerben sich selbst, wir sprechen nicht mit Arbeitgebern und erhalten von ihnen kein Geld.'], ['Wo liegen meine Daten?', 'Auf Ihrem Rechner, verschlüsselt. Für das Anschreiben geht nur Ihr berufliches Profil ohne Name, Adresse, Telefon und E-Mail an die KI, und es wird nicht gespeichert.'], ['Kann ich mich auch aus dem Ausland bewerben?', 'Ja. Freera Apply sucht Stellen in Deutschland, Sie können es aber von jedem Land aus nutzen. Oberfläche und KI-Assistent sprechen Ihre Sprache, die Anschreiben schreibt das Programm auf Deutsch oder Englisch – je nach Stelle.'], ['Läuft das Programm auch auf dem Handy?', 'Freera Apply läuft auf Mac und Windows. Kaufen können Sie auch am Handy – den Download-Link schicken wir Ihnen per E-Mail.'], ['Wie kann ich kündigen?', 'Mit 2 Wochen Frist zum Ende des Abrechnungsmonats – im Programm unter Einstellungen oder über „Verträge hier kündigen“ unten auf dieser Seite.']];
 const renderQa = () => { $('qa').innerHTML = qa.map(([q, a]) => `<details><summary>${t(q)}</summary><p>${t(a)}</p></details>`).join(''); };
 renderQa();
 window.siteI18n.onChange(() => { renderPlans(); renderQa(); [...$('tabs').children].forEach((b, k) => b.textContent = t(S[k][0])); go(cur); });
