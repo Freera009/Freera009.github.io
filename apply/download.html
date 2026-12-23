@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#16262f"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Freera Apply herunterladen</title>
+<title>Freera Apply starten oder installieren</title>
 <meta name="description" content="Freera Apply für Mac und Windows herunterladen, mit Installationsanleitung.">
 <style>body{font:17px/1.6 system-ui,sans-serif;max-width:720px;margin:50px auto;padding:0 20px;color:#14161a}
 h1{font-weight:500;margin-bottom:6px}h2{font-weight:500;font-size:20px;margin-top:34px}
@@ -14,34 +14,17 @@ ol li{margin:6px 0}.muted{color:#5b6168;font-size:15px}
 nav a{margin-right:14px;color:#16262f;font-size:15px}</style><script src="i18n.js"></script>
 </head>
 <body>
-<div id="mobil" hidden style="background:#fff7e8;border-bottom:1px solid #f0d9a8;padding:14px 18px;font-size:15px;line-height:1.5;color:#14161a">
-<b>Sie sind am Handy?</b> Freera Apply läuft auf Ihrem Computer (Mac oder Windows). Kaufen können Sie auch hier am Handy – den Download-Link schicken wir Ihnen per E-Mail.
-<form id="mobilForm" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-<input id="mobilMail" type="email" required placeholder="Ihre E-Mail-Adresse" autocomplete="email" style="flex:1;min-width:200px;padding:11px 12px;border:1px solid #c9ced3;border-radius:8px;font-size:16px">
-<button type="submit" style="background:#ff5a1f;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:16px;font-weight:600">Link senden</button>
-</form>
-<div id="mobilMsg" style="margin-top:8px;font-size:14px"></div>
-</div>
-<script>
-{
-  const mobil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent) && innerWidth < 1100);
-  const box = document.getElementById('mobil');
-  if (mobil) box.hidden = false;
-  document.getElementById('mobilForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const msg = document.getElementById('mobilMsg'), email = document.getElementById('mobilMail').value.trim();
-    msg.textContent = window.siteI18n.t('Wird gesendet …');
-    try {
-      const r = await fetch('https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api/v1/download-link', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });
-      msg.textContent = r.ok ? window.siteI18n.t('Gesendet. Öffnen Sie die E-Mail später auf Ihrem Computer.') : window.siteI18n.t('Bitte prüfen Sie die E-Mail-Adresse.');
-    } catch { msg.textContent = window.siteI18n.t('Senden hat nicht geklappt. Schreiben Sie uns: contact@freeraconsulting.com'); }
-  });
-}
-</script>
-
 <nav><span id="langSlot" style="float:right"></span><a href="./">← Freera Apply</a><a href="agb.html">AGB</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></nav>
-<h1>Freera Apply herunterladen</h1>
-<p class="muted">Version 0.4 · Ihre Daten bleiben auf Ihrem Computer. Zum Starten brauchen Sie einen Lizenzschlüssel aus Ihrem Abo.</p>
+<h1>Freera Apply starten</h1>
+<p>Am einfachsten im Browser: auf Computer oder Handy, ohne Installation.</p>
+<div class="btns"><a class="btn" href="https://app.freeraconsulting.com/konto/login.html">Im Browser öffnen</a></div>
+
+<h2>Auf dem Handy installieren</h2>
+<ul><li><b>Android:</b> <span>Freera Apply in Chrome öffnen, dann Menü (⋮) → „App installieren“ oder „Zum Startbildschirm hinzufügen“.</span></li>
+<li><b>iPhone, iPad:</b> <span>Freera Apply in Safari öffnen, dann Teilen → „Zum Home-Bildschirm“.</span></li></ul>
+
+<h2>Programm für den Computer</h2>
+<p class="muted">Für alle, die ihre Daten lieber auf dem eigenen Rechner haben. Sie melden sich mit Ihrem Konto oder Lizenzschlüssel an.</p>
 <div class="btns">
 <a class="btn" id="mac" href="https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api/download/mac">Mac (Apple-Chip M1–M5)<small>macOS 12 oder neuer</small></a>
 <a class="btn alt" id="intel" href="https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api/download/mac-intel">Mac (Intel-Prozessor)<small>ältere Macs bis 2020</small></a>

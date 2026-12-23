@@ -1,0 +1,51 @@
+:root{--ink:#112f36;--teal:#12383d;--teal2:#0e292e;--soft:#f3f5f1;--mute:#52676a;--org:#d74513;--org2:#b33709;--mint:#e1f3eb}
+body{background:var(--soft)}
+.w{max-width:1280px}
+.blk:first-of-type,nav,.hero{background:#fffcf6}
+nav{border-bottom:1px solid #14363914}
+nav .w{height:82px}
+.logo{letter-spacing:-.25px;font-size:21px}
+button{cursor:pointer;font:inherit}
+.signin,.hero .tour{text-decoration:none;border:0;background:none;color:var(--ink);font-weight:650;font-size:15px}
+.navr{gap:16px}
+.langsel{border:0;background:transparent;max-width:126px}
+.btn{border-radius:13px;font-weight:650}
+nav .btn,.ctas .btn{background:var(--ink);border-color:var(--ink)}
+nav .btn:hover,.ctas .btn:hover{background:#285058;border-color:#285058}
+.hero{padding:48px 0 62px}
+.hero .w{grid-template-columns:1fr 1.03fr;gap:5%}
+.kicker,.scene-top,.sample-top{font-weight:700;font-size:11px;letter-spacing:1.55px;display:flex;align-items:center;gap:9px}
+.kicker span{color:#9eaca7}
+.kicker i{width:9px;height:9px;border-radius:50%;background:#fd5c29;box-shadow:0 0 0 5px #ffe6d6;margin:0 5px}
+.hero h1{font-size:clamp(54px,5.25vw,80px);letter-spacing:-.018em;line-height:1.02;margin:28px 0 24px;text-wrap:balance;overflow-wrap:anywhere}
+.hero h1 em{display:block;color:var(--org);font-style:normal}
+.hero .lead{max-width:29em;line-height:1.6}
+.hero .ctas{gap:22px;align-items:center}
+.hero .tour{display:inline-flex;align-items:center;gap:9px;text-decoration:none;padding:7px 0}
+.hero .tour span{border:1px solid #b5c3bb;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font-size:11px}
+.hero .meta{font-size:13px;margin:17px 0 0}
+.scene{position:relative;background:#b1d1cd url(img/berlin.svg) center/cover;border-radius:32px;aspect-ratio:600/560;isolation:isolate}
+.scene-top,.sample-top,.sample-row{justify-content:space-between}
+.scene-top{margin:5% 6%;font-size:10px}
+.sample{position:absolute;bottom:9%;inset-inline:11%;border-radius:21px;background:#fffefa;padding:5%;box-shadow:0 19px 44px #082a3655}
+.sample:before{content:'';position:absolute;inset:8px 13px -10px;background:#f7ecd5;border-radius:22px;z-index:-1;transform:rotate(-3deg)}
+.sample-top{font-size:10px;letter-spacing:1.2px;color:#577276}
+.job,.sample-row{display:flex;align-items:center;gap:14px}
+.job{margin:17px 0}
+.jobicon{display:grid;place-items:center;width:50px;height:50px;flex-shrink:0;border-radius:14px;background:#ffe4d5;color:#b84316}
+.job strong,.job small{display:block;line-height:1.35}
+.job strong{font:700 clamp(18px,1.65vw,24px)/1.2 'Inter Tight',Inter,sans-serif}
+.job small{color:var(--mute);margin-top:5px}
+.sample-row{border-top:1px solid #1638421a;padding-top:14px;font-size:13px;font-weight:600;color:#16604d}
+.sample-row i{font-style:normal;background:#ddf2e6;border-radius:50%;padding:3px 5px}
+.sample-row div{display:flex;gap:6px;flex-shrink:0}
+.sample-row button{border:1px solid #d5dfd9;background:#fff;border-radius:50%;width:34px;height:34px;font-size:17px;color:var(--ink)}
+.sample-row button:hover{background:var(--ink);color:white}
+.strip{background:var(--ink)}
+.card,.plan{border-radius:24px}
+@media(max-width:1100px){nav ul{display:none}.scene{aspect-ratio:1/1.1}.sample{inset-inline:6%}}
+@media(max-width:850px){.hero .w{grid-template-columns:1fr;gap:32px}.hero h1{font-size:clamp(42px,8vw,64px)}.hero{padding:38px 0}.scene{aspect-ratio:1.18}.hero .lead{max-width:100%}.sample{inset-inline:12%;padding:4%}.hero .w{max-width:670px}}
+@media(max-width:620px){nav .w{height:66px;gap:6px}.navr{gap:6px}.logo{font-size:17px;gap:6px}.logo img{width:28px;height:28px}.langsel{width:94px;font-size:12px;padding:4px}.navr .join{display:none}.signin{font-size:14px;padding:2px}.hero .ctas{gap:13px}.ctas .btn{padding:12px 15px}.hero h1{margin:22px 0 16px}.scene{border-radius:23px;aspect-ratio:1/1.08}.scene-top{font-size:8px}.sample{inset-inline:5%;padding:16px}.sample-top{font-size:9px}.sample-row{font-size:12px;padding-top:10px}.job{margin:11px 0;gap:10px}.jobicon{width:39px;height:39px}.job small{font-size:12px}.job strong{font-size:17px}.hero .meta{font-size:12px}.hero .lead{margin-bottom:20px}}
+.navr .join[hidden]{display:none}
+
+@media(max-width:620px){body #fa-chat-btn{width:44px;height:44px;inset-inline-end:6px;bottom:9px}.sample{inset-inline:4% 12%}.sample-row{gap:4px}.sample-row button{width:30px;height:30px;padding:0}}

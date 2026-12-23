@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#16262f"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Freera Apply – Ihr Lizenzschlüssel</title>
-<style>body{font:17px/1.6 system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;color:#14161a}
+<style>[hidden]{display:none!important}body{font:17px/1.6 system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;color:#14161a}
 h1{font-weight:500}code{display:block;font-size:22px;background:#eef1f3;border:1px solid #16262f;padding:16px;border-radius:8px;margin:14px 0;letter-spacing:1px}
-button{background:#ff5a1f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:16px;cursor:pointer}.langsel{font:15px system-ui,sans-serif;border:1px solid #c9ced3;border-radius:8px;padding:6px 8px;background:#fff}</style><script src="i18n.js"></script>
+button{background:#ff5a1f;color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:16px;cursor:pointer}.go{display:inline-block;background:#ff7745;color:#152f32;font-weight:700;text-decoration:none;border-radius:12px;padding:15px 24px;margin:8px 0}.langsel{font:15px system-ui,sans-serif;border:1px solid #c9ced3;border-radius:8px;padding:6px 8px;background:#fff}</style><script src="i18n.js"></script>
 </head>
 <body>
 <div id="langSlot" style="float:right"></div>
@@ -11,9 +11,12 @@ button{background:#ff5a1f;color:#fff;border:0;border-radius:8px;padding:12px 18p
 <p id="s">Ihr Lizenzschlüssel wird erstellt …</p>
 <code id="k" hidden></code>
 <button id="c" hidden type="button">Schlüssel kopieren</button>
-<ol><li data-t>Laden Sie Freera Apply für Mac oder Windows herunter: <a href="download.html">Download und Installationsanleitung</a>.</li>
-<li>Öffnen Sie das Programm und fügen Sie den Schlüssel unter „Lizenz“ ein.</li>
-<li>Bewahren Sie den Schlüssel auf. Ihr Abo verwalten oder kündigen können Sie im Programm unter „Lizenz → Abo verwalten / kündigen“.</li></ol>
+<p><a class="go" data-to="signup" href="https://app.freeraconsulting.com/konto/login.html?view=signup">Jetzt im Browser starten</a></p>
+<ol><li>Konto mit der E-Mail-Adresse anlegen, die Sie beim Kauf angegeben haben. Ihr Kauf wird dann automatisch gefunden.</li>
+<li>Funktioniert auf Computer und Handy, ohne Installation.</li>
+<li>Bewahren Sie den Schlüssel auf. Sie brauchen ihn nur, wenn Ihr Kauf nicht automatisch gefunden wird oder Sie das Programm nutzen.</li></ol>
+<p><a data-to="link" href="https://app.freeraconsulting.com/konto/login.html?view=link">Beim Kauf eine andere E-Mail benutzt? Mit Lizenzschlüssel verbinden</a></p>
+<p><a href="download.html">Lieber installieren? Für Handy, Mac und Windows</a></p>
 <script>
 {
 const id = new URLSearchParams(location.search).get('session_id'), s = document.getElementById('s'), k = document.getElementById('k'), c = document.getElementById('c');
@@ -26,6 +29,9 @@ async function poll() {
   if (++tries < 20) setTimeout(poll, 1500); else s.textContent = window.siteI18n.t('Das dauert länger als üblich. Bitte schreiben Sie an contact@freeraconsulting.com, wir senden Ihnen den Schlüssel.');
 }
 poll();
+// Sprache der Seite in das Konto mitnehmen
+const links = () => document.querySelectorAll('[data-to]').forEach(a => { const l = window.siteI18n.lang; a.href = 'https://app.freeraconsulting.com/konto/login.html?view=' + a.dataset.to + '&lang=' + (['de', 'en', 'az', 'tr', 'ru'].includes(l) ? l : 'en'); });
+links(); window.siteI18n.onChange(links);
 c.addEventListener('click', () => navigator.clipboard.writeText(k.textContent).then(() => c.textContent = window.siteI18n.t('Kopiert')));
 }
 </script>

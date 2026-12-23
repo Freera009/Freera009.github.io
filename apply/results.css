@@ -1,0 +1,17 @@
+[data-freera-impact][hidden],.review-card[hidden]{display:none!important}
+[data-freera-impact] .impact-counts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.impact-counts>div{border:1px solid #e6e9ec;border-radius:20px;padding:20px;background:#fff;overflow-wrap:anywhere}
+.impact-counts strong{display:block;color:#16262f;font:800 40px "Inter Tight",sans-serif}
+.impact-counts>div:first-child,.impact-counts>div:first-child strong{background:#16262f;color:white}
+.review-box,.review-card{scroll-margin:100px;border-radius:22px;padding:clamp(18px,3vw,34px);background:#f4f6f7;color:#16262f;text-align:left;overflow-wrap:anywhere}
+.review-box{margin-top:32px}.review-box h2,.review-card h2{margin:8px 0}.review-box p,.review-card p{color:#55606b;margin:10px 0 16px}
+.review-actions{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:12px}
+.review-actions a{font-weight:650;color:#16262f;text-decoration:underline;text-underline-offset:4px}
+.review-box button,.review-card button,.outcomes button[type=submit]{padding:12px 20px;min-height:44px;background:#16262f;color:white;font:600 14px Inter,sans-serif;cursor:pointer;border:none;border-radius:24px}
+.review-card button:disabled{opacity:.55}.review-card form,.outcomes form{display:grid;gap:14px;justify-items:start}
+.review-card label,.outcomes label{display:flex;align-items:center;gap:10px}
+.review-card input:not([type=checkbox]),.outcomes input[type=date]{padding:10px;border:1px solid #c5cdd1;background:white;border-radius:10px;width:min(240px,55vw)}
+.review-card input[type=checkbox],.outcomes input[type=checkbox]{width:18px;height:18px;flex-shrink:0;accent-color:#ff5a1f}
+.outcomes details{padding:10px 0;border-bottom:1px solid #e6e9ec}.outcomes summary{cursor:pointer}.outcomes details form{margin-top:10px}
+@media(max-width:680px){[data-freera-impact] .impact-counts{grid-template-columns:1fr 1fr}.impact-counts>div{padding:14px;font-size:13px}}
+@media(max-width:1180px){[data-freera-impact]{padding-left:16px;padding-right:16px}}
