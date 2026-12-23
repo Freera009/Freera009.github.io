@@ -63,7 +63,7 @@ button[disabled]{opacity:.6;cursor:wait}.err{color:#b42318}
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return $('err').textContent = 'Bitte geben Sie eine gültige E-Mail-Adresse an.';
     $('go').disabled = true; $('go').textContent = 'Wird gesendet …';
     try {
-      const r = await fetch(API + '/v1/erklaerung', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ art: 'kuendigung', kuendigungsart, grund, name, email, vertrag }) });
+      const r = await fetch(API + '/v1/erklaerung', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ art: 'kuendigung', kuendigungsart, grund, name, email, vertrag, lang: (() => { try { return localStorage.getItem('fa-lang') || undefined; } catch { } })() }) });
       const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Fehler');
       $('r_eingang').textContent = j.eingangText; $('r_id').textContent = j.id;
       $('r_inhalt').textContent = `${j.details} · Name: ${j.name} · E-Mail: ${j.email} · Vertrag: ${j.vertrag || '(über E-Mail zugeordnet)'}`;

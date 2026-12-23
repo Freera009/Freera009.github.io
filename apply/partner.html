@@ -51,7 +51,7 @@ function showStats(s) {
   el.innerHTML = STATS(s);
 }
 if (q.get('code') && q.get('t')) {
-  fetch(API + '/v1/partner/stats?code=' + encodeURIComponent(q.get('code')) + '&t=' + encodeURIComponent(q.get('t'))).then(r => r.ok ? r.json() : null).then(s => {
+  fetch(API + '/v1/partner/stats?code=' + encodeURIComponent(q.get('code')) + '&t=' + encodeURIComponent(q.get('t')) + '&lang=' + document.documentElement.lang).then(r => r.ok ? r.json() : null).then(s => {
     if (s) showStats(s);
   });
   if (window.siteI18n) window.siteI18n.onChange(() => { if (lastStats) showStats(lastStats); });
@@ -62,7 +62,7 @@ function STATS(s) {
       '<div class="card"><b>' + t('Ihr Code:') + '</b> ' + s.code + '<br><b>' + t('Ihr Link:') + '</b> <a href="' + s.link + '">' + s.link + '</a><br><span class="mute">' + t('Ihre Follower erhalten 20 % Rabatt im ersten Monat. Sie erhalten {p} % vom Nettobetrag für {m} Monate.', { p: s.pct, m: s.months }) + '</span></div>';
 }
 const send = async (form, path, msg, ok) => {
-  const f = Object.fromEntries(new FormData(form)); f.terms = !!form.terms?.checked; if (f.code) f.code = f.code.toUpperCase();
+  const f = Object.fromEntries(new FormData(form)); f.terms = !!form.terms?.checked; if (f.code) f.code = f.code.toUpperCase(); f.lang = document.documentElement.lang;
   const m = document.getElementById(msg); m.textContent = t('Wird gesendet …');
   try { const r = await fetch(API + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(f) }); m.textContent = r.ok ? t(ok) : r.status === 409 ? t('Dieser Code ist schon vergeben. Bitte einen anderen wählen.') : t('Bitte prüfen Sie Ihre Angaben.'); if (r.ok) form.reset(); }
   catch (e) { m.textContent = t('Senden hat nicht geklappt. Schreiben Sie uns: contact@freeraconsulting.com'); }
