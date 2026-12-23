@@ -14,7 +14,6 @@ const ALIAS = { nb: 'no', nn: 'no', fil: 'tl', iw: 'he', in: 'id' };
 const API = 'https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api';
 const COL = { en: 0, tr: 1, az: 2, ru: 3 };
 const T = {
-"Freera Auszeit": ["Freera time out", "Freera molası", "Freera fasiləsi", "Пауза с Freera"],
 "Stücke": ["tracks", "parça", "musiqi", "треков"],
 "Zufällige Reihenfolge": ["Shuffle", "Karışık çal", "Qarışıq oxut", "Вперемешку"],
 "Vorheriges Stück": ["Previous track", "Önceki parça", "Əvvəlki musiqi", "Предыдущий трек"],
@@ -103,7 +102,8 @@ const T = {
 "Jazz im Büro": ["Office jazz", "Ofis cazı", "Ofis cazı", "Джаз для офиса"],
 "Winterjazz": ["Cozy winter jazz", "Kış cazı", "Qış cazı", "Зимний джаз"],
 "Klassik & Piano": ["Classical & piano", "Klasik ve piyano", "Klassik və piano", "Классика и фортепиано"],
-"Fokus": ["Deep work", "Derin odak", "Dərin iş", "Глубокая работа"],
+"Handpan-Meditation": ["Handpan meditation", "Handpan meditasyonu", "Handpan meditasiya", "Медитация с ханг-драмом"],
+"Titelliste": ["Track list", "Parça listesi", "Musiqi siyahısı", "Список треков"],
 "Bossa & Latin": ["Bossa & Latin", "Bossa ve Latin", "Bossa və latin", "Босса и латино"],
 "Motivation": ["Motivation", "Motivasyon", "Motivasiya", "Мотивация"],
 "Meditation": ["Meditation", "Meditasyon", "Meditasiya", "Медитация"],
