@@ -204,7 +204,7 @@ finding-movement|Finding Movement|m|116|3ggrkonivnjkhmcpmqkcikuzpqmtjimfkhjiithb
   const rise = (sec, from = 0) => { clearInterval(fade); const t0 = Date.now(), a = Math.min(vol, Math.max(0.005, from)); audio.volume = a; fade = setInterval(() => { const p = Math.min(1, (Date.now() - t0) / 1000 / sec); audio.volume = a + (vol - a) * p * p; if (p === 1) clearInterval(fade); }, 40); };
   let warm = null; // Stück, das eine im Voraus geladene Seite schon im Speicher hat
   const load = () => { const f = T[at].file, src = warm?.file === f ? warm.url : BASE + f + '.mp3'; if (audio.dataset.file !== f) { audio.dataset.file = f; audio.src = src; } };
-  async function play(sec = 1.2, from) { load(); rise(sec, from); try { await audio.play(); fails = 0; beat(); } catch (e) { if (e.name === 'NotAllowedError') arm(); } paint(); }
+  async function play(sec = 1.2, from) { if (read()?.aus) cookie('', 0); load(); rise(sec, from); try { await audio.play(); fails = 0; beat(); } catch (e) { if (e.name === 'NotAllowedError') arm(); } paint(); }
   function go(i, back) { if (!back && i !== at) trail = [...trail, at].slice(-60); at = i; jump = 0; put('fa-musik-nr', at + 1); const p = play(); reveal(); return p; }
   const pool = () => T.map((_, i) => i).filter(i => !mood || T[i].mood === mood);
   function next() { const l = pool(); if (shuffle) { const rest = l.filter(i => i !== at && !trail.slice(-Math.floor(l.length / 2)).includes(i)); return go(rest[Math.floor(Math.random() * rest.length)] ?? l[0]); } return go(l.find(i => i > at) ?? l[0]); }
