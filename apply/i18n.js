@@ -14,6 +14,13 @@ const ALIAS = { nb: 'no', nn: 'no', fil: 'tl', iw: 'he', in: 'id' };
 const API = 'https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api';
 const COL = { en: 0, tr: 1, az: 2, ru: 3 };
 const T = {
+"Freera Auszeit": ["Freera time out", "Freera molası", "Freera fasiləsi", "Пауза с Freera"],
+"Stücke": ["tracks", "parça", "musiqi", "треков"],
+"Zufällige Reihenfolge": ["Shuffle", "Karışık çal", "Qarışıq oxut", "Вперемешку"],
+"Vorheriges Stück": ["Previous track", "Önceki parça", "Əvvəlki musiqi", "Предыдущий трек"],
+"Stück wiederholen": ["Repeat track", "Parçayı tekrarla", "Musiqini təkrarla", "Повторять трек"],
+"Position im Stück": ["Position in track", "Parçadaki konum", "Musiqidəki yer", "Позиция в треке"],
+"Ton an oder aus": ["Sound on or off", "Sesi aç veya kapat", "Səsi aç və ya bağla", "Включить или выключить звук"],
 "Karriere beginnt bei Ihnen selbst.": ["A career starts with yourself.", "Kariyer önce kendinizle başlar.", "Karyera özünüzdən başlayır.", "Карьера начинается с вас."],
 "Bewerben kostet Kraft. Wer zur Ruhe kommt, an sich arbeitet und den eigenen Wert kennt, geht sicherer ins nächste Gespräch.": ["Applying takes energy. When you find calm, work on yourself and know your worth, you walk into the next interview with more confidence.", "Başvurmak enerji ister. İç huzurunu bulan, kendi üzerinde çalışan ve değerini bilen kişi bir sonraki görüşmeye daha güvenli gider.", "İş axtarmaq güc aparır. Daxili sakitliyini tapan, öz üzərində işləyən və dəyərini bilən insan növbəti müsahibəyə daha arxayın gedir.", "Поиск работы отнимает силы. Кто находит внутренний покой, работает над собой и знает себе цену, идёт на собеседование увереннее."],
 "Drei Minuten für Sie: Musik an, tief durchatmen, weitermachen.": ["Three minutes for you: music on, take a deep breath, carry on.", "Size üç dakika: müziği açın, derin nefes alın, devam edin.", "Özünüzə üç dəqiqə: musiqini açın, dərindən nəfəs alın, davam edin.", "Три минуты для себя: включите музыку, вдохните глубже и продолжайте."],

@@ -146,7 +146,7 @@ details[open] summary::after{content:"–"}
 details p{margin:10px 0 0;color:var(--mute)}
 .gap{height:16px}
 .contact{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(28px,5vw,70px);align-items:start}.contact .mail{font-weight:700;font-size:18px;overflow-wrap:anywhere}
-#contactForm{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;border:1px solid var(--rule);border-radius:24px;padding:clamp(20px,3vw,32px)}#contactForm .full{grid-column:1/-1;margin:0}#contactForm label{display:grid;gap:6px;font-weight:650;font-size:15px}#contactForm input,#contactForm textarea{font:inherit;font-weight:450;font-size:16px;width:100%;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:#fff;color:var(--ink)}#contactForm textarea{resize:vertical}#contactForm [aria-invalid=true]{border-color:#c0341d}#contactForm :focus-visible{outline:3px solid #fc8147;outline-offset:2px}#contactForm .trap{position:absolute;left:-9999px}.send{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.send p{margin:0;font-weight:600}.contact .small{font-size:14px}
+#contactForm{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;border:1px solid var(--rule);border-radius:24px;padding:clamp(20px,3vw,32px)}#contactForm .full{grid-column:1/-1;margin:0}#contactForm label{display:grid;gap:6px;font-weight:650;font-size:15px}#contactForm input,#contactForm textarea{font:inherit;font-weight:450;font-size:16px;width:100%;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:#fff;color:var(--ink)}#contactForm textarea{resize:vertical}#contactForm [aria-invalid=true]{border-color:#c0341d}#contactForm :focus-visible{outline:3px solid #fc8147;outline-offset:2px}#contactForm .trap{position:absolute;left:0;opacity:0;pointer-events:none;width:1px;height:1px;overflow:hidden}.send{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.send p{margin:0;font-weight:600}.contact .small{font-size:14px}
 @media(max-width:760px){.contact,#contactForm{grid-template-columns:minmax(0,1fr)}}
 
 footer{padding:34px 0;font-size:14px;color:var(--mute)}
@@ -221,11 +221,13 @@ footer{padding:34px 0;font-size:14px;color:var(--mute)}
 </div></div></section>
 
 <section class="sec calm" id="musik"><div class="w">
-<div class="calmtext"><h2>Karriere beginnt bei Ihnen selbst.</h2><p>Bewerben kostet Kraft. Wer zur Ruhe kommt, an sich arbeitet und den eigenen Wert kennt, geht sicherer ins nächste Gespräch.</p><p class="tip">Drei Minuten für Sie: Musik an, tief durchatmen, weitermachen.</p></div>
-<div class="player"><div class="moods"><button type="button" data-mood="" aria-pressed="true">Alles</button><button type="button" data-mood="j">Jazz Lounge</button><button type="button" data-mood="m">Meditation</button></div>
-<div class="now"><i aria-hidden="true"><s></s><s></s><s></s><s></s></i><span data-no-t><b></b><small></small></span></div>
-<div class="keys" data-no-t><button type="button" class="big" data-m="play">▶</button><button type="button" data-m="next">⏭</button><input type="range" min="5" max="100" aria-label="Lautstärke"></div>
-<details class="credits"><summary>Musik und Lizenzen</summary><p>Die Stücke wurden gekürzt und in der Lautstärke angepasst.</p><ul data-no-t></ul></details></div>
+<div class="calmtext"><h2>Karriere beginnt bei Ihnen selbst.</h2><div><p>Bewerben kostet Kraft. Wer zur Ruhe kommt, an sich arbeitet und den eigenen Wert kennt, geht sicherer ins nächste Gespräch.</p><p class="tip">Drei Minuten für Sie: Musik an, tief durchatmen, weitermachen.</p></div></div>
+<div class="player">
+<div class="mcover"><img alt="" width="320" height="320"><div class="now" data-no-t><b></b><small></small></div></div>
+<div class="side"><div class="listhead"><div><h3>Freera Auszeit</h3><small class="sum" data-no-t></small></div><div class="moods"><button type="button" data-mood="" aria-pressed="true">Alles</button><button type="button" data-mood="j">Jazz Lounge</button><button type="button" data-mood="m">Meditation</button></div></div><ol class="tracks" data-no-t></ol></div>
+<div class="bar" data-no-t dir="ltr"><div class="keys"></div><div class="seek"><span class="t0">0:00</span><div><div class="wave" aria-hidden="true"></div><input type="range" min="0" value="0" step="1" aria-label="Position im Stück"></div><span class="t1"></span></div><div class="vol"><button type="button"></button><input type="range" min="0" max="100" aria-label="Lautstärke"></div></div>
+</div>
+<details class="credits"><summary>Musik und Lizenzen</summary><p>Die Stücke wurden gekürzt und in der Lautstärke angepasst.</p><ul data-no-t></ul></details>
 </div></section>
 
 <section class="sec tour" id="rundgang"><div class="w">
