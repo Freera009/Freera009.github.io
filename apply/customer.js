@@ -14,7 +14,8 @@
     firms:'Für Unternehmen|For companies|Şirkətlər üçün|Şirketler için|Для компаний'
   };
   const langs=['de','en','az','tr','ru'];
-  const t=k=>messages[k].split('|')[langs.indexOf(siteI18n.lang)]||messages[k].split('|')[1];
+  // Weitere Sprachen: Übersetzung vom Server über den deutschen Text (i18n.js)
+  const t=k=>{const m=messages[k].split('|'),i=langs.indexOf(siteI18n.lang);return i>=0?m[i]:siteI18n.t(m[0]);};
   // Einladung eines Freundes (?ref=) in das Konto mitnehmen
   let friend='';try{const a=JSON.parse(localStorage.getItem('fa-att')||'{}');if(/^R[A-Z0-9]{6}$/.test(a.ref||''))friend='&freund='+a.ref;}catch{}
   function paint(){

@@ -8,12 +8,20 @@ const MORE = [['ar', 'العربية'], ['am', 'አማርኛ'], ['bn', 'বা�
   ['ja', '日本語'], ['ka', 'ქართული'], ['kk', 'Қазақша'], ['ko', '한국어'], ['ku', 'Kurdî'], ['lt', 'Lietuvių'], ['lv', 'Latviešu'], ['mk', 'Македонски'], ['ms', 'Bahasa Melayu'], ['nl', 'Nederlands'],
   ['no', 'Norsk'], ['pl', 'Polski'], ['ps', 'پښتو'], ['pt', 'Português'], ['ro', 'Română'], ['sk', 'Slovenčina'], ['sl', 'Slovenščina'], ['so', 'Soomaali'], ['sq', 'Shqip'], ['sr', 'Srpski'],
   ['sv', 'Svenska'], ['ta', 'தமிழ்'], ['th', 'ไทย'], ['ti', 'ትግርኛ'], ['tl', 'Filipino'], ['uk', 'Українська'], ['ur', 'اردو'], ['uz', 'Oʻzbekcha'], ['vi', 'Tiếng Việt'], ['zh', '中文']];
+const NAME = Object.fromEntries([...LANGS, ...MORE]);
 const RTL = ['ar', 'fa', 'he', 'ur', 'ps'];
 const ALIAS = { nb: 'no', nn: 'no', fil: 'tl', iw: 'he', in: 'id' };
 const API = 'https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api';
 const COL = { en: 0, tr: 1, az: 2, ru: 3 };
 const T = {
-"Anschreiben ist fertig": ["Cover letter is ready", "Ön yazı hazır", "Motivasiya məktubu hazırdır", "Письмо готово"],
+"Ihr nächster Job": ["Your next job", "Bir sonraki işiniz", "Növbəti işiniz", "Ваша новая работа"],
+"in Deutschland.": ["in Germany.", "Almanya’da.", "Almaniyada.", "в Германии."],
+"Freera sucht passende Stellen und Ausbildungsplätze, schreibt Ihre Anschreiben und füllt Formulare aus. Sie entscheiden, was versendet wird.": ["Find jobs and apprenticeships, get a tailored cover letter and fill out forms with Freera. You decide what gets sent.", "Freera iş ve Ausbildung fırsatları bulur, ön yazı hazırlar ve formları doldurur. Neyin gönderileceğine siz karar verirsiniz.", "Freera sizə uyğun iş və Ausbildung yerlərini tapır, hər vakansiya üçün motivasiya məktubu yazır və formaları doldurur. Nəyin göndəriləcəyinə siz qərar verirsiniz.", "Freera ищет вакансии и места для Ausbildung, пишет сопроводительные письма и заполняет формы. Вы решаете, что отправить."],
+"Anmelden": ["Sign in", "Giriş yap", "Daxil ol", "Войти"],
+"Registrieren": ["Sign up", "Kayıt ol", "Qeydiyyat", "Регистрация"],
+"Konto erstellen": ["Create account", "Hesap oluştur", "Hesab yarat", "Создать аккаунт"],
+"Konto kostenlos · Pakete ab 29 € im Monat, monatlich kündbar": ["Free account · plans from €29 a month, cancel monthly", "Hesap ücretsiz · paketler ayda 29 €’dan, aylık iptal", "Hesab pulsuz · paketlər ayda 29 €-dan, hər ay ləğv etmək olar", "Аккаунт бесплатный · пакеты от 29 € в месяц, отмена помесячно"],
+"Für Unternehmen": ["For companies", "Şirketler için", "Şirkətlər üçün", "Для компаний"],
 "Wartet auf Ihre Freigabe": ["Waiting for your approval", "Onayınızı bekliyor", "Təsdiqinizi gözləyir", "Ждёт вашего одобрения"],
 "Offene Stellen ansehen": ["See open jobs", "Açık ilanlara bak", "Açıq elanlara bax", "Смотреть вакансии"],
 "Einladung erkannt": ["Invitation recognised", "Davet tanındı", "Dəvət tanındı", "Приглашение распознано"],
@@ -21,7 +29,7 @@ const T = {
 "offene Stellen, laufend neu": ["open jobs, constantly refreshed", "açık ilan, sürekli yenilenir", "açıq elan, daim yenilənir", "вакансий, постоянно обновляются"],
 "Quellen, darunter Karriereseiten großer Arbeitgeber": ["sources, including career pages of major employers", "kaynak, büyük işverenlerin kariyer sayfaları dahil", "mənbə, böyük şirkətlərin karyera səhifələri daxil", "источников, включая карьерные сайты крупных компаний"],
 "Berufe im Verzeichnis": ["occupations in the directory", "meslek dizinde", "peşə siyahıda", "профессий в каталоге"],
-"Sprachen für die ganze Oberfläche": ["languages for the whole interface", "dilde tüm arayüz", "dildə bütün sistem", "языков интерфейса"],
+"Sprachen auf dieser Website": ["languages on this website", "dilde web sitesi", "dildə veb-sayt", "языков на этом сайте"],
 "Nicht noch ein Chatbot.": ["Not another chatbot.", "Bir chatbot daha değil.", "Adi bir çatbot deyil.", "Не очередной чат-бот."],
 "Hinter Freera arbeitet ein eigenes System für den deutschen Arbeitsmarkt. Es nimmt Ihnen den ganzen Weg ab, vom Finden der Stelle bis zum Gesprächstermin.": ["Behind Freera is our own system for the German job market. It takes the whole path off your hands, from finding the job to the interview date.", "Freera'nın arkasında Alman iş piyasası için kendi sistemimiz çalışır. İlanı bulmaktan mülakat tarihine kadar bütün yolu üstlenir.", "Freera-nın arxasında Almaniya əmək bazarı üçün öz sistemimiz işləyir. Elanı tapmaqdan müsahibə tarixinə qədər bütün yolu öz üzərinə götürür.", "За Freera стоит собственная система для рынка труда Германии. Она берёт на себя весь путь: от поиска вакансии до даты собеседования."],
 "Sammeln": ["Collect", "Toplar", "Toplayır", "Собирает"],
@@ -31,7 +39,6 @@ const T = {
 "Bewerten": ["Score", "Değerlendirir", "Qiymətləndirir", "Оценивает"],
 "Passung in Prozent, mit Begründung und dem, was noch fehlt.": ["Match in percent, with reasons and what is still missing.", "Yüzde olarak uyum, gerekçesi ve eksik olanlarla.", "Faizlə uyğunluq, izahı və nəyin çatmadığı ilə.", "Совпадение в процентах, с пояснением и тем, чего не хватает."],
 "Schreiben": ["Write", "Yazar", "Yazır", "Пишет"],
-"Ein eigenes Anschreiben nach DIN 5008, auf Deutsch oder Englisch.": ["An individual DIN 5008 cover letter in German or English.", "DIN 5008'e uygun, Almanca veya İngilizce özel ön yazı.", "DIN 5008 üzrə, almanca və ya ingiliscə ayrıca motivasiya məktubu.", "Отдельное письмо по DIN 5008 на немецком или английском."],
 "Ausfüllen": ["Fill in", "Doldurur", "Doldurur", "Заполняет"],
 "Das Formular samt Lebenslauf. Einmal beantwortete Fragen merkt sich Freera.": ["The form, CV included. Freera remembers questions you have answered once.", "Formu, özgeçmişle birlikte. Bir kez yanıtladığınız soruları hatırlar.", "Formanı, CV ilə birlikdə. Bir dəfə cavabladığınız sualları yadda saxlayır.", "Анкету вместе с резюме. Ответы, данные один раз, Freera запоминает."],
 "Nachhalten": ["Follow up", "Takip eder", "İzləyir", "Отслеживает"],
@@ -479,11 +486,13 @@ function set(l) { if (!ok(l)) return; lang = l; try { localStorage.setItem('fa-l
 function picker() {
   const sel = document.createElement('select'); sel.id = 'langSel'; sel.setAttribute('aria-label', 'Sprache / Language');
   sel.setAttribute('data-no-t', ''); sel.className = 'langsel';
-  // Oben nur Deutsch und Englisch, alle anderen Sprachen darunter (alphabetisch)
-  for (const [v, l] of LANGS.slice(0, 2)) { const o = document.createElement('option'); o.value = v; o.textContent = l; sel.append(o); }
-  const g = document.createElement('optgroup'); g.label = '────────';
-  for (const [v, l] of [...LANGS.slice(2), ...MORE].sort((a, b) => a[1].localeCompare(b[1]))) { const o = document.createElement('option'); o.value = v; o.textContent = l; g.append(o); }
-  sel.append(g);
+  // Oben Deutsch und Englisch, dann die in Deutschland häufigsten Sprachen, danach alle anderen alphabetisch
+  const all = [...LANGS, ...MORE], top = ['de', 'en'], often = ['tr', 'ar', 'uk', 'ru', 'pl', 'ro', 'es', 'fr', 'it'];
+  const rest = all.map(x => x[0]).filter(v => ![...top, ...often].includes(v)).sort((x, y) => NAME[x].localeCompare(NAME[y]));
+  for (const [i, group] of [top, often, rest].entries()) {
+    const g = i ? document.createElement('optgroup') : sel; if (i) { g.label = '────────'; sel.append(g); }
+    for (const v of group) { const o = document.createElement('option'); o.value = v; o.textContent = NAME[v]; g.append(o); }
+  }
   sel.value = lang; sel.onchange = () => set(sel.value);
   return sel;
 }
