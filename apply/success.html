@@ -30,7 +30,8 @@ async function poll() {
 }
 poll();
 // Sprache der Seite in das Konto mitnehmen
-const links = () => document.querySelectorAll('[data-to]').forEach(a => { const l = window.siteI18n.lang; a.href = 'https://app.freeraconsulting.com/konto/login.html?view=' + a.dataset.to + '&lang=' + (['de', 'en', 'az', 'tr', 'ru'].includes(l) ? l : 'en'); });
+let freund = ''; try { const a = JSON.parse(localStorage.getItem('fa-att') || '{}'); if (/^R[A-Z0-9]{6}$/.test(a.ref || '')) freund = '&freund=' + a.ref; } catch (e) {}
+const links = () => document.querySelectorAll('[data-to]').forEach(a => { const l = window.siteI18n.lang; a.href = 'https://app.freeraconsulting.com/konto/login.html?view=' + a.dataset.to + '&lang=' + (['de', 'en', 'az', 'tr', 'ru'].includes(l) ? l : 'en') + freund; });
 links(); window.siteI18n.onChange(links);
 c.addEventListener('click', () => navigator.clipboard.writeText(k.textContent).then(() => c.textContent = window.siteI18n.t('Kopiert')));
 }

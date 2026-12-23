@@ -13,6 +13,16 @@ const ALIAS = { nb: 'no', nn: 'no', fil: 'tl', iw: 'he', in: 'id' };
 const API = 'https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api';
 const COL = { en: 0, tr: 1, az: 2, ru: 3 };
 const T = {
+"Stellen finden, Anschreiben schreiben, Formulare ausfüllen. Sie geben jede Bewerbung frei.": ["Find jobs, write cover letters, fill in forms. You approve every application.", "İş bulma, ön yazı, form doldurma. Her başvuruyu siz onaylarsınız.", "İş tapmaq, motivasiya məktubu, forma doldurmaq. Hər müraciəti siz təsdiqləyirsiniz.", "Поиск вакансий, письма, анкеты. Каждый отклик подтверждаете вы."],
+"Bewerten Sie uns auf": ["Review us on", "Bizi değerlendirin:", "Bizi qiymətləndirin:", "Оцените нас на"],
+"Service": ["Service", "Hizmetler", "Xidmət", "Сервис"],
+"Stellen suchen": ["Find jobs", "İş ara", "İş axtar", "Поиск вакансий"],
+"Mein Konto": ["My account", "Hesabım", "Hesabım", "Мой аккаунт"],
+"App installieren": ["Install the app", "Uygulamayı yükle", "Tətbiqi quraşdır", "Установить приложение"],
+"Freunde einladen": ["Invite friends", "Arkadaşını davet et", "Dostunu dəvət et", "Пригласить друга"],
+"Affiliate-Programm": ["Affiliate programme", "Affiliate programı", "Affiliate proqramı", "Партнёрская программа"],
+"Rechtliches": ["Legal", "Yasal", "Hüquqi", "Правовая информация"],
+"Keine Arbeitsvermittlung.": ["Not an employment agency.", "İş bulma kurumu değildir.", "İş agentliyi deyil.", "Не кадровое агентство."],
 "Hier klicken, um die Nachricht mit Ihrem E-Mail-Programm zu senden": ["Click here to send the message with your email app", "Mesajı e-posta uygulamanızla göndermek için buraya tıklayın", "Mesajı e-poçt proqramınızla göndərmək üçün bura basın", "Нажмите здесь, чтобы отправить сообщение через вашу почту"],
 "Kontakt": ["Contact", "İletişim", "Əlaqə", "Контакты"],
 "Frage, Problem oder Idee? Füllen Sie das Formular aus oder schreiben Sie uns eine E-Mail.": ["Question, problem or idea? Fill in the form or send us an email.", "Soru, sorun ya da fikir mi var? Formu doldurun veya bize e-posta yazın.", "Sualınız, probleminiz və ya fikriniz var? Formu doldurun və ya bizə e-poçt yazın.", "Вопрос, проблема или идея? Заполните форму или напишите нам на почту."],

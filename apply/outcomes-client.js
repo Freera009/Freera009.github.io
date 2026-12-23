@@ -16,6 +16,3 @@ export const claimStart=(ref,date)=>post('outcomes',{action:'claim',ref,date});
 export const storyConsent=(ref,allow)=>post('outcomes',{action:'consent',ref,allow});
 export const reviewStatus=()=>post('trustpilot');
 export const reviewLink=(name,shareEmail)=>post('trustpilot',{action:'link',name,shareEmail});
-
-// Öffentliches Trustpilot-Profil. Nur ein Link mit eigenem Logo-Bild: Beim Seitenaufruf geht nichts an Trustpilot.
-export const REVIEW_PAGE='https://www.trustpilot.com/review/freeraconsulting.com';

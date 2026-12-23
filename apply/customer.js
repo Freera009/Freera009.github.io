@@ -27,10 +27,12 @@
     $('jobName').textContent=jobs[index][0];$('jobPlace').textContent=jobs[index][1];$('jobCount').textContent='0'+(index+1)+' / 03';
   }
   $('jobNext').onclick=()=>job(1);$('jobPrev').onclick=()=>job(-1);
+  // Einladung eines Freundes (?ref=) in das Konto mitnehmen
+  let friend='';try{const a=JSON.parse(localStorage.getItem('fa-att')||'{}');if(/^R[A-Z0-9]{6}$/.test(a.ref||''))friend='&freund='+a.ref;}catch{}
   function paint(){
     const lang=langs.includes(siteI18n.lang)?siteI18n.lang:'en';
     document.querySelectorAll('[data-copy]').forEach(el=>{el.textContent=t(el.dataset.copy);});
-    document.querySelectorAll('[data-app]').forEach(a=>{a.href=app+a.dataset.app+(a.dataset.app.includes('?')?'&':'?')+'lang='+lang+(a.dataset.hash||'');});
+    document.querySelectorAll('[data-app]').forEach(a=>{a.href=app+a.dataset.app+(a.dataset.app.includes('?')?'&':'?')+'lang='+lang+friend+(a.dataset.hash||'');});
     $('jobNext').setAttribute('aria-label',t('next'));$('jobPrev').setAttribute('aria-label',t('prev'));job(0);
   }
   siteI18n.onChange(paint);paint();
