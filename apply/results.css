@@ -15,4 +15,4 @@
 .outcomes details{padding:10px 0;border-bottom:1px solid #e6e9ec}.outcomes summary{cursor:pointer}.outcomes details form{margin-top:10px}
 @media(max-width:680px){[data-freera-impact] .impact-counts{grid-template-columns:1fr 1fr}.impact-counts>div{padding:14px;font-size:13px}}
 @media(max-width:1180px){[data-freera-impact]{padding-left:16px;padding-right:16px}}
-.review-target:empty{display:none}.review-target{max-width:360px;margin-top:12px}.review-box .review-actions~p{font-size:13px;margin-bottom:0}
+.tp{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #c5cdd1;border-radius:14px;padding:12px 20px;min-height:44px;color:#16262f;font-weight:650;text-decoration:none}.tp:hover{border-color:#16262f}.tp img{display:block;height:33px;width:auto}

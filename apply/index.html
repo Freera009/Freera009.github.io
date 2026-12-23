@@ -127,7 +127,7 @@ nav .btn{padding:8px 18px;min-height:40px;font-size:15px}
 .plan ul{padding-left:18px;margin:14px 0 22px;flex:1}.plan li{margin-bottom:5px}
 .plan .btn{justify-content:center}
 .pay{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
-.pay span{background:#fff;border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--mute);box-shadow:0 0 0 1px var(--rule)}
+.pay img{display:block;height:36px;width:auto}
 .note{color:var(--mute);font-size:14px;margin-top:18px;text-align:center}
 @media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
 
@@ -145,6 +145,9 @@ summary::after{content:"+";color:var(--org);font-size:22px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{margin:10px 0 0;color:var(--mute)}
 .gap{height:16px}
+.contact{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(28px,5vw,70px);align-items:start}.contact .mail{font-weight:700;font-size:18px;overflow-wrap:anywhere}
+#contactForm{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;border:1px solid var(--rule);border-radius:24px;padding:clamp(20px,3vw,32px)}#contactForm .full{grid-column:1/-1;margin:0}#contactForm label{display:grid;gap:6px;font-weight:650;font-size:15px}#contactForm input,#contactForm textarea{font:inherit;font-weight:450;font-size:16px;width:100%;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:#fff;color:var(--ink)}#contactForm textarea{resize:vertical}#contactForm [aria-invalid=true]{border-color:#c0341d}#contactForm :focus-visible{outline:3px solid #fc8147;outline-offset:2px}#contactForm .trap{position:absolute;left:-9999px}.send{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.send p{margin:0;font-weight:600}.contact .small{font-size:14px}
+@media(max-width:760px){.contact,#contactForm{grid-template-columns:minmax(0,1fr)}}
 
 footer{padding:34px 0;font-size:14px;color:var(--mute)}
 footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -171,7 +174,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="blk">
 <nav><div class="w">
 <a class="logo" href="./"><img class="mark" src="favicon.svg" alt="" width="34" height="34">Freera Apply</a>
-<ul><li><a href="#was">Funktionen</a></li><li><a href="#rundgang">Rundgang</a></li><li><a href="#preise">Preise</a></li><li><a href="#faq">Fragen</a></li><li><a data-app="/jobs/" data-no-t data-copy="jobs" href="https://app.freeraconsulting.com/jobs/">Stellen</a></li><!-- Für Unternehmen: erst zeigen, wenn die Registrierung offen ist (FA_INTERNAL_SECRET gesetzt): <li><a data-app="/teams/" data-hash="#firma" data-no-t data-copy="firms" href="https://app.freeraconsulting.com/teams/#firma">Für Unternehmen</a></li> --></ul>
+<ul><li><a href="#was">Funktionen</a></li><li><a href="#rundgang">Rundgang</a></li><li><a href="#preise">Preise</a></li><li><a href="#faq">Fragen</a></li><li><a href="#kontakt">Kontakt</a></li><li><a data-app="/jobs/" data-no-t data-copy="jobs" href="https://app.freeraconsulting.com/jobs/">Stellen</a></li><!-- Für Unternehmen: erst zeigen, wenn die Registrierung offen ist (FA_INTERNAL_SECRET gesetzt): <li><a data-app="/teams/" data-hash="#firma" data-no-t data-copy="firms" href="https://app.freeraconsulting.com/teams/#firma">Für Unternehmen</a></li> --></ul>
 <span class="navr"><span id="langSlot"></span><a class="signin" data-app="/konto/login.html" data-no-t data-copy="login" href="https://app.freeraconsulting.com/konto/login.html">Anmelden</a><a class="btn plain join" data-app="/konto/login.html?view=signup" data-no-t data-copy="register" href="https://app.freeraconsulting.com/konto/login.html?view=signup">Registrieren</a></span>
 </div></nav>
 
@@ -243,7 +246,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <li><b>Im Browser anmelden</b><span>Auf Computer oder Handy, ohne Installation. Ihr Kauf wird über Ihre E-Mail-Adresse gefunden.</span></li>
 <li><b>Lebenslauf hochladen, fertig</b><span>Lebenslauf einlesen, kurzes KI-Interview – nach etwa 10 Minuten kommen die ersten Stellen.</span></li>
 </ol></div>
-<div class="pay"><span>Karte</span><span>Apple Pay</span><span>Google Pay</span><span>Revolut Pay</span><span>Klarna</span></div>
+<div class="pay" data-no-t><img src="img/pay/visa.svg" alt="Visa" title="Visa" width="57" height="36" loading="lazy"><img src="img/pay/mastercard.svg" alt="Mastercard" title="Mastercard" width="57" height="36" loading="lazy"><img src="img/pay/amex.svg" alt="American Express" title="American Express" width="57" height="36" loading="lazy"><img src="img/pay/applepay.svg" alt="Apple Pay" title="Apple Pay" width="57" height="36" loading="lazy"><img src="img/pay/googlepay.svg" alt="Google Pay" title="Google Pay" width="57" height="36" loading="lazy"><img src="img/pay/revolut.svg" alt="Revolut Pay" title="Revolut Pay" width="57" height="36" loading="lazy"><img src="img/pay/klarna.svg" alt="Klarna" title="Klarna" width="57" height="36" loading="lazy"></div>
 <div class="after refund"><h3>Geld zurück und Kündigung – klar geregelt</h3><ul>
 <li><b>Vor der Aktivierung</b><span>14 Tage lang volles Geld zurück, ohne Angabe von Gründen.</span></li>
 <li><b>Nach der Aktivierung</b><span>Bereits bezahlte Monate erstatten wir nicht. Sie nutzen Freera Apply bis zum Ende der bezahlten Zeit weiter.</span></li>
@@ -269,7 +272,19 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="sec faqw" id="faq"><div class="w">
 <div class="center" style="margin-bottom:16px"><h2>Häufige Fragen</h2></div>
 <div id="qa"></div>
-<p style="text-align:center;margin-top:28px" class="mute">Noch Fragen? Schreiben Sie uns: <b>contact@freeraconsulting.com</b></p>
+</div></section>
+
+<section class="sec" id="kontakt"><div class="w contact">
+<div><h2>Kontakt</h2><p class="mute">Frage, Problem oder Idee? Füllen Sie das Formular aus oder schreiben Sie uns eine E-Mail.</p>
+<p><a class="mail" href="mailto:contact@freeraconsulting.com" data-no-t>contact@freeraconsulting.com</a></p></div>
+<form id="contactForm" novalidate>
+<label><span>Name</span><input name="name" maxlength="120" autocomplete="name" required></label>
+<label><span>E-Mail-Adresse</span><input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+<label class="full"><span>Nachricht</span><textarea name="message" rows="6" maxlength="4000" required></textarea></label>
+<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<div class="full send"><button class="btn" type="submit">Nachricht senden</button><p id="contactMsg" role="status"></p></div>
+<p class="full small mute"><span>Wir verwenden Ihre Angaben nur, um Ihnen zu antworten.</span> <a href="datenschutz.html#kontaktformular">Datenschutz</a></p>
+</form>
 </div></section>
 
 <section class="sec w" data-freera-impact data-cabinet="https://app.freeraconsulting.com/konto/" hidden></section>
@@ -346,6 +361,24 @@ const renderQa = () => { $('qa').innerHTML = qa.map(([q, a]) => `<details><summa
 renderQa();
 window.siteI18n.onChange(() => { renderPromo(); renderPlans(); renderQa(); [...$('tabs').children].forEach((b, k) => b.textContent = t(S[k][0])); go(cur); });
 
+// Kontaktformular: geht über unseren Server ins Postfach, dort nichts gespeichert
+$('contactForm').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); $('contactMsg').textContent = ''; });
+// Server nicht erreichbar: Der Text geht nicht verloren, sondern öffnet sich fertig im E-Mail-Programm
+function byMail(d) {
+  const a = document.createElement('a'); a.href = 'mailto:contact@freeraconsulting.com?subject=' + encodeURIComponent('Freera Apply: ' + d.name) + '&body=' + encodeURIComponent(d.message.slice(0, 1500));
+  a.textContent = t('Hier klicken, um die Nachricht mit Ihrem E-Mail-Programm zu senden'); $('contactMsg').replaceChildren(a);
+}
+$('contactForm').addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, msg = $('contactMsg'), b = f.querySelector('button'), d = Object.fromEntries(new FormData(f)); let bad;
+  for (const n of ['name', 'email', 'message']) { const x = f.elements[n], ok = x.value.trim() && x.checkValidity(); x.setAttribute('aria-invalid', String(!ok)); if (!ok) bad ||= x; }
+  if (bad) { msg.textContent = t('Bitte füllen Sie alle Felder richtig aus.'); return bad.focus(); }
+  b.disabled = true; msg.textContent = t('Wird gesendet …');
+  try {
+    const r = await fetch(API + '/v1/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...d, lang: siteI18n.lang }) });
+    if (r.ok) { f.reset(); msg.textContent = t('Danke! Ihre Nachricht ist angekommen. Wir antworten per E-Mail.'); } else if (r.status === 429) msg.textContent = t('Zu viele Nachrichten. Bitte schreiben Sie uns eine E-Mail.'); else byMail(d);
+  } catch { byMail(d); }
+  b.disabled = false;
+});
 }
 </script>
 <script src="chat.js" defer></script>
