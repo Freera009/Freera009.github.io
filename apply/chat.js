@@ -6,14 +6,16 @@
   const t = s => (window.siteI18n ? window.siteI18n.t(s) : s);
   const css = `
 #fa-chat,#fa-chat *{box-sizing:border-box}#fa-chat [hidden]{display:none!important}
-#fa-chat-btn{position:fixed;bottom:22px;inset-inline-end:22px;z-index:60;width:60px;height:60px;padding:0;border-radius:50%;border:0;cursor:pointer;background:#f04a1d;color:#fff;box-shadow:0 12px 30px rgba(196,56,18,.36);display:grid;place-items:center;transition:transform .16s}
-#fa-chat-btn:hover{transform:scale(1.06);color:#fff}#fa-chat-btn svg{width:28px;height:28px}
+@property --fa-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+#fa-chat-btn{position:fixed;bottom:22px;inset-inline-end:22px;z-index:60;height:60px;padding:0 24px 0 7px;border-radius:32px;border:2px solid transparent;cursor:pointer;color:#fff;font:700 15px/1 Inter,system-ui,sans-serif;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#0b2a30,#14505a) padding-box,conic-gradient(from var(--fa-a),#ff6a35,#ffc38a,#2fb8a6,#0f3a41,#ff6a35) border-box;box-shadow:0 16px 36px -8px #0b2a3099;transition:transform .2s,box-shadow .2s;animation:fa-ring 7s linear infinite}
+@keyframes fa-ring{to{--fa-a:360deg}}#fa-chat-btn i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 22%,#ffc08f,#ff6a35 48%,#d83c10)}#fa-chat-btn svg{width:27px;height:27px;fill:#fff;stroke:none}#fa-chat-btn span{white-space:nowrap}
+#fa-chat-btn:hover{transform:translateY(-3px);color:#fff;box-shadow:0 24px 44px -10px #0b2a30b3}#fa-chat-btn[aria-expanded=true]{padding-inline:7px}#fa-chat-btn[aria-expanded=true] span{display:none}@media(max-width:900px){#fa-chat-btn{padding:5px!important;width:auto!important;height:auto!important}#fa-chat-btn span{display:none}}
 #fa-chat{position:fixed;bottom:94px;inset-inline-end:22px;z-index:60;width:min(420px,calc(100vw - 24px));height:min(680px,calc(100vh - 116px));background:#f4f6f4;border-radius:22px;box-shadow:0 24px 70px rgba(15,35,40,.3);display:flex;flex-direction:column;overflow:hidden;font:15px/1.5 Inter,system-ui,sans-serif;color:#14343b;animation:fa-in .2s ease-out}
 #fa-chat[hidden]{display:none}@keyframes fa-in{from{opacity:0;transform:translateY(14px)}}
 #fa-chat button{font:600 14px/1.35 Inter,system-ui,sans-serif;cursor:pointer;border:0;margin:0;display:inline-flex;align-items:center;gap:8px;text-align:start;color:inherit;background:none;padding:0}
 #fa-chat svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#fa-chat header{all:unset;display:flex;align-items:center;gap:11px;background:#11383e;color:#fff;padding:15px 16px}
-#fa-chat header i{width:38px;height:38px;border-radius:12px;background:#f04a1d;display:grid;place-items:center;font:800 18px "Inter Tight",Inter,sans-serif}
+#fa-chat header{all:unset;display:flex;align-items:center;gap:11px;background:linear-gradient(120deg,#0b2a30,#14505a);color:#fff;padding:15px 16px}
+#fa-chat header i{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 22%,#ffc08f,#ff6a35 48%,#d83c10);display:grid;place-items:center;font:800 18px "Inter Tight",Inter,sans-serif}
 #fa-chat header div{flex:1;min-width:0}#fa-chat header b{display:block;font-size:15px}#fa-chat header small{color:#c0d6d3;font-size:12px}
 #fa-chat header button{width:36px;height:36px;justify-content:center;border-radius:10px;color:#fff}#fa-chat header button:hover{background:#ffffff1f}
 #fa-msgs{flex:1;overflow:auto;overscroll-behavior:contain;padding:16px 14px;display:flex;flex-direction:column;gap:10px}
@@ -37,12 +39,14 @@
   const ICONS = { chat: 'M4 5h16v11H8l-4 4zM8 9h8M8 12h5', x: 'M6 6l12 12M18 6 6 18', send: 'M5 12h14M13 6l6 6-6 6', clip: 'M20 11l-8.500 8.500a5 5 0 0 1-7-7L13 4a3.500 3.500 0 0 1 5 5l-8.500 8.500a2 2 0 0 1-3-3L14 7', mail: 'M3 6h18v13H3zM3 7l9 7 9-7', cal: 'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16', search: 'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14M15.500 15.500 21 21', star: 'M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z', chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2', check: 'M4 12l5 5L20 6', again: 'M20 5v6h-6M20 11a8 8 0 1 0-2 7' };
   const icon = k => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', ICONS[k]); s.append(p); return s; };
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flat().filter(k => k != null && k !== false)); return e; };
-  const btn = el('button', { id: 'fa-chat-btn', type: 'button' }, icon('chat')); btn.setAttribute('aria-expanded', 'false');
+  // Sprechblase mit Funken: eigenes Zeichen für den KI-Support
+  const spark = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.style.cssText = 'fill:#fff;stroke:none'; p.setAttribute('fill-rule', 'evenodd'); p.setAttribute('d', 'M12 2.500c5.800 0 10 3.600 10 8.500s-4.200 8.500-10 8.500c-1 0-2-.1-2.900-.3L4.600 21.500c-.5.200-1-.2-.9-.7l.7-3.500C2.900 15.700 2 13.500 2 11c0-4.900 4.200-8.500 10-8.500zM11 6.200l-1.100 3.200-3.200 1.100 3.200 1.100L11 14.800l1.100-3.200 3.200-1.100-3.200-1.100zM16.400 11.800l-.6 1.700-1.700.6 1.700.6.6 1.700.6-1.700 1.700-.6-1.700-.6z'); s.append(p); return s; };
+  const btnText = el('span'), btn = el('button', { id: 'fa-chat-btn', type: 'button' }, el('i', {}, spark()), btnText); btn.setAttribute('aria-expanded', 'false');
   const msgs = el('div', { id: 'fa-msgs' }), acts = el('div', { id: 'fa-acts' }), chips = el('div', { id: 'fa-chips' }); msgs.setAttribute('aria-live', 'polite');
   const input = el('textarea', { id: 'fa-in', rows: 1, maxLength: tools ? 12000 : 1000, autocomplete: 'off' }), x = el('button', { type: 'button', id: 'fa-x' }, icon('x')), again = el('button', { type: 'button' }, icon('again')), submit = el('button', { type: 'submit' }, icon('send'));
   const file = el('input', { type: 'file', hidden: true, accept: 'image/*,application/pdf,.pdf,.eml,.txt,.ics,message/rfc822,text/plain,text/calendar' }), clip = el('button', { type: 'button', id: 'fa-clip' }, icon('clip'));
   const name = el('b'), sub = el('small'), note = el('div', { id: 'fa-note' });
-  const form = el('form', { id: 'fa-form' }, tools ? [clip, file] : null, input, submit), box = el('div', { id: 'fa-chat', hidden: true }, el('header', {}, el('i', {}, 'F'), el('div', {}, name, sub), tools ? again : null, x), msgs, note, form);
+  const form = el('form', { id: 'fa-form' }, tools ? [clip, file] : null, input, submit), box = el('div', { id: 'fa-chat', hidden: true }, el('header', {}, el('i', {}, spark()), el('div', {}, name, sub), tools ? again : null, x), msgs, note, form);
   box.setAttribute('role', 'dialog'); document.body.append(btn, box);
   let hist = [], busy = false, started = false, run = 0;
   const CHIPS = tools ? ['Was kostet Freera Apply?', 'Wie funktioniert der Automatik-Modus?'] : ['Was kostet Freera Apply?', 'Wie funktioniert der Automatik-Modus?', 'Muss mein Computer an sein?', 'Läuft es auf dem Handy?'];
@@ -59,7 +63,7 @@
     pick: () => file.click(), close: () => toggle(false),
   };
   function labels() {
-    name.textContent = t('Freera Apply Assistent'); sub.textContent = t('KI-Assistent – kein Mensch'); note.textContent = t(tools ? tools.note : 'Antworten können Fehler enthalten. Bitte keine sensiblen Daten eingeben. Verbindlich sind AGB und Widerrufsbelehrung.');
+    btnText.textContent = t('KI-Support'); name.textContent = t('Freera Apply Assistent'); sub.textContent = t('KI-Assistent – kein Mensch'); note.textContent = t(tools ? tools.note : 'Antworten können Fehler enthalten. Bitte keine sensiblen Daten eingeben. Verbindlich sind AGB und Widerrufsbelehrung.');
     btn.setAttribute('aria-label', t('Fragen? Chat mit dem KI-Assistenten')); box.setAttribute('aria-label', t('Freera Apply Assistent')); x.setAttribute('aria-label', t('Chat schließen')); submit.setAttribute('aria-label', t('Senden')); input.placeholder = t('Ihre Frage …'); input.setAttribute('aria-label', t('Ihre Frage …'));
     if (tools) { clip.setAttribute('aria-label', t('Datei hinzufügen')); clip.title = t('Datei hinzufügen'); again.setAttribute('aria-label', t('Neuer Chat')); again.title = t('Neuer Chat'); box.dataset.drop = t('Einladung hier ablegen'); }
     if (started && !hist.length && acts.isConnected | chips.isConnected) hello();

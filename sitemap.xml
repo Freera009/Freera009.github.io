@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://freeraconsulting.com/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://freeraconsulting.com/apply/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://freeraconsulting.com/apply/download.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://freeraconsulting.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://freeraconsulting.com/apply/download.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://freeraconsulting.com/apply/partner.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://freeraconsulting.com/apply/agb.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://freeraconsulting.com/apply/datenschutz.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://freeraconsulting.com/apply/impressum.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://freeraconsulting.com/apply/widerruf.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://freeraconsulting.com/ai/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

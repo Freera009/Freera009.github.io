@@ -1,513 +1,390 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Freera — AI Automation Consulting | Live in 2 Weeks</title>
-<meta name="description" content="AI automation consultancy for small and mid-sized businesses. Customer support, document and email automation, sales & marketing SEO. Based in Mülheim an der Ruhr, working globally.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<!-- Favicon -->
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="shortcut icon" href="favicon.svg">
-<style>.audit-nav-link{color:var(--purple-deep)!important;font-weight:700!important;white-space:nowrap}</style>
+<meta charset="utf-8"><link rel="icon" href="/apply/favicon.svg" type="image/svg+xml"><link rel="icon" href="/apply/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apply/apple-touch-icon.png"><meta name="theme-color" content="#0b2a30">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freera Apply – Jobs finden und bewerben, direkt im Browser</title>
+<meta name="description" content="Freera Apply findet passende Stellen in Deutschland, schreibt zu jeder Stelle ein eigenes Anschreiben und füllt Bewerbungsformulare aus – abgeschickt wird erst nach Ihrer Freigabe. Im Browser oder als Programm für Mac und Windows.">
+<link rel="canonical" href="https://freeraconsulting.com/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://freeraconsulting.com/">
+<meta property="og:title" content="Freera Apply – Bewerben. Automatisch. Mit Ihrer Freigabe.">
+<meta property="og:description" content="Findet passende Stellen in Deutschland, schreibt zu jeder ein eigenes Anschreiben und füllt das Formular aus. Direkt im Browser, Konto kostenlos, Pakete ab 29 € im Monat.">
+<meta property="og:image" content="https://freeraconsulting.com/apply/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Freera Apply","operatingSystem":"Web, macOS, Windows","applicationCategory":"BusinessApplication","url":"https://freeraconsulting.com/","offers":[{"@type":"Offer","price":"29","priceCurrency":"EUR","name":"Start"},{"@type":"Offer","price":"59","priceCurrency":"EUR","name":"Pro"},{"@type":"Offer","price":"129","priceCurrency":"EUR","name":"Premium"}],"publisher":{"@type":"Organization","name":"Freera UG (haftungsbeschränkt)","url":"https://freeraconsulting.com/"}}</script>
+<script>if (/\/index\.html$/.test(location.pathname) || location.href.endsWith('#')) history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + (location.hash.length > 1 ? location.hash : ''));</script>
+<link href="/apply/fonts.css" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0f1720;--mute:#55606b;--teal:#16262f;--teal2:#0d1a21;--mint:#eef1f3;--org:#ff5a1f;--org2:#e5341b;--navy:#16262f;--rule:#e6e9ec;--soft:#f4f6f7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--soft);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.04;margin:0 0 .35em}
+h1{font-size:clamp(40px,6vw,72px)}h2{font-size:clamp(30px,4vw,48px)}h3{font-size:22px;font-weight:700;letter-spacing:-.015em}
+p{margin:0 0 1em}
+.w{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+a{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--org);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;border:2px solid var(--org);font-size:16px;cursor:pointer;min-height:46px}
+.btn::after{content:"→";font-weight:700}
+.btn:hover{background:var(--org2);border-color:var(--org2)}
+.btn.ghost{background:transparent;color:var(--teal);border-color:var(--teal)}
+.btn.ghost:hover{background:var(--mint)}
+.btn.plain::after{content:none}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.mute{color:var(--mute)}
+.hl{color:var(--org)}
+/* Blöcke mit runden Ecken wie Karten */
+.blk{background:#fff;border-radius:0 0 36px 36px;position:relative;z-index:2}
+.blk.top{border-radius:36px}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
+nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 19px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+.logo .mark{width:34px;height:34px;border-radius:10px;display:block}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav ul a:hover{color:var(--teal)}
+nav .btn{padding:8px 18px;min-height:40px;font-size:15px}
+@media(max-width:860px){nav ul{display:none}}
+
+.hero{padding:clamp(36px,5vw,64px) 0 clamp(48px,6vw,80px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:32em;margin-bottom:26px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .meta{margin-top:18px;font-size:14px;color:var(--mute)}
+.art{position:relative;padding:28px 0 28px 28px}
+.art::before{content:"";position:absolute;left:-30px;top:50%;width:300px;height:300px;transform:translateY(-50%);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 22px,var(--org) 22px 40px);opacity:.95;-webkit-mask:linear-gradient(90deg,#000 50%,transparent 50%);mask:linear-gradient(90deg,#000 50%,transparent 50%)}
+.frame{position:relative;border-radius:16px;background:#fff;box-shadow:0 30px 70px -24px rgba(15,23,32,.35),0 0 0 1px rgba(15,23,32,.07);overflow:hidden}
+.frame .bar{display:flex;gap:7px;align-items:center;padding:10px 14px;background:#f1f3f4;border-bottom:1px solid var(--rule)}
+.frame .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.frame .bar i:nth-child(2){background:#febc2e}.frame .bar i:nth-child(3){background:#28c840}
+.frame .bar span{margin:0 auto;font-size:12.5px;color:var(--mute);font-weight:500;transform:translateX(-20px)}
+.frame img{display:block;width:100%;height:auto}
+.toast{position:absolute;right:-10px;bottom:6px;background:#fff;border-radius:14px;box-shadow:0 18px 40px -16px rgba(15,23,32,.4);padding:12px 16px;display:flex;gap:12px;align-items:center;font-size:14px;max-width:290px}
+.toast b{display:block;font-size:14.5px}
+.toast .ic{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--org),var(--org2));color:#fff;display:grid;place-items:center;flex:none;font-weight:800}
+.demo{font-size:13px;color:var(--mute);margin-top:12px;text-align:right}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}.art::before{display:none}.art{padding:0}.toast{position:static;margin-top:12px;max-width:none}}
+
+/* Lent wie bei BCD */
+.strip{background:var(--navy);color:#fff;padding:70px 0 48px;margin-top:-36px}
+.strip .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.strip b{display:block;font-size:17px;margin-bottom:4px}
+.strip span{color:rgba(255,255,255,.72);font-size:15px}
+.strip .ic{width:40px;height:40px;border-radius:12px;background:rgba(255,90,31,.16);color:#ff8a5c;display:grid;place-items:center;margin-bottom:12px}
+@media(max-width:860px){.strip .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.strip .w{grid-template-columns:minmax(0,1fr)}}
+
+.sec{padding:clamp(60px,7vw,100px) 0}
+.center{text-align:center;max-width:760px;margin:0 auto 40px}
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:16px}
+.card{position:relative;border-radius:22px;padding:26px;color:#fff;background:linear-gradient(140deg,var(--org) 0%,#ff4a1c 55%,var(--org2) 100%);text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;cursor:pointer;border:0;text-align:left;font:inherit}
+.card h3{color:#fff;font-size:24px;margin:0}
+.card p{color:rgba(255,255,255,.9);font-size:15px;margin:8px 0 0;max-width:26em}
+.card .go{align-self:flex-end;font-weight:700;display:flex;gap:8px;align-items:center;margin-top:18px}
+.card .go::after{content:"→";width:26px;height:26px;border-radius:50%;background:#fff;color:var(--org2);display:grid;place-items:center;font-size:14px}
+.card.big{grid-row:span 2}
+.card.dark{background:linear-gradient(140deg,#22394a,#16262f)}
+.card.dark .go::after{color:var(--teal)}
+.card:hover{transform:translateY(-2px);transition:transform .2s}
+@media(max-width:860px){.bento{grid-template-columns:minmax(0,1fr)}.card.big{grid-row:auto}}
+
+/* Rundgang */
+.tour{background:#fff;border-radius:36px}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.tabs button{font:700 15px Inter,sans-serif;border:1.5px solid var(--rule);background:#fff;color:var(--ink);border-radius:999px;padding:9px 18px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.cap .n{font:800 15px Inter,sans-serif;color:var(--org);letter-spacing:.06em}
+.cap h3{font-size:30px;margin:8px 0 12px}
+.cap ul{padding:0;margin:16px 0 0;list-style:none;display:grid;gap:10px}
+.cap li{padding-left:30px;position:relative}
+.cap li::before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--mint);color:var(--teal);font-size:12px;font-weight:800;display:grid;place-items:center}
+.slides img{transition:opacity .35s}
+.ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--rule);background:#fff;cursor:pointer;font-size:20px;color:var(--ink)}
+.dots{display:flex;gap:8px}.dots i{width:9px;height:9px;border-radius:5px;background:var(--rule)}.dots i.on{background:var(--org);width:26px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.cap{order:2}}
+
+/* Ablauf */
+.band{background:linear-gradient(135deg,var(--org),var(--org2));color:#fff;border-radius:36px}
+.band h2{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:34px}
+.steps div{background:rgba(255,255,255,.12);border-radius:20px;padding:22px}
+.steps .k{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--org2);display:grid;place-items:center;font-weight:800}
+.steps b{display:block;font-size:19px;margin:14px 0 6px}
+.steps p{margin:0;color:rgba(255,255,255,.9);font-size:15.5px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* Preise */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plan{background:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--rule)}
+.plan.main{box-shadow:0 0 0 2px var(--teal),0 24px 50px -28px rgba(22,38,47,.5)}
+.plan .tag{align-self:flex-start;font-size:12px;font-weight:800;background:var(--org);color:#fff;border-radius:999px;padding:4px 10px;margin-bottom:10px}
+.price{font:800 48px "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin:6px 0 2px}
+.price small{font:500 15px Inter,sans-serif;color:var(--mute);letter-spacing:0}
+.plan ul{padding-left:18px;margin:14px 0 22px;flex:1}.plan li{margin-bottom:5px}
+.plan .btn{justify-content:center}
+.pay{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+.pay img{display:block;height:36px;width:auto}
+.note{color:var(--mute);font-size:14px;margin-top:18px;text-align:center}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+.dl{background:var(--navy);color:#fff;border-radius:36px}
+.dl h2{color:#fff}.dl .mute{color:rgba(255,255,255,.75)}
+.dl .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.dl .btns{display:flex;gap:12px;flex-wrap:wrap}
+.dl .btn.ghost{color:#fff;border-color:#fff}.dl .btn.ghost:hover{background:rgba(255,255,255,.1)}
+@media(max-width:860px){.dl .w{grid-template-columns:minmax(0,1fr)}}
+
+.faqw{background:#fff;border-radius:36px}
+details{border-bottom:1px solid var(--rule);padding:18px 0;max-width:820px;margin:0 auto}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--org);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--mute)}
+.gap{height:16px}
+.contact{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(28px,5vw,70px);align-items:start}.contact .mail{font-weight:700;font-size:18px;overflow-wrap:anywhere}
+#contactForm{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;border:1px solid var(--rule);border-radius:24px;padding:clamp(20px,3vw,32px)}#contactForm .full{grid-column:1/-1;margin:0}#contactForm label{display:grid;gap:6px;font-weight:650;font-size:15px}#contactForm input,#contactForm textarea{font:inherit;font-weight:450;font-size:16px;width:100%;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:#fff;color:var(--ink)}#contactForm textarea{resize:vertical}#contactForm [aria-invalid=true]{border-color:#c0341d}#contactForm :focus-visible{outline:3px solid #fc8147;outline-offset:2px}#contactForm .trap{position:absolute;left:-9999px}.send{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.send p{margin:0;font-weight:600}.contact .small{font-size:14px}
+@media(max-width:760px){.contact,#contactForm{grid-template-columns:minmax(0,1fr)}}
+
+footer{padding:34px 0;font-size:14px;color:var(--mute)}
+.foot{background:#0e292e;color:#c4d6d4;padding:clamp(44px,5vw,68px) 0 30px;font-size:15px;margin-top:clamp(40px,6vw,80px)}.foot .cols{display:grid;grid-template-columns:1.7fr 1fr 1.15fr 1.15fr;gap:clamp(26px,4vw,56px)}.foot .logo{color:#fff;display:flex;align-items:center;gap:10px;text-decoration:none}.foot .about p{max-width:30em;margin:16px 0 20px;line-height:1.55}.foot nav{display:grid;gap:4px;align-content:start;background:none;border:0;position:static;padding:0}.foot nav h3{font:700 15px Inter,sans-serif;color:#fff;margin:0 0 8px;letter-spacing:0}.foot nav a{color:#c4d6d4;text-decoration:none;padding:6px 0;overflow-wrap:anywhere}.foot a:hover{color:#fff;text-decoration:underline}.foot nav .legalbtn{color:#fff;border:1px solid #54757a;background:none;border-radius:10px;padding:9px 14px;margin-top:6px;justify-self:start;font-size:14px}.foot .tp{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#16262f;border-radius:12px;padding:10px 16px;font-weight:650;font-size:14px;text-decoration:none}.foot .tp:hover{color:#16262f}.foot .tp img{display:block;height:28px;width:auto}.foot .base{display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between;border-top:1px solid #2a494f;margin-top:40px;padding-top:24px;font-size:14px}.foot .base p{margin:0}.foot .pay{margin:0;justify-content:flex-start}.foot .pay img{height:30px}@media(min-width:901px){.foot .base{padding-right:84px}}@media(max-width:900px){.foot .cols{grid-template-columns:1fr 1fr}.foot .about{grid-column:1/-1}}@media(max-width:480px){.foot{padding-bottom:84px}.foot .cols{grid-template-columns:.85fr 1.15fr;gap:30px 16px}.foot nav a[href^=mailto]{font-size:13px}.foot nav:last-child{grid-column:1/-1}}
+.legalbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;justify-content:flex-start!important}
+.legalbtn{display:inline-block;background:var(--teal);color:#fff!important;text-decoration:none;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.navr{display:flex;align-items:center;gap:10px}
+.langsel{font:600 14px Inter,system-ui,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--rule);border-radius:999px;padding:8px 12px;min-height:40px;cursor:pointer}
+@media(max-width:480px){nav .btn{display:none}}
+.after{background:#fff;border:1px solid var(--rule);border-radius:22px;padding:22px 26px;margin:22px 0 10px}.after h3{margin:0 0 14px;font:800 20px "Inter Tight",Inter,sans-serif}.after ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}.after ol li{counter-increment:s;display:flex;flex-direction:column;gap:4px}.after ol li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--org);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:4px}.after span{color:var(--mute);font-size:14.5px;line-height:1.45}@media(max-width:860px){.after ol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.after ol{grid-template-columns:1fr}}
+.ref2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.refc{background:#fff;border:1px solid var(--rule);border-radius:28px;padding:30px}.refc h3{font:800 24px/1.2 "Inter Tight",Inter,sans-serif;margin:14px 0 10px}.refc p{color:var(--mute);margin:0 0 18px}.refc .pill{display:inline-block;background:#fff1eb;color:#c2410c;font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}.refc.dark{background:var(--navy);color:#fff;border-color:var(--navy)}.refc.dark p{color:rgba(255,255,255,.78)}.refc.dark .pill{background:rgba(255,90,31,.2);color:#ffb99c}@media(max-width:860px){.ref2{grid-template-columns:minmax(0,1fr)}}
+.promo{background:#ff5a1f;color:#fff;text-align:center;font-weight:700;padding:10px 16px;font-size:15px}.disc{margin:-6px 0 10px;color:#e5341b;font-weight:700}
+[dir=rtl] .btn::after{content:"←"}[dir=rtl] .card .go::after{content:"←"}[dir=rtl] .cap li{padding-left:0;padding-right:30px}[dir=rtl] .cap li::before{left:auto;right:0}
+.refund ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}.refund li::before{content:none}.refund li{display:grid;gap:4px;align-content:start}.refund span{color:var(--mute);font-size:15px}
+</style>
+<link rel="stylesheet" href="/apply/customer.css">
+<link rel="stylesheet" href="/apply/results.css">
+<script src="/apply/i18n.js"></script>
+<script defer src="/apply/customer.js"></script>
 </head>
 <body>
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="/" class="nav-logo">
-      <canvas class="nav-logo-brand" id="navLogo" width="640" height="160"></canvas>
-    </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="/" class="active" data-i18n="nav_home">Home</a></li>
-      <li><a href="services.html" data-i18n="nav_services">Services</a></li>
-      <li><a href="about.html" data-i18n="nav_about">About</a></li>
-      <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
-      <li><a href="audit.html" class="audit-nav-link">✦ Free Audit</a></li>
-      <li>
-        <!-- Dropdown built automatically by lang.js — leave this div empty -->
-        <div class="lang-switcher"></div>
-      </li>
-      <li><a href="contact.html" class="btn btn-primary" data-i18n="nav_book">Book a call <span class="btn-arrow">→</span></a></li>
-    </ul>
-    <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
-  </div>
-</nav>
+<div id="promo" class="promo" hidden></div>
+<div class="blk">
+<nav><div class="w">
+<a class="logo" href="/"><img class="mark" src="/apply/favicon.svg" alt="" width="34" height="34">Freera Apply</a>
+<ul><li><a href="#was">Funktionen</a></li><li><a href="#rundgang">Rundgang</a></li><li><a href="#preise">Preise</a></li><li><a href="#faq">Fragen</a></li><li><a href="#kontakt">Kontakt</a></li><li><a data-app="/jobs/" data-no-t data-copy="jobs" href="https://app.freeraconsulting.com/jobs/">Stellen</a></li><!-- Für Unternehmen: erst zeigen, wenn die Registrierung offen ist (FA_INTERNAL_SECRET gesetzt): <li><a data-app="/teams/" data-hash="#firma" data-no-t data-copy="firms" href="https://app.freeraconsulting.com/teams/#firma">Für Unternehmen</a></li> --></ul>
+<span class="navr"><span id="langSlot"></span><a class="signin" data-app="/konto/login.html" data-no-t data-copy="login" href="https://app.freeraconsulting.com/konto/login.html">Anmelden</a><a class="btn plain join" data-app="/konto/login.html?view=signup" data-no-t data-copy="register" href="https://app.freeraconsulting.com/konto/login.html?view=signup">Registrieren</a></span>
+</div></nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="container">
-    <div class="hero-grid animate-in">
-      <div>
-        <span class="eyebrow" data-i18n="hero_eyebrow">AI automation consultancy</span>
-        <h1 class="hero-title" data-i18n="hero_title">Smart automation for businesses <span class="highlight">with real work to do.</span></h1>
-        <p class="lead" data-i18n="hero_lead">We bring real, working AI into small and mid-sized businesses. Customer support, emails, documents, follow-ups — automated. Your team gets their time back. Your customers get faster service.</p>
-        <div class="hero-ctas">
-          <a href="contact.html" class="btn btn-primary"><span data-i18n="hero_cta">Book a free call</span> <span class="btn-arrow">→</span></a>
-          <a href="services.html" class="btn btn-outline" data-i18n="hero_cta2">See what we do</a>
-          <a href="audit.html" class="btn btn-outline" style="border-color:var(--purple-deep);color:var(--purple-deep);font-weight:700;">✦ Free AI audit →</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-rings">
-          <div class="ring ring-1"></div>
-          <div class="ring ring-2"></div>
-          <div class="ring ring-3"></div>
-        </div>
-        <canvas class="hero-logo-canvas" id="heroLogo" width="800" height="200"></canvas>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- VALUE STRIP -->
-<div class="value-strip">
-  <div class="container">
-    <div class="value-strip-inner">
-      <div class="value-item"><span class="value-icon">⚡</span> <span data-i18n="val1">Live in 2 weeks</span></div>
-      <div class="value-item"><span class="value-icon">🌍</span> <span data-i18n="val2">Working with SMEs globally</span></div>
-      <div class="value-item"><span class="value-icon">💬</span> <span data-i18n="val3">Plain-English, zero jargon</span></div>
-      <div class="value-item"><span class="value-icon">🔐</span> <span data-i18n="val4">GDPR &amp; privacy-first</span></div>
-    </div>
-  </div>
+<header class="hero"><img class="city" src="/apply/img/berlin.webp" srcset="/apply/img/berlin-s.webp 960w, /apply/img/berlin.webp 1920w" sizes="100vw" alt="" fetchpriority="high"><div class="w">
+<div class="intro">
+<h1><span data-no-t data-copy="first">Ihr nächster Job</span> <em data-no-t data-copy="second">in Deutschland.</em></h1>
+<p class="lead" data-no-t data-copy="lead"></p>
+<div class="ctas"><a class="btn" data-app="/konto/login.html?view=signup" data-no-t data-copy="start" href="https://app.freeraconsulting.com/konto/login.html?view=signup">Konto erstellen</a><a class="btn glass plain" data-app="/jobs/" href="https://app.freeraconsulting.com/jobs/">Offene Stellen ansehen</a></div>
+<p class="meta" data-no-t data-copy="note">Konto kostenlos · Pakete ab 29 € im Monat, monatlich kündbar</p>
+</div>
+<div class="show">
+<div class="float job"><div class="ring"><b data-no-t>92%</b></div><span><b data-no-t>Online Marketing Manager</b><small data-no-t>Nordlicht Medien · Köln</small></span></div>
+<div class="float two"><i>✓</i><span><b>Anschreiben ist fertig</b><small>Wartet auf Ihre Freigabe</small></span></div>
+<div class="float three"><i>✓</i><span><b>Einladung erkannt</b><small>Termin steht im Kalender</small></span></div>
+</div>
+</div></header>
 </div>
 
-<!-- LOGO MARQUEE -->
-<div class="logo-marquee-section">
-  <div class="marquee-label" data-i18n="marquee_label">Trusted by early partners</div>
-  <div class="logo-marquee">
-    <div class="logo-track" id="marqueeTrack">
-      <div class="client-logo">
-        <svg viewBox="0 0 40 40" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="40" height="40" rx="8" fill="#006600"/>
-          <path d="M12 30h16M14 30l1-4h10l1 4M20 10c-2 0-4 1-5 3l-1 3h2l-1 2h2c0 2 1 3 3 4v2h2v-2c2-1 3-2 3-4h2l-1-2h2l-1-3c-1-2-3-3-5-3z" fill="#fff" stroke="#fff" stroke-width="0.5"/>
-          <text x="20" y="38" text-anchor="middle" font-size="5" fill="#fff" font-family="sans-serif" font-weight="700">LCF</text>
-        </svg>
-        <div class="client-logo-stack">
-          <span>Lisbon Chess Federation</span>
-          <span class="client-logo-label">Sports · Portugal</span>
-        </div>
-      </div>
-      <div class="client-logo">
-        <svg viewBox="0 0 40 40" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="40" height="40" rx="8" fill="#0077B6"/>
-          <ellipse cx="20" cy="14" rx="5" ry="6" fill="#90E0EF" stroke="#fff" stroke-width="1"/>
-          <circle cx="18" cy="13" r="1.5" fill="#023E8A"/>
-          <circle cx="22" cy="13" r="1.5" fill="#023E8A"/>
-          <path d="M15 20c-2 2-3 5-2 7M25 20c2 2 3 5 2 7M17 27c0 2 1 3 3 3s3-1 3-3" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M13 18c-2-1-4 0-4 2M27 18c2-1 4 0 4 2" stroke="#90E0EF" stroke-width="1.5" stroke-linecap="round"/>
-          <text x="20" y="38" text-anchor="middle" font-size="5" fill="#fff" font-family="sans-serif" font-weight="700">ADK</text>
-        </svg>
-        <div class="client-logo-stack">
-          <span>Alien Diving Kemer</span>
-          <span class="client-logo-label">Hospitality · Turkey</span>
-        </div>
-      </div>
-      <div class="client-logo">
-        <svg viewBox="0 0 40 40" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="40" height="40" rx="8" fill="#1A1A2E"/>
-          <path d="M8 28h24M8 28l12-16 12 16" stroke="#C9A84C" stroke-width="2" stroke-linejoin="round" fill="none"/>
-          <rect x="16" y="22" width="8" height="6" fill="#C9A84C"/>
-          <text x="20" y="38" text-anchor="middle" font-size="4.5" fill="#C9A84C" font-family="sans-serif" font-weight="700">HORIZON</text>
-        </svg>
-        <div class="client-logo-stack">
-          <span>Horizon Legal Partners</span>
-          <span class="client-logo-label">Law · Germany</span>
-        </div>
-      </div>
-      <div class="client-logo">
-        <svg viewBox="0 0 40 40" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="40" height="40" rx="8" fill="#0A4E6E"/>
-          <circle cx="20" cy="18" r="9" stroke="#4FC3F7" stroke-width="1.5" fill="none"/>
-          <path d="M20 10v16M12 18h16" stroke="#4FC3F7" stroke-width="2" stroke-linecap="round"/>
-          <path d="M14 13a9 9 0 0 0 0 10M26 13a9 9 0 0 0 0 10" stroke="#4FC3F7" stroke-width="1" fill="none" stroke-dasharray="2 2"/>
-          <text x="20" y="37" text-anchor="middle" font-size="4.5" fill="#4FC3F7" font-family="sans-serif" font-weight="700">MERIDIAN</text>
-        </svg>
-        <div class="client-logo-stack">
-          <span>Meridian Health Clinic</span>
-          <span class="client-logo-label">Healthcare · EU</span>
-        </div>
-      </div>
-      <div class="client-logo">
-        <svg viewBox="0 0 40 40" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="40" height="40" rx="8" fill="#2D2D2D"/>
-          <rect x="9" y="24" width="5" height="8" fill="#F59E0B"/>
-          <rect x="17" y="17" width="5" height="15" fill="#F59E0B" opacity="0.7"/>
-          <rect x="25" y="11" width="5" height="21" fill="#F59E0B" opacity="0.5"/>
-          <path d="M9 24L14 17L19 20L25 11L30 8" stroke="#F59E0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <text x="20" y="38" text-anchor="middle" font-size="4.5" fill="#F59E0B" font-family="sans-serif" font-weight="700">PRAXIS</text>
-        </svg>
-        <div class="client-logo-stack">
-          <span>Praxis Advisory</span>
-          <span class="client-logo-label">Accounting</span>
-        </div>
-      </div>
-      <div class="client-logo">
-        <svg viewBox="0 0 40 40" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="40" height="40" rx="8" fill="#3B1FA3"/>
-          <circle cx="20" cy="18" r="6" fill="none" stroke="#A78BFA" stroke-width="1.5"/>
-          <ellipse cx="20" cy="18" rx="10" ry="4" fill="none" stroke="#C4B5FD" stroke-width="1" transform="rotate(-30 20 18)"/>
-          <circle cx="20" cy="18" r="2.5" fill="#A78BFA"/>
-          <circle cx="28" cy="13" r="2" fill="#DDD6FE"/>
-          <text x="20" y="37" text-anchor="middle" font-size="4.5" fill="#A78BFA" font-family="sans-serif" font-weight="700">ORBIT</text>
-        </svg>
-        <div class="client-logo-stack">
-          <span>Orbit Retail Co</span>
-          <span class="client-logo-label">E-commerce</span>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="nums"><div class="w">
+<div><b data-no-t>4.000+</b><span>offene Stellen, laufend neu</span></div><div><b data-no-t>45+</b><span>Quellen, darunter Karriereseiten großer Arbeitgeber</span></div><div><b data-no-t>9.900+</b><span>Berufe im Verzeichnis</span></div><div><b data-no-t>5</b><span>Sprachen für die ganze Oberfläche</span></div>
+</div></div>
+
+<section class="sec system" id="was"><div class="w">
+<div class="headline"><h2>Nicht noch ein Chatbot.</h2><p>Hinter Freera arbeitet ein eigenes System für den deutschen Arbeitsmarkt. Es nimmt Ihnen den ganzen Weg ab, vom Finden der Stelle bis zum Gesprächstermin.</p></div>
+<ol class="flow"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b>Sammeln</b><p>Karriereseiten, Jobbörsen und öffentliche Portale. Alle 6 Stunden neu.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4 2v-8z"/></svg><b>Aussortieren</b><p>Doppelte, veraltete und Zeitarbeits-Anzeigen fliegen raus.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M12 3v9l6-6"/></svg><b>Bewerten</b><p>Passung in Prozent, mit Begründung und dem, was noch fehlt.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L20 7l-3-3L5 16zM14 6l3 3"/></svg><b>Schreiben</b><p>Ein eigenes Anschreiben nach DIN 5008, auf Deutsch oder Englisch.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16l1.500 1.500L14 14"/></svg><b>Ausfüllen</b><p>Das Formular samt Lebenslauf. Einmal beantwortete Fragen merkt sich Freera.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M9 15l2 2 4-4"/></svg><b>Nachhalten</b><p>Einladung als Screenshot hochladen, der Termin steht im Kalender.</p></li></ol>
+<div class="rule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg><p><b>Sie entscheiden</b> <span>Jede Bewerbung freigeben – oder Automatik mit Ihren Regeln.</span></p><p><b>Verschlüsselt gespeichert</b> <span>An die KI geht Ihr Berufsprofil ohne Name, Adresse, Telefon und E-Mail.</span></p></div>
+</div></section>
+
+<section class="sec people"><div class="w">
+<div class="headline"><h2>Für jeden Weg in den Beruf</h2></div>
+<div class="faces">
+<a data-app="/jobs/" href="https://app.freeraconsulting.com/jobs/"><img src="/apply/img/mensch-1.webp" width="640" height="800" loading="lazy" alt=""><span><b>Mit Erfahrung</b><small>Der nächste Schritt, auch hybrid oder im Homeoffice.</small></span></a>
+<a data-app="/jobs/?art=training" href="https://app.freeraconsulting.com/jobs/?art=training"><img src="/apply/img/mensch-2.webp" width="640" height="800" loading="lazy" alt=""><span><b>Ausbildung und Praktikum</b><small>Hunderte freie Plätze in ganz Deutschland.</small></span></a>
+<a data-app="/jobs/" href="https://app.freeraconsulting.com/jobs/"><img src="/apply/img/mensch-3.webp" width="640" height="800" loading="lazy" alt=""><span><b>Von Pflege bis IT</b><small>Suchen Sie nach Beruf, Ort und Art der Stelle.</small></span></a>
+</div></div></section>
+
+<section class="sec tour" id="rundgang"><div class="w">
+<div class="center"><h2>Rundgang durch das Programm</h2><p class="mute">Echte Oberfläche mit Beispieldaten.</p></div>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="stage">
+<div class="cap" id="cap" aria-live="polite"></div>
+<div class="slides">
+<div class="frame"><div class="bar"><i></i><i></i><i></i><span id="barTitle">Freera Apply</span></div><img id="shot" src="/apply/img/tour/de-jobs.webp" alt="" width="1800" height="1138"></div>
+<div class="ctrl"><button type="button" id="prev" aria-label="Vorheriges Bild">‹</button><div class="dots" id="dots"></div><button type="button" id="next" aria-label="Nächstes Bild">›</button></div>
 </div>
+</div>
+</div></section>
 
-<!-- SERVICES -->
-<section>
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow" data-i18n="s_eyebrow">What we do</span>
-      <h2 class="display-lg" data-i18n="s_title">Five places AI can quietly transform <span class="italic">your day-to-day.</span></h2>
-      <p class="lead" data-i18n="s_lead">We focus on the work that drains small teams — and where AI delivers fast, measurable wins. No moonshots, no hype.</p>
-    </div>
-    <div class="grid-3">
-      <div class="card"><div class="card-icon">📋</div><h3 data-i18n="svc1_title">AI Audit &amp; Roadmap</h3><p data-i18n="svc1_body">We shadow your team, find every repetitive task, and hand you a prioritised plan with quick wins and long-term opportunities.</p></div>
-      <div class="card"><div class="card-icon">🎧</div><h3 data-i18n="svc2_title">Customer Support Automation</h3><p data-i18n="svc2_body">AI agents that handle your customer queries, live chat, ticket triage and follow-ups — around the clock, in your brand's voice.</p></div>
-      <div class="card"><div class="card-icon">📄</div><h3 data-i18n="svc3_title">Document Automation</h3><p data-i18n="svc3_body">Contracts, reports, proposals, SOPs — generated in seconds from your templates and data. Consistent, on-brand, effortless.</p></div>
-      <div class="card"><div class="card-icon">✉️</div><h3 data-i18n="svc4_title">Email &amp; Inbox Automation</h3><p data-i18n="svc4_body">Smart triage, auto-responses, lead routing, follow-up sequences. Get your team out of the inbox and back to real work.</p></div>
-      <div class="card"><div class="card-icon">📈</div><h3 data-i18n="svc5_title">Sales &amp; Marketing / SEO</h3><p data-i18n="svc5_body">AI-powered lead nurturing, outreach sequences, content generation and on-page SEO optimisation — working while you focus on closing deals.</p></div>
-      <div class="card"><div class="card-icon">⚙️</div><h3 data-i18n="svc6_title">Custom Workflow Automation</h3><p data-i18n="svc6_body">Connect your tools and stitch them together. End-to-end flows from enquiry to invoice to CRM — running themselves.</p></div>
-    </div>
-    <div style="margin-top: 1.5rem;">
-      <div class="card card-gradient" style="display:flex; align-items:center; justify-content:space-between; gap:2rem; flex-wrap:wrap; padding: 2rem 2.5rem;">
-        <div style="display:flex; align-items:center; gap:1.25rem;">
-          <div class="card-icon" style="margin:0; flex-shrink:0;">✨</div>
-          <div>
-            <h3 style="margin-bottom:0.4rem;" data-i18n="svc7_title">Something else?</h3>
-            <p style="max-width:560px; margin:0;" data-i18n="svc7_body">If it's repetitive, data-driven or rules-based, there's probably a way to automate it. Let's build something that fits your exact operation.</p>
-          </div>
-        </div>
-        <a href="contact.html" class="btn btn-primary" style="background:#fff; color:var(--purple-deep); flex-shrink:0;" data-i18n="svc7_cta">Start a conversation →</a>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="gap"></div>
+<section class="sec band" id="ablauf"><div class="w">
+<h2>Zwei Minuten am Tag statt<br>zwei Stunden pro Bewerbung</h2>
+<div class="steps">
+<div><span class="k">1</span><b>Konto anlegen</b><p>Im Browser anmelden und Lebenslauf hochladen. Die KI fragt Sie kurz aus und baut Ihr Profil auf.</p></div>
+<div><span class="k">2</span><b>Stellen finden</b><p>Freera Apply durchsucht täglich öffentliche Stellenangebote und bewertet, wie gut sie passen.</p></div>
+<div><span class="k">3</span><b>Entwürfe prüfen</b><p>Zu jeder Stelle ein eigenes Anschreiben. Ändern, ablehnen oder freigeben.</p></div>
+<div><span class="k">4</span><b>Freigeben</b><p>Freera Apply füllt das Formular aus und sendet es für Sie ab.</p></div>
+</div>
+</div></section>
 
-<!-- WHO WE HELP -->
-<section>
-  <div class="container">
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center;" class="who-grid">
-      <div>
-        <span class="eyebrow" data-i18n="who_eyebrow">Who we help</span>
-        <h2 class="display-md" style="margin:1rem 0 1.2rem;" data-i18n="who_title">Built for the businesses <span class="italic">drowning in admin.</span></h2>
-        <p class="lead" data-i18n="who_lead">We work with SMEs whose teams spend more time on repetitive work than on the work that actually grows the business. If that sounds familiar, we should talk.</p>
-      </div>
-      <div class="pills">
-        <span class="pill"><span class="pill-emoji">🏥</span> Clinics &amp; healthcare</span>
-        <span class="pill"><span class="pill-emoji">⚖️</span> Law firms</span>
-        <span class="pill"><span class="pill-emoji">🏡</span> Real estate</span>
-        <span class="pill"><span class="pill-emoji">📊</span> Accountants &amp; bookkeepers</span>
-        <span class="pill"><span class="pill-emoji">🛍️</span> E-commerce brands</span>
-        <span class="pill"><span class="pill-emoji">🎨</span> Boutique agencies</span>
-        <span class="pill"><span class="pill-emoji">🍽️</span> Hospitality</span>
-        <span class="pill"><span class="pill-emoji">🚚</span> Logistics &amp; trades</span>
-        <span class="pill"><span class="pill-emoji">🏢</span> Professional services</span>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="sec" id="preise"><div class="w">
+<div class="center"><h2>Monatlich kündbar.<br>Kein Mindestvertrag.</h2></div>
+<div class="plans" id="plans"></div>
+<div class="after"><h3>So geht es nach dem Kauf</h3><ol>
+<li><b>Bezahlen</b><span>Sicher über Stripe – Karte, Apple Pay, Google Pay, Revolut Pay oder Klarna.</span></li>
+<li><b>Lizenzschlüssel sofort</b><span>Direkt auf der Bestätigungsseite und per E-Mail, zusammen mit Rechnung und AGB.</span></li>
+<li><b>Im Browser anmelden</b><span>Auf Computer oder Handy, ohne Installation. Ihr Kauf wird über Ihre E-Mail-Adresse gefunden.</span></li>
+<li><b>Lebenslauf hochladen, fertig</b><span>Lebenslauf einlesen, kurzes KI-Interview – nach etwa 10 Minuten kommen die ersten Stellen.</span></li>
+</ol></div>
+<div class="after refund"><h3>Geld zurück und Kündigung – klar geregelt</h3><ul>
+<li><b>Vor der Aktivierung</b><span>14 Tage lang volles Geld zurück, ohne Angabe von Gründen.</span></li>
+<li><b>Nach der Aktivierung</b><span>Bereits bezahlte Monate erstatten wir nicht. Sie nutzen Freera Apply bis zum Ende der bezahlten Zeit weiter.</span></li>
+<li><b>Kündigen</b><span>Online ohne Anruf, mit 2 Wochen Frist zum Ende des Abrechnungsmonats. Danach folgt noch ein weiterer Monat.</span></li>
+<li><b>Etwas funktioniert nicht?</b><span>Ihre gesetzlichen Rechte bei Mängeln bleiben immer bestehen. Schreiben Sie uns.</span></li>
+</ul></div>
+<p class="note">Preise inkl. MwSt. Lizenz für bis zu 2 eigene Geräte. Kündigung mit 2 Wochen Frist zum Monatsende. Wir garantieren keine Einladung und keinen Job – nur saubere, passende Bewerbungen. <a href="/apply/agb.html">AGB</a> · <a href="/apply/widerruf.html">Widerrufsbelehrung</a></p>
+</div></section>
 
-<!-- TESTIMONIALS -->
-<section>
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow" data-i18n="t_eyebrow">What partners say</span>
-      <h2 class="display-lg" data-i18n="t_title">Small teams, <span class="italic">real results.</span></h2>
-    </div>
-    <div class="testimonials">
-      <div class="testimonial">
-        <p class="testimonial-quote" data-i18n="t1">"Freera built us an AI support system that handles customer queries in four languages. What used to pile up overnight now gets answered and resolved automatically."</p>
-        <div class="testimonial-meta">
-          <div class="testimonial-avatar">AD</div>
-          <div><div class="testimonial-name">Operations Lead</div><div class="testimonial-role">Alien Diving Kemer · Turkey</div></div>
-        </div>
-      </div>
-      <div class="testimonial">
-        <p class="testimonial-quote" data-i18n="t2">"Registration used to take our small team an entire weekend. Freera automated the whole flow — forms, payments, confirmations. Now it just runs."</p>
-        <div class="testimonial-meta">
-          <div class="testimonial-avatar">LC</div>
-          <div><div class="testimonial-name">Tournament Director</div><div class="testimonial-role">Lisbon Chess Federation · Portugal</div></div>
-        </div>
-      </div>
-      <div class="testimonial">
-        <p class="testimonial-quote" data-i18n="t3">"We were sceptical about AI for a clinic — our patients are older, our data is sensitive. Freera understood that from day one. Our admin hours are down 40%."</p>
-        <div class="testimonial-meta">
-          <div class="testimonial-avatar">MH</div>
-          <div><div class="testimonial-name">Practice Manager</div><div class="testimonial-role">Healthcare partner · EU</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="sec dl"><img class="bg" src="/apply/img/team.webp" width="1400" height="791" loading="lazy" alt=""><div class="w">
+<div><h2>Bereits gekauft?</h2><p class="mute">Melden Sie sich im Browser an und legen Sie los. Wer möchte, installiert Freera Apply auf Handy oder Computer.</p></div>
+<div class="btns"><a class="btn" href="https://app.freeraconsulting.com/konto/login.html">Im Browser öffnen</a><a class="btn ghost" href="/apply/download.html">Installieren</a></div>
+</div></section>
 
-<!-- PROCESS -->
-<section>
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow" data-i18n="p_eyebrow">How it works</span>
-      <h2 class="display-lg" data-i18n="p_title">A process that <span class="italic">doesn't feel like one.</span></h2>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="step-num-wrap"><span class="step-num">01</span></div><h4 data-i18n="step1_h">Discovery call</h4><p data-i18n="step1_p">A free 30-minute conversation. We learn your business, your tools, your biggest time sinks.</p></div>
-      <div class="step"><div class="step-num-wrap"><span class="step-num">02</span></div><h4 data-i18n="step2_h">Audit &amp; plan</h4><p data-i18n="step2_p">We map your workflows, spot the highest-ROI automations, and build you a clear roadmap.</p></div>
-      <div class="step"><div class="step-num-wrap"><span class="step-num">03</span></div><h4 data-i18n="step3_h">Build &amp; launch</h4><p data-i18n="step3_p">We implement in small, reviewable pieces. You see progress every week. No big-bang surprises.</p></div>
-      <div class="step"><div class="step-num-wrap"><span class="step-num">04</span></div><h4 data-i18n="step4_h">Support &amp; improve</h4><p data-i18n="step4_p">We stay on as needed — tweaking, expanding, training your team. You're never left stranded.</p></div>
-    </div>
-  </div>
-</section>
+<div class="gap"></div>
+<section class="sec" id="partner"><div class="w">
+<div class="head"><h2>Empfehlen und verdienen</h2><p class="mute">Zwei Wege, wie Sie von Freera Apply profitieren – auch ohne selbst Kunde zu sein.</p></div>
+<div class="ref2">
+<div class="refc"><span class="pill">Für Kunden</span><h3>Freunde einladen – 1 Monat gratis</h3><p>Ihren persönlichen Link finden Sie im Programm unter „Übersicht“. Für jede Person, die über Ihren Link kauft und Freera Apply aktiviert, schreiben wir Ihnen einen Monat Ihres Pakets gut.</p></div>
+<div class="refc dark"><span class="pill">Für Creator, Coaches und Communities</span><h3>20 % Provision, 12 Monate lang</h3><p>Ihre Follower erhalten mit Ihrem Code 20 % Rabatt im ersten Monat. Sie erhalten 20 % vom Nettobetrag jeder Zahlung – für 12 Monate pro Kunde.</p><a class="btn" href="/apply/partner.html">Partner werden</a></div>
+</div></div></section>
+<div class="gap"></div>
+<section class="sec faqw" id="faq"><div class="w">
+<div class="center" style="margin-bottom:16px"><h2>Häufige Fragen</h2></div>
+<div id="qa"></div>
+</div></section>
 
-<!-- STATS -->
-<section>
-  <div class="container">
-    <div class="stat-strip">
-      <div class="stat-item"><div class="stat-num-wrap"><div class="stat-num" data-i18n="stat1_n">20+</div></div><div class="stat-label" data-i18n="stat1_l">Hours saved per week, on average, in our engagements</div></div>
-      <div class="stat-item"><div class="stat-num-wrap"><div class="stat-num" data-i18n="stat2_n">2</div></div><div class="stat-label" data-i18n="stat2_l">Weeks from kick-off to first automation live</div></div>
-      <div class="stat-item"><div class="stat-num-wrap"><div class="stat-num" data-i18n="stat3_n">100%</div></div><div class="stat-label" data-i18n="stat3_l">Custom-built. No cookie-cutter templates.</div></div>
-      <div class="stat-item"><div class="stat-num-wrap"><div class="stat-num" data-i18n="stat4_n">∞</div></div><div class="stat-label" data-i18n="stat4_l">Industries we're curious about. Yours included.</div></div>
-    </div>
-  </div>
-</section>
+<section class="sec" id="kontakt"><div class="w contact">
+<div><h2>Kontakt</h2><p class="mute">Frage, Problem oder Idee? Füllen Sie das Formular aus oder schreiben Sie uns eine E-Mail.</p>
+<p><a class="mail" href="mailto:contact@freeraconsulting.com" data-no-t>contact@freeraconsulting.com</a></p></div>
+<form id="contactForm" novalidate>
+<label><span>Name</span><input name="name" maxlength="120" autocomplete="name" required></label>
+<label><span>E-Mail-Adresse</span><input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+<label class="full"><span>Nachricht</span><textarea name="message" rows="6" maxlength="4000" required></textarea></label>
+<label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<div class="full send"><button class="btn" type="submit">Nachricht senden</button><p id="contactMsg" role="status"></p></div>
+<p class="full small mute"><span>Wir verwenden Ihre Angaben nur, um Ihnen zu antworten.</span> <a href="/apply/datenschutz.html#kontaktformular">Datenschutz</a></p>
+</form>
+</div></section>
 
-<!-- WHY FREERA -->
-<section>
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow" data-i18n="why_eyebrow">Why Freera</span>
-      <h2 class="display-lg" data-i18n="why_title">We're not a tech vendor. <span class="italic">We're partners.</span></h2>
-    </div>
-    <div class="grid-3">
-      <div class="card"><div class="card-icon">🤝</div><h3 data-i18n="why1_h">SME-first, always</h3><p data-i18n="why1_p">We don't chase enterprise contracts. Our whole approach — pricing, pace, support — is built for smaller teams.</p></div>
-      <div class="card"><div class="card-icon">🗣️</div><h3 data-i18n="why2_h">Plain English</h3><p data-i18n="why2_p">No jargon, no buzzwords. We explain what we're doing and why. Clearly.</p></div>
-      <div class="card"><div class="card-icon">🎯</div><h3 data-i18n="why3_h">ROI or it didn't happen</h3><p data-i18n="why3_p">Every automation we build has to save time or make money. If we can't measure the value, we don't build it.</p></div>
-    </div>
-  </div>
-</section>
+<section class="sec w" data-freera-impact data-cabinet="https://app.freeraconsulting.com/konto/" hidden></section>
+<script type="module" src="/apply/impact.js"></script>
+<footer class="foot"><div class="w">
+<div class="cols">
+<div class="about"><a class="logo" href="/"><img src="/apply/favicon.svg" width="34" height="34" alt="">Freera Apply</a><p>Stellen finden, Anschreiben schreiben, Formulare ausfüllen. Sie geben jede Bewerbung frei.</p>
+<a class="tp" href="https://www.trustpilot.com/review/freeraconsulting.com" target="_blank" rel="noopener noreferrer"><span>Bewerten Sie uns auf</span><img src="/apply/img/trustpilot.svg" alt="Trustpilot" width="112" height="28"></a></div>
+<nav aria-label="Service"><h3>Service</h3><a data-app="/jobs/" href="https://app.freeraconsulting.com/jobs/">Stellen suchen</a><a href="#preise">Preise</a><a href="#faq">Häufige Fragen</a><a data-app="/konto/login.html" href="https://app.freeraconsulting.com/konto/login.html">Mein Konto</a><a href="/apply/download.html">App installieren</a></nav>
+<nav aria-label="Freera"><h3>Freera</h3><a href="#kontakt">Kontakt</a><a data-app="/konto/?tab=refer" href="https://app.freeraconsulting.com/konto/?tab=refer">Freunde einladen</a><a href="/apply/partner.html">Affiliate-Programm</a><a href="/ai/">KI-Automatisierung für Firmen</a><a href="mailto:contact@freeraconsulting.com" data-no-t>contact@freeraconsulting.com</a></nav>
+<nav aria-label="Rechtliches"><h3>Rechtliches</h3><a href="/apply/impressum.html">Impressum</a><a href="/apply/datenschutz.html">Datenschutz</a><a href="/apply/agb.html">AGB</a><a href="/apply/widerruf.html">Widerrufsbelehrung</a><a class="legalbtn" data-no-t href="/apply/widerrufen.html">Vertrag widerrufen</a><a class="legalbtn" data-no-t href="/apply/kuendigen.html">Verträge hier kündigen</a></nav>
+</div>
+<div class="base"><p><span data-no-t>© 2026 Freera UG (haftungsbeschränkt), Mülheim an der Ruhr.</span> <span>Keine Arbeitsvermittlung.</span></p><div class="pay" data-no-t><img src="/apply/img/pay/visa.svg" alt="Visa" title="Visa" width="57" height="36" loading="lazy"><img src="/apply/img/pay/mastercard.svg" alt="Mastercard" title="Mastercard" width="57" height="36" loading="lazy"><img src="/apply/img/pay/amex.svg" alt="American Express" title="American Express" width="57" height="36" loading="lazy"><img src="/apply/img/pay/applepay.svg" alt="Apple Pay" title="Apple Pay" width="57" height="36" loading="lazy"><img src="/apply/img/pay/googlepay.svg" alt="Google Pay" title="Google Pay" width="57" height="36" loading="lazy"><img src="/apply/img/pay/revolut.svg" alt="Revolut Pay" title="Revolut Pay" width="57" height="36" loading="lazy"><img src="/apply/img/pay/klarna.svg" alt="Klarna" title="Klarna" width="57" height="36" loading="lazy"></div></div>
+</div></footer>
 
-<!-- CTA -->
-<section>
-  <div class="container">
-    <div class="cta-block">
-      <h2 class="display-lg" data-i18n="cta_title">Ready to get your time back?</h2>
-      <p data-i18n="cta_body">Free 30-minute call. No sales pitch. We'll take a look at your business and tell you — honestly — where AI could help and where it can't.</p>
-      <a href="contact.html" class="btn btn-primary"><span data-i18n="cta_btn">Book your free call</span> <span class="btn-arrow">→</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-
-      <!-- Col 1: Logo + tagline + address (NO phone/WA here anymore) -->
-      <div>
-        <canvas class="footer-logo-canvas" id="footerLogo" width="640" height="160"></canvas>
-        <p class="footer-tagline" data-i18n="footer_tagline">AI automation consultancy for small and mid-sized businesses, everywhere.</p>
-        <address style="font-style:normal; font-size:0.88rem; color:var(--muted); line-height:1.6; margin-top:0.8rem;">
-          Mülheim an der Ruhr, Germany
-        </address>
-      </div>
-
-      <!-- Col 2: Company -->
-      <div>
-        <h5 data-i18n="footer_company">Company</h5>
-        <ul>
-          <li><a href="/" data-i18n="nav_home">Home</a></li>
-          <li><a href="about.html" data-i18n="nav_about">About</a></li>
-          <li><a href="services.html" data-i18n="nav_services">Services</a></li>
-          <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
-      <li><a href="audit.html" class="audit-nav-link">✦ Free Audit</a></li>
-        </ul>
-      </div>
-
-      <!-- Col 3: Services -->
-      <div>
-        <h5 data-i18n="footer_services">Services</h5>
-        <ul>
-          <li><a href="services.html">AI audit</a></li>
-          <li><a href="services.html">Customer support</a></li>
-          <li><a href="services.html">Documents</a></li>
-          <li><a href="services.html">Email</a></li>
-          <li><a href="services.html">Sales &amp; SEO</a></li>
-          <li><a href="services.html">Workflows</a></li>
-        </ul>
-      </div>
-
-      <!-- Col 4: Get in touch — styled contact buttons -->
-      <div>
-        <h5 data-i18n="footer_contact_h">Get in touch</h5>
-        <div class="footer-contact-links">
-
-          <!-- Email -->
-          <a href="mailto:contact@freeraconsulting.com" class="footer-contact-btn footer-contact-btn--email">
-            <span class="footer-contact-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="3"/>
-                <path d="M2 7l10 7 10-7"/>
-              </svg>
-            </span>
-            <span class="footer-contact-text">
-              <span class="footer-contact-label">Email</span>
-              <span class="footer-contact-value">contact@freeraconsulting.com</span>
-            </span>
-          </a>
-
-          <!-- WhatsApp -->
-          <a href="https://wa.me/4915224001111" target="_blank" rel="noopener" class="footer-contact-btn footer-contact-btn--whatsapp">
-            <span class="footer-contact-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.118 1.531 5.845L.057 23.516a.75.75 0 0 0 .927.927l5.671-1.474A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.9 0-3.678-.513-5.207-1.408l-.372-.22-3.867 1.005 1.025-3.755-.242-.386A9.955 9.955 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-              </svg>
-            </span>
-            <span class="footer-contact-text">
-              <span class="footer-contact-label">WhatsApp</span>
-              <span class="footer-contact-value">+49 1522 4001111</span>
-            </span>
-          </a>
-
-          <!-- Book a call -->
-          <a href="contact.html" class="footer-contact-btn footer-contact-btn--call">
-            <span class="footer-contact-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2"/>
-                <path d="M16 2v4M8 2v4M3 10h18"/>
-                <circle cx="12" cy="16" r="1.5" fill="currentColor"/>
-              </svg>
-            </span>
-            <span class="footer-contact-text">
-              <span class="footer-contact-label" data-i18n="nav_book">Book a call</span>
-              <span class="footer-contact-value">Free · 30 min · No pitch</span>
-            </span>
-          </a>
-
-        </div>
-      </div>
-
-    </div>
-    <div class="footer-bottom">
-      <div data-i18n="footer_copy">© 2026 Freera Consultancy. All rights reserved.</div>
-      <div><a href="privacy.html" data-i18n="footer_legal">Privacy &amp; Imprint</a></div>
-    </div>
-  </div>
-</footer>
-
-<!-- Footer contact button styles -->
-<style>
-.footer-contact-links {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 4px;
-}
-.footer-contact-btn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  text-decoration: none;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
-  border: 1px solid transparent;
-}
-.footer-contact-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-}
-.footer-contact-btn--email {
-  background: rgba(100, 80, 200, 0.12);
-  border-color: rgba(100, 80, 200, 0.2);
-  color: #a78bfa;
-}
-.footer-contact-btn--email:hover {
-  background: rgba(100, 80, 200, 0.2);
-  color: #c4b5fd;
-}
-.footer-contact-btn--whatsapp {
-  background: rgba(37, 211, 102, 0.1);
-  border-color: rgba(37, 211, 102, 0.25);
-  color: #25D366;
-}
-.footer-contact-btn--whatsapp:hover {
-  background: rgba(37, 211, 102, 0.2);
-  color: #4ade80;
-}
-.footer-contact-btn--call {
-  background: rgba(180, 140, 255, 0.1);
-  border-color: rgba(180, 140, 255, 0.2);
-  color: #c4b5fd;
-}
-.footer-contact-btn--call:hover {
-  background: rgba(180, 140, 255, 0.18);
-  color: #e9d5ff;
-}
-.footer-contact-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  background: rgba(255,255,255,0.07);
-  flex-shrink: 0;
-}
-.footer-contact-text {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-.footer-contact-label {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  opacity: 0.7;
-}
-.footer-contact-value {
-  font-size: 12.5px;
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-</style>
-
-<script src="logo.js"></script>
-<script src="lang.js"></script>
 <script>
-createFreeraLogo('navLogo',    { text:'Freera', fontSize:100, textX:320, textY:88,  step:3, interactive:false, sparkles:false, trail:false });
-createFreeraLogo('footerLogo', { text:'Freera', fontSize:100, textX:320, textY:88,  step:3, interactive:false, sparkles:false, trail:false });
-createFreeraLogo('heroLogo',   { text:'Freera', fontSize:120, textX:370, textY:108, step:3, interactive:true,  sparkles:true,  trail:true  });
-
-(function() {
-  var track = document.getElementById('marqueeTrack');
-  if (!track) return;
-  track.innerHTML += track.innerHTML;
-})();
-
-document.querySelectorAll('.nav-links a').forEach(function(a) {
-  a.addEventListener('click', function() { document.getElementById('navLinks').classList.remove('open'); });
+{
+const API = 'https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api';
+const t = window.siteI18n.t;
+// Rundgang
+const S = [
+  ["Stellen", "jobs", "Stellen finden", "Tausende Stellen, ein Ort", "Stellen von Karriereseiten und Jobbörsen, ohne Dubletten. Merken, selbst bewerben oder Freera machen lassen.", ["Filter für hybrid, Homeoffice und Datum", "Ausbildung, Praktikum und Werkstudent", "Passend zu Ihrem Profil sortiert"]],
+  ["Freigabe", "approve", "Freigabe", "Fertige Bewerbung, Ihr Okay", "Zu jeder Stelle sehen Sie, warum sie passt und was fehlt. Das Anschreiben ist schon geschrieben.", ["Passung in Prozent mit Begründung", "Anschreiben und Lebenslauf je Stelle", "Freigeben, ändern oder ablehnen"]],
+  ["Einladung", "invite", "Einladung", "Screenshot rein, Termin steht", "Laden Sie die Einladung als Bild, PDF oder E-Mail hoch. Freera liest Firma, Datum, Uhrzeit und Ort und trägt alles ein.", ["Bild, PDF, E-Mail oder Text", "Bewerbung bekommt den neuen Status", "Mit einem Klick rückgängig"]],
+  ["Termine", "calendar", "Termine", "Kein Gespräch vergessen", "Alle Gespräche und nächsten Schritte in einem Kalender, auch für Handy und PC.", ["Gespräche erscheinen von selbst", "Ort, Uhrzeit und Kontakt dabei", "Export in Ihren Handy-Kalender"]],
+  ["Gespräch üben", "assistant", "Gespräch üben", "Vorbereitet ins Gespräch", "Üben Sie mit Fragen, die zu Stelle und Profil passen. Danach sagt Ihnen die KI, was Sie besser machen können.", ["Fragen passend zur Stelle", "Rückmeldung zu jeder Antwort", "Auch für Nachfass-E-Mails und Gehalt"]],
+  ["Statistik", "stats", "Statistik", "Sehen, was wirkt", "Wie viele Bewerbungen sind raus, wer hat geantwortet, woher kommen die Einladungen?", ["Antworten und Einladungen in Prozent", "Bewerbungen pro Monat", "Welche Quelle sich lohnt"]],
+];
+let cur = 0, timer = null;
+const tourSrc = n => '/apply/img/tour/' + (['de', 'en', 'az', 'tr', 'ru'].includes(siteI18n.lang) ? siteI18n.lang : 'en') + '-' + n + '.webp';
+const $ = id => document.getElementById(id);
+S.forEach((s, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.role = 'tab'; b.textContent = t(s[0]); b.onclick = () => { go(i); stop(); }; $('tabs').append(b);
+  $('dots').append(document.createElement('i'));
 });
+function go(i) {
+  cur = (i + S.length) % S.length; let [, img, bar, h, p, pts] = S[cur]; bar = t(bar); h = t(h); p = t(p); pts = pts.map(x => t(x));
+  const shot = $('shot'); shot.style.opacity = 0;
+  setTimeout(() => { shot.src = tourSrc(img); shot.alt = h + ' – ' + p; shot.style.opacity = 1; }, 180);
+  $('barTitle').textContent = 'Freera Apply – ' + bar;
+  $('cap').innerHTML = `<span class="n">0${cur + 1} / 0${S.length}</span><h3>${h}</h3><p class="mute">${p}</p><ul>${pts.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  [...$('tabs').children].forEach((b, k) => b.setAttribute('aria-selected', k === cur));
+  [...$('dots').children].forEach((d, k) => d.classList.toggle('on', k === cur));
+}
+const stop = () => { clearInterval(timer); timer = null; };
+$('prev').onclick = () => { go(cur - 1); stop(); };
+$('next').onclick = () => { go(cur + 1); stop(); };
+go(0);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver(e => { if (e[0].isIntersecting && !timer && timer !== false) timer = setInterval(() => go(cur + 1), 6000); });
+  io.observe($('rundgang'));
+}
 
-var applyResp = function() {
-  var who = document.querySelector('.who-grid');
-  if (who) who.style.gridTemplateColumns = window.innerWidth < 900 ? '1fr' : '1fr 1fr';
-};
-applyResp(); window.addEventListener('resize', applyResp);
+// Preise
+const plans = [['Start', '29', ['60 Bewerbungen pro Monat', '1 Suchprofil', 'Anschreiben für jede Stelle', 'KI-Assistent und Status-Übersicht']], ['Pro', '59', ['150 Bewerbungen pro Monat', '3 Suchprofile', 'Lebenslauf je Stelle angepasst', 'Antworten auf Formularfragen']], ['Premium', '129', ['300 Bewerbungen pro Monat', 'Zusätzliche Prüfung durch einen Menschen', 'Überarbeitung von Lebenslauf und LinkedIn-Profil', '30 Minuten Beratung im Monat']]];
+const base = /freeraconsulting\.com$/.test(location.hostname) ? API : API;
+// Empfehlung (?ref=) oder Partner-Rabattcode (?code=): 30 Tage merken und an den Kauf-Link hängen.
+const att = (() => {
+  const q = new URLSearchParams(location.search); let a = {};
+  try { a = JSON.parse(localStorage.getItem('fa-att') || '{}'); if (a.at && Date.now() - a.at > 30 * 864e5) a = {}; } catch (e) {}
+  const ref = (q.get('ref') || '').toUpperCase(), code = (q.get('code') || '').toUpperCase();
+  if (/^R[A-Z0-9]{6}$/.test(ref)) a = { ref, at: Date.now() };
+  if (/^[A-Z0-9]{3,16}$/.test(code)) a = { code, at: Date.now() };
+  try { localStorage.setItem('fa-att', JSON.stringify(a)); } catch (e) {}
+  return a;
+})();
+const attQ = att.code ? '?code=' + att.code : att.ref ? '?ref=' + att.ref : '';
+let promoOk = false;
+function renderPromo() {
+  const b = $('promo'); if (!b) return;
+  if (promoOk) { b.hidden = false; b.textContent = t('Rabattcode {c} aktiv: 20 % Rabatt im ersten Monat.', { c: att.code }); }
+  else if (att.ref) { b.hidden = false; b.textContent = t('Sie wurden von einem Freera-Apply-Kunden eingeladen.'); }
+  else b.hidden = true;
+}
+if (att.code) fetch(API + '/v1/partner/check?code=' + att.code).then(r => r.json()).then(j => { promoOk = !!j.valid; renderPromo(); renderPlans(); }).catch(() => {});
+function renderPlans() { $('plans').innerHTML = plans.map(([n, p, f], i) => `<div class="plan${i == 1 ? ' main' : ''}">${i == 1 ? `<span class="tag">${t('Empfohlen')}</span>` : ''}<h3>${n}</h3><div class="price">${p} € <small>${t('/ Monat')}</small></div>${promoOk ? `<p class="disc">${t('Erster Monat: {x} €', { x: (p * 0.8).toFixed(2).replace('.', ',') })}</p>` : ''}<ul>${f.map(x => `<li>${t(x)}</li>`).join('')}</ul><a class="btn${i == 1 ? '' : ' ghost'}" style="justify-content:center" href="/apply/${base}/checkout/${n.toLowerCase()}${attQ}">${t('{p} kaufen', { p: n })}</a></div>`).join(''); }
+renderPlans(); renderPromo();
 
-initLang();
+// FAQ
+const qa = [['Wird etwas ohne meine Zustimmung verschickt?', 'Nur wenn Sie es wollen. Standardmäßig braucht jede Bewerbung Ihre Freigabe. Im Automatik-Modus, den Sie selbst einschalten, versendet Freera Apply nur ab der von Ihnen gewählten Passung und mit Tageslimit. Jeden Abend bekommen Sie eine E-Mail-Zusammenfassung des Tages.'], ['Brauchen Sie meine Passwörter?', 'Nein. Wenn ein Portal eine Anmeldung verlangt, melden Sie sich im Programmfenster selbst an. Wir sehen und speichern keine Passwörter.'], ['Sind Sie eine Arbeitsvermittlung?', 'Nein. Freera Apply ist eine Software. Sie bewerben sich selbst, wir verhandeln nicht mit Arbeitgebern. Unternehmen können bei uns bezahlte Stellenanzeigen schalten. Diese sind immer als Anzeige gekennzeichnet und beeinflussen die automatische Suche nicht.'], ['Wo liegen meine Daten?', 'Im Programm für Mac und Windows: verschlüsselt auf Ihrem Rechner. Im Browser: verschlüsselt auf unserem Server. An die KI geht nur Ihr berufliches Profil ohne Name, Adresse, Telefon und E-Mail.'], ['Kann ich mich auch aus dem Ausland bewerben?', 'Ja. Freera Apply sucht Stellen in Deutschland, Sie können es aber von jedem Land aus nutzen. Oberfläche und KI-Assistent sprechen Ihre Sprache, die Anschreiben schreibt das Programm auf Deutsch oder Englisch – je nach Stelle.'], ['Ist Freera Apply auch für Studierende?', 'Ja. Pro Suchprofil wählen Sie die Art der Stelle: feste Stelle, Werkstudent, Praktikum, Ausbildung oder Duales Studium und Abschlussarbeit – auch mehrere gleichzeitig, z. B. „Werkstudent – Marketing“ und „Praktikum – Marketing“. Das KI-Interview fragt bei der Einrichtung danach und legt die Suchprofile passend an. Gerade Praktika und Werkstudentenstellen bei bekannten Arbeitgebern sind der beste Einstieg in den Beruf.'], ['Bei welchen Firmen bewirbt sich Freera Apply?', 'Nur bei Arbeitgebern, die zu Ihrem Ruf passen. Jede Firma wird automatisch eingestuft – standardmäßig gehen Bewerbungen nur an große und bekannte Unternehmen, auf Wunsch nur an Weltkonzerne und Top-Marken. Zeitarbeitsfirmen und Personalvermittler sind immer ausgeschlossen, Praktika und Werkstudentenstellen nur, wenn Sie danach suchen. Über 60 Top-Arbeitgeber wie Bosch, Continental, Deutsche Bank, NVIDIA, Salesforce, Adobe, Mastercard, Revolut, N26 und Stripe liest Freera Apply direkt von deren Karriereseite.'], ['Muss mein Computer dafür eingeschaltet sein?', 'Im Browser nicht: Dort arbeitet Freera Apply auf unserem Server. Das Programm für Mac und Windows arbeitet auf Ihrem Computer. Es startet auf Wunsch automatisch beim Anmelden, läuft nach dem Schließen des Fensters unsichtbar im Hintergrund weiter und verhindert den Ruhezustand, solange Bewerbungen anstehen. Es öffnen sich keine zusätzlichen Fenster. Verpasste Bewerbungen holt es beim nächsten Einschalten nach.'], ['Läuft das Programm auch auf dem Handy?', 'Ja, im Browser: Melden Sie sich mit Ihrem Konto an. Zusätzlich gibt es das Programm für Mac und Windows.'], ['Wie kann ich kündigen?', 'Mit 2 Wochen Frist zum Ende des Abrechnungsmonats – im Programm unter Einstellungen oder über „Verträge hier kündigen“ unten auf dieser Seite.']];
+const renderQa = () => { $('qa').innerHTML = qa.map(([q, a]) => `<details><summary>${t(q)}</summary><p>${t(a)}</p></details>`).join(''); };
+renderQa();
+window.siteI18n.onChange(() => { renderPromo(); renderPlans(); renderQa(); [...$('tabs').children].forEach((b, k) => b.textContent = t(S[k][0])); go(cur); });
+
+// Kontaktformular: geht über unseren Server ins Postfach, dort nichts gespeichert
+$('contactForm').addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); $('contactMsg').textContent = ''; });
+// Server nicht erreichbar: Der Text geht nicht verloren, sondern öffnet sich fertig im E-Mail-Programm
+function byMail(d) {
+  const a = document.createElement('a'); a.href = 'mailto:contact@freeraconsulting.com?subject=' + encodeURIComponent('Freera Apply: ' + d.name) + '&body=' + encodeURIComponent(d.message.slice(0, 1500));
+  a.textContent = t('Hier klicken, um die Nachricht mit Ihrem E-Mail-Programm zu senden'); $('contactMsg').replaceChildren(a);
+}
+$('contactForm').addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, msg = $('contactMsg'), b = f.querySelector('button'), d = Object.fromEntries(new FormData(f)); let bad;
+  for (const n of ['name', 'email', 'message']) { const x = f.elements[n], ok = x.value.trim() && x.checkValidity(); x.setAttribute('aria-invalid', String(!ok)); if (!ok) bad ||= x; }
+  if (bad) { msg.textContent = t('Bitte füllen Sie alle Felder richtig aus.'); return bad.focus(); }
+  b.disabled = true; msg.textContent = t('Wird gesendet …');
+  try {
+    const r = await fetch(API + '/v1/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...d, lang: siteI18n.lang }) });
+    if (r.ok) { f.reset(); msg.textContent = t('Danke! Ihre Nachricht ist angekommen. Wir antworten per E-Mail.'); } else if (r.status === 429) msg.textContent = t('Zu viele Nachrichten. Bitte schreiben Sie uns eine E-Mail.'); else byMail(d);
+  } catch { byMail(d); }
+  b.disabled = false;
+});
+}
 </script>
+<script src="/apply/chat.js" defer></script>
 </body>
 </html>
