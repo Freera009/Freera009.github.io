@@ -20,6 +20,7 @@
   // Fehlt eine Übersetzung, steht das Zitat auf Englisch da: dann nicht doppelt zeigen
   function labels() { for (const a of quotes) a.querySelector('.orig').hidden = a.querySelector('.orig').textContent === a.querySelector('q').textContent; root.setAttribute('aria-roledescription', t('Karussell')); prev.setAttribute('aria-label', t('Vorherige Folie')); next.setAttribute('aria-label', t('Nächste Folie')); slides.forEach((s, i) => s.setAttribute('aria-label', t('Folie {n} von {m}', { n: i + 1, m: slides.length }))); sync(); }
   function show(i) { pos = (i + slides.length) % slides.length; slides.forEach((s, k) => { s.inert = k !== pos; s.setAttribute('aria-hidden', String(k !== pos)); }); count.textContent = String(pos + 1).padStart(2, '0') + ' / ' + slides.length; bar.currentTime = 0; sync(); }
+  // SVG ohne Zeigerereignisse (CSS): sonst wäre das Klickziel nach dem Symbolwechsel nicht mehr im Bereich und die Musik ginge an
   toggle.onclick = () => { paused = !paused; sync(); }; prev.onclick = () => show(pos - 1); next.onclick = () => show(pos + 1); bar.onfinish = () => show(pos + 1);
   root.addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); show(pos + ((e.key === 'ArrowRight') !== rtl() ? 1 : -1)); });
   deck.addEventListener('focusin', () => { paused = true; sync(); });
