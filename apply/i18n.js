@@ -14,6 +14,18 @@ const ALIAS = { nb: 'no', nn: 'no', fil: 'tl', iw: 'he', in: 'id' };
 const API = 'https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api';
 const COL = { en: 0, tr: 1, az: 2, ru: 3 };
 const T = {
+"Karriere beginnt bei Ihnen selbst.": ["A career starts with yourself.", "Kariyer önce kendinizle başlar.", "Karyera özünüzdən başlayır.", "Карьера начинается с вас."],
+"Bewerben kostet Kraft. Wer zur Ruhe kommt, an sich arbeitet und den eigenen Wert kennt, geht sicherer ins nächste Gespräch.": ["Applying takes energy. When you find calm, work on yourself and know your worth, you walk into the next interview with more confidence.", "Başvurmak enerji ister. İç huzurunu bulan, kendi üzerinde çalışan ve değerini bilen kişi bir sonraki görüşmeye daha güvenli gider.", "İş axtarmaq güc aparır. Daxili sakitliyini tapan, öz üzərində işləyən və dəyərini bilən insan növbəti müsahibəyə daha arxayın gedir.", "Поиск работы отнимает силы. Кто находит внутренний покой, работает над собой и знает себе цену, идёт на собеседование увереннее."],
+"Drei Minuten für Sie: Musik an, tief durchatmen, weitermachen.": ["Three minutes for you: music on, take a deep breath, carry on.", "Size üç dakika: müziği açın, derin nefes alın, devam edin.", "Özünüzə üç dəqiqə: musiqini açın, dərindən nəfəs alın, davam edin.", "Три минуты для себя: включите музыку, вдохните глубже и продолжайте."],
+"Alles": ["All", "Hepsi", "Hamısı", "Всё"],
+"Jazz Lounge": ["Jazz lounge", "Caz lounge", "Caz lounge", "Джаз-лаунж"],
+"Meditation": ["Meditation", "Meditasyon", "Meditasiya", "Медитация"],
+"Lautstärke": ["Volume", "Ses düzeyi", "Səs səviyyəsi", "Громкость"],
+"Musik und Lizenzen": ["Music and licences", "Müzik ve lisanslar", "Musiqi və lisenziyalar", "Музыка и лицензии"],
+"Die Stücke wurden gekürzt und in der Lautstärke angepasst.": ["The tracks have been shortened and their volume adjusted.", "Parçalar kısaltıldı ve ses düzeyleri ayarlandı.", "Musiqilər qısaldılıb və səs səviyyəsi uyğunlaşdırılıb.", "Треки сокращены, громкость выровнена."],
+"Musik anhalten": ["Pause music", "Müziği duraklat", "Musiqini dayandır", "Остановить музыку"],
+"Musik abspielen": ["Play music", "Müziği çal", "Musiqini oxut", "Включить музыку"],
+"Nächstes Stück": ["Next track", "Sonraki parça", "Növbəti musiqi", "Следующий трек"],
 "Ihr nächster Job": ["Your next job", "Bir sonraki işiniz", "Növbəti işiniz", "Ваша новая работа"],
 "in Deutschland.": ["in Germany.", "Almanya’da.", "Almaniyada.", "в Германии."],
 "Freera sucht passende Stellen und Ausbildungsplätze, schreibt Ihre Anschreiben und füllt Formulare aus. Sie entscheiden, was versendet wird.": ["Find jobs and apprenticeships, get a tailored cover letter and fill out forms with Freera. You decide what gets sent.", "Freera iş ve Ausbildung fırsatları bulur, ön yazı hazırlar ve formları doldurur. Neyin gönderileceğine siz karar verirsiniz.", "Freera sizə uyğun iş və Ausbildung yerlərini tapır, hər vakansiya üçün motivasiya məktubu yazır və formaları doldurur. Nəyin göndəriləcəyinə siz qərar verirsiniz.", "Freera ищет вакансии и места для Ausbildung, пишет сопроводительные письма и заполняет формы. Вы решаете, что отправить."],

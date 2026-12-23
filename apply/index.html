@@ -220,6 +220,14 @@ footer{padding:34px 0;font-size:14px;color:var(--mute)}
 <a data-app="/jobs/" href="https://app.freeraconsulting.com/jobs/"><img src="/apply/img/mensch-3.webp" width="640" height="800" loading="lazy" alt=""><span><b>Von Pflege bis IT</b><small>Suchen Sie nach Beruf, Ort und Art der Stelle.</small></span></a>
 </div></div></section>
 
+<section class="sec calm" id="musik"><div class="w">
+<div class="calmtext"><h2>Karriere beginnt bei Ihnen selbst.</h2><p>Bewerben kostet Kraft. Wer zur Ruhe kommt, an sich arbeitet und den eigenen Wert kennt, geht sicherer ins nächste Gespräch.</p><p class="tip">Drei Minuten für Sie: Musik an, tief durchatmen, weitermachen.</p></div>
+<div class="player"><div class="moods"><button type="button" data-mood="" aria-pressed="true">Alles</button><button type="button" data-mood="j">Jazz Lounge</button><button type="button" data-mood="m">Meditation</button></div>
+<div class="now"><i aria-hidden="true"><s></s><s></s><s></s><s></s></i><span data-no-t><b></b><small></small></span></div>
+<div class="keys" data-no-t><button type="button" class="big" data-m="play">▶</button><button type="button" data-m="next">⏭</button><input type="range" min="5" max="100" aria-label="Lautstärke"></div>
+<details class="credits"><summary>Musik und Lizenzen</summary><p>Die Stücke wurden gekürzt und in der Lautstärke angepasst.</p><ul data-no-t></ul></details></div>
+</div></section>
+
 <section class="sec tour" id="rundgang"><div class="w">
 <div class="center"><h2>Rundgang durch das Programm</h2><p class="mute">Echte Oberfläche mit Beispieldaten.</p></div>
 <div class="tabs" role="tablist" id="tabs"></div>
@@ -299,7 +307,7 @@ footer{padding:34px 0;font-size:14px;color:var(--mute)}
 <div class="about"><a class="logo" href="/"><img src="/apply/favicon.svg" width="34" height="34" alt="">Freera Apply</a><p>Stellen finden, Anschreiben schreiben, Formulare ausfüllen. Sie geben jede Bewerbung frei.</p>
 <a class="tp" href="https://www.trustpilot.com/review/freeraconsulting.com" target="_blank" rel="noopener noreferrer"><span>Bewerten Sie uns auf</span><img src="/apply/img/trustpilot.svg" alt="Trustpilot" width="112" height="28"></a></div>
 <nav aria-label="Service"><h3>Service</h3><a data-app="/jobs/" href="https://app.freeraconsulting.com/jobs/">Stellen suchen</a><a href="#preise">Preise</a><a href="#faq">Häufige Fragen</a><a data-app="/konto/login.html" href="https://app.freeraconsulting.com/konto/login.html">Mein Konto</a><a href="/apply/download.html">App installieren</a></nav>
-<nav aria-label="Freera"><h3>Freera</h3><a href="#kontakt">Kontakt</a><a data-app="/konto/?tab=refer" href="https://app.freeraconsulting.com/konto/?tab=refer">Freunde einladen</a><a href="/apply/partner.html">Affiliate-Programm</a><a href="/ai/">KI-Automatisierung für Firmen</a><a href="mailto:contact@freeraconsulting.com" data-no-t>contact@freeraconsulting.com</a></nav>
+<nav aria-label="Freera"><h3>Freera</h3><a href="#kontakt">Kontakt</a><a data-app="/konto/?tab=refer" href="https://app.freeraconsulting.com/konto/?tab=refer">Freunde einladen</a><a href="/apply/partner.html">Affiliate-Programm</a><a href="/ai/">KI-Automatisierung für Firmen</a><a href="#musik">Musik und Lizenzen</a><a href="mailto:contact@freeraconsulting.com" data-no-t>contact@freeraconsulting.com</a></nav>
 <nav aria-label="Rechtliches"><h3>Rechtliches</h3><a href="/apply/impressum.html">Impressum</a><a href="/apply/datenschutz.html">Datenschutz</a><a href="/apply/agb.html">AGB</a><a href="/apply/widerruf.html">Widerrufsbelehrung</a><a class="legalbtn" data-no-t href="/apply/widerrufen.html">Vertrag widerrufen</a><a class="legalbtn" data-no-t href="/apply/kuendigen.html">Verträge hier kündigen</a></nav>
 </div>
 <div class="base"><p><span data-no-t>© 2026 Freera UG (haftungsbeschränkt), Mülheim an der Ruhr.</span> <span>Keine Arbeitsvermittlung.</span></p><div class="pay" data-no-t><img src="/apply/img/pay/visa.svg" alt="Visa" title="Visa" width="57" height="36" loading="lazy"><img src="/apply/img/pay/mastercard.svg" alt="Mastercard" title="Mastercard" width="57" height="36" loading="lazy"><img src="/apply/img/pay/amex.svg" alt="American Express" title="American Express" width="57" height="36" loading="lazy"><img src="/apply/img/pay/applepay.svg" alt="Apple Pay" title="Apple Pay" width="57" height="36" loading="lazy"><img src="/apply/img/pay/googlepay.svg" alt="Google Pay" title="Google Pay" width="57" height="36" loading="lazy"><img src="/apply/img/pay/revolut.svg" alt="Revolut Pay" title="Revolut Pay" width="57" height="36" loading="lazy"><img src="/apply/img/pay/klarna.svg" alt="Klarna" title="Klarna" width="57" height="36" loading="lazy"></div></div>
@@ -394,6 +402,7 @@ $('contactForm').addEventListener('submit', async e => {
 });
 }
 </script>
+<script src="/apply/musik.js" defer></script>
 <script src="/apply/chat.js" defer></script>
 </body>
 </html>
