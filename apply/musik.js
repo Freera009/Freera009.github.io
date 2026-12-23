@@ -3,6 +3,10 @@
 // Wer stoppt, hört beim nächsten Besuch nichts mehr, bis er selbst wieder startet. Beim Wechsel auf eine andere Seite läuft das Stück dort weiter (Cookie fa_ton). Die MP3 liegen nur im Website-Repository unter apply/musik/.
 (() => {
   const HERE = document.currentScript?.dataset || {}, BASE = HERE.base || '/apply/musik/', START = HERE.home || '/#musik';
+  const DOM = /(^|\.)freeraconsulting\.com$/.test(location.hostname) ? ';domain=freeraconsulting.com' : '';
+  function cookie(v, age) { document.cookie = `fa_ton=${v};path=/;max-age=${age};samesite=lax${DOM}${location.protocol === 'https:' ? ';secure' : ''}`; }
+  // Anmeldung, Registrierung, Kauf und Vertrag: hier bleibt es still, und danach fängt auch nichts von selbst wieder an
+  if ('still' in HERE) { if (!/(?:^|; )fa_ton=aus/.test(document.cookie)) cookie('', 0); return; }
   const K = 'Kevin MacLeod', BY = 'CC BY 4.0', L4 = 'https://creativecommons.org/licenses/by/4.0/';
   // Weitere Urheber (letzte Spalte)
   const VON = { d: { by: 'Oles Deyneka', site: 'https://archive.org/details/jamendo-174683', lic: 'CC BY-SA 3.0', url: 'https://creativecommons.org/licenses/by-sa/3.0/' }, a: { by: 'Andrey Avkhimovich', site: 'https://archive.org/details/jamendo-140425', lic: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/' } };
@@ -137,8 +141,9 @@ finding-movement|Finding Movement|m|116|3ggrkonivnjkhmcpmqkcikuzpqmtjimfkhjiithb
     x.cover = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="${a}"/>${g.join('')}</svg>`); x.color = b; x.dark = a;
   });
 
+  const QUIET = 0.12, SLOW = 9; // Lautstärke und Sekunden beim ersten Start: kaum hörbar beginnen, langsam auf 12 % steigen
   const audio = new Audio(); audio.preload = 'none';
-  let mood = '', fails = 0, fade = 0, vol = Math.min(1, Math.max(0, +(get('fa-musik-laut') ?? 0.25) || 0)), jump = 0, shuffle = get('fa-musik-misch') === '1', repeat = get('fa-musik-wdh') === '1', trail = [];
+  let mood = '', fails = 0, fade = 0, vol = Math.min(1, Math.max(0, +(get('fa-musik-laut') ?? QUIET) || 0)), jump = 0, shuffle = get('fa-musik-misch') === '1', repeat = get('fa-musik-wdh') === '1', trail = [];
   let at = ((+get('fa-musik-nr') || 0) % T.length + T.length) % T.length; put('fa-musik-nr', at + 1); // nächster Besuch, nächstes Stück
 
   // ---------- Aufbau ----------
@@ -150,13 +155,13 @@ finding-movement|Finding Movement|m|116|3ggrkonivnjkhmcpmqkcikuzpqmtjimfkhjiithb
     b.dataset.track = i; x.row = el('li', {}, b); list.append(x.row);
   });
   // Kleiner Player, der beim Scrollen und auf allen anderen Seiten unten sichtbar bleibt. Stil hier, weil es customer.css nicht überall gibt
-  const MINI = '#fa-musik{position:fixed;bottom:24px;inset-inline-start:22px;z-index:55;display:flex;align-items:center;gap:0;width:min(290px,calc(100vw - 118px));padding:5px;border-radius:14px;overflow:hidden;background:#0b2a30f2;color:#fff;box-shadow:0 14px 30px -12px #000b;border:1px solid #ffffff2e;font:650 13.5px/1.3 Inter,system-ui,sans-serif}#fa-musik[hidden]{display:none}#fa-musik a{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:0;color:#fff;text-decoration:none}#fa-musik img{flex:none;width:36px;height:36px;border-radius:8px}#fa-musik b{font:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#fa-musik button{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:40px;height:44px;cursor:pointer;border-radius:10px}#fa-musik button:hover{background:#ffffff1f}#fa-musik button:focus-visible,#fa-musik a:focus-visible{outline:2px solid #ffb596}#fa-musik svg{display:block;width:20px;height:20px;fill:currentColor;stroke:none}#fa-musik u{position:absolute;left:0;bottom:0;height:2px;width:var(--p,0%);background:#ff7745}'
+  const MINI = '#fa-musik{position:fixed;bottom:24px;inset-inline-start:22px;z-index:55;display:flex;align-items:center;gap:0;width:min(290px,calc(100vw - 118px));padding:5px;border-radius:14px;overflow:hidden;background:#0b2a30f2;color:#fff;box-shadow:0 14px 30px -12px #000b;border:1px solid #ffffff2e;font:650 13.5px/1.3 Inter,system-ui,sans-serif}#fa-musik[hidden]{display:none}#fa-musik a{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:0;color:#fff;text-decoration:none}#fa-musik img{flex:none;width:36px;height:36px;border-radius:8px}#fa-musik b{font:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#fa-musik button{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:40px;height:44px;cursor:pointer;border-radius:10px}#fa-musik button:hover{background:#ffffff1f}#fa-musik button:focus-visible,#fa-musik a:focus-visible{outline:2px solid #ffb596}#fa-musik button[data-m=play]{width:38px;height:38px;margin:3px 2px;border-radius:50%;background:#ff7745;color:#10282d}#fa-musik button[data-m=play]:hover{background:#ff9367}#fa-musik svg{display:block;width:20px;height:20px;fill:currentColor;stroke:none}#fa-musik u{position:absolute;left:0;bottom:0;height:2px;width:var(--p,0%);background:#ff7745}'
     + (home ? '' : '#fa-musik{inset-inline:auto 200px;width:auto}#fa-musik b,#fa-musik [data-m=prev]{display:none}#fa-musik a{padding-inline-end:4px}body:has(#assistant.on) #fa-musik{bottom:128px}')
     + '@media(max-width:900px){#fa-musik{bottom:16px;inset-inline:12px auto;' + (home ? 'width:calc(100vw - 96px)' : '') + '}#fa-musik [data-m=prev]{display:none}}@media print{#fa-musik{display:none}}';
   const mini = el('div', { id: 'fa-musik', hidden: true }), mk = {}; mini.append(el('a', { href: home ? '#musik' : START }, el('img', { alt: '', width: 42, height: 42 }), el('b')));
   for (const k of ['prev', 'play', 'next']) { mk[k] = key(k); mk[k].dataset.m = k; mini.append(mk[k]); } mini.append(el('u')); document.head.append(el('style', { textContent: MINI })); document.body.append(mini);
   let seen = false; const place = () => { mini.hidden = seen || !audio.src; };
-  if (home && window.IntersectionObserver) new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; place(); }, { threshold: 0.35 }).observe($('.player'));
+  if (home && window.IntersectionObserver) new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; place(); }, { threshold: 0.95 }).observe($('.player'));
 
   // Landschaft hinter dem Player, passend zum Genre des laufenden Stücks. Video erst, wenn der Bereich in der Nähe ist; bei Datensparen oder wenig Bewegung nur das Standbild
   const calm = navigator.connection?.saveData || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches, layers = [...box.querySelectorAll('.scene video')]; let near = false, top = 0, shown = '';
@@ -195,9 +200,9 @@ finding-movement|Finding Movement|m|116|3ggrkonivnjkhmcpmqkcikuzpqmtjimfkhjiithb
   const reveal = () => { const r = T[at].row; if (r.hidden) return; const a = r.offsetTop - list.offsetTop; if (a < list.scrollTop || a + r.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTo({ top: a - list.clientHeight / 3, behavior: 'smooth' }); };
 
   // ---------- Steuerung ----------
-  const rise = () => { clearInterval(fade); audio.volume = 0; fade = setInterval(() => { audio.volume = Math.min(vol, audio.volume + vol / 15 + 0.001); if (audio.volume >= vol) clearInterval(fade); }, 80); };
+  const rise = sec => { clearInterval(fade); const t0 = Date.now(); audio.volume = Math.min(vol, 0.005); fade = setInterval(() => { const p = Math.min(1, (Date.now() - t0) / 1000 / sec); audio.volume = vol * p * p; if (p === 1) clearInterval(fade); }, 80); };
   const load = () => { const src = BASE + T[at].file + '.mp3'; if (!audio.src.endsWith(src)) audio.src = src; };
-  async function play() { load(); rise(); try { await audio.play(); fails = 0; beat(); } catch (e) { if (e.name === 'NotAllowedError') arm(); } paint(); }
+  async function play(sec = 1.2) { load(); rise(sec); try { await audio.play(); fails = 0; beat(); } catch (e) { if (e.name === 'NotAllowedError') arm(); } paint(); }
   function go(i, back) { if (!back && i !== at) trail = [...trail, at].slice(-60); at = i; jump = 0; put('fa-musik-nr', at + 1); const p = play(); reveal(); return p; }
   const pool = () => T.map((_, i) => i).filter(i => !mood || T[i].mood === mood);
   function next() { const l = pool(); if (shuffle) { const rest = l.filter(i => i !== at && !trail.slice(-Math.floor(l.length / 2)).includes(i)); return go(rest[Math.floor(Math.random() * rest.length)] ?? l[0]); } return go(l.find(i => i > at) ?? l[0]); }
@@ -212,31 +217,33 @@ finding-movement|Finding Movement|m|116|3ggrkonivnjkhmcpmqkcikuzpqmtjimfkhjiithb
     if (m === 'repeat') { repeat = !repeat; put('fa-musik-wdh', repeat ? '1' : '0'); return paint(); }
     if (b.dataset.mood !== undefined) { mood = b.dataset.mood; list.scrollTop = 0; const l = pool(); if (!mood || (T[at].mood === mood && !audio.paused)) return paint(); put('fa-musik', 'an'); trail = [...trail, at].slice(-60); at = l[Math.floor(Math.random() * l.length)]; paint(); return go(at); } // Genre gewählt: ein Stück daraus läuft sofort
     const same = b.dataset.track !== undefined && +b.dataset.track === at;
-    if ((m === 'play' || same) && !audio.paused) { put('fa-musik', 'aus'); cookie('aus', 21600); return audio.pause(); }
+    if ((m === 'play' || same) && !audio.paused) { put('fa-musik', 'aus'); cookie('aus', 31536000); return audio.pause(); }
     put('fa-musik', 'an'); if (m === 'next') next(); else if (m === 'prev') prev(); else if (m === 'play' || same) play(); else go(+b.dataset.track);
   };
   box.addEventListener('click', act); mini.addEventListener('click', act);
-  seek.oninput = () => move(+seek.value); loud.oninput = () => setVol(loud.value / 100); let before = 0.25; mute.onclick = () => { if (vol) { before = vol; setVol(0); } else setVol(before); };
-  if (navigator.mediaSession) for (const [k, f] of [['play', play], ['pause', () => audio.pause()], ['nexttrack', next], ['previoustrack', prev], ['seekto', d => move(d.seekTime)]]) try { navigator.mediaSession.setActionHandler(k, f); } catch {}
+  seek.oninput = () => move(+seek.value); loud.oninput = () => setVol(loud.value / 100); let before = QUIET; mute.onclick = () => { if (vol) { before = vol; setVol(0); } else setVol(before); };
+  if (navigator.mediaSession) for (const [k, f] of [['play', () => play()], ['pause', () => audio.pause()], ['nexttrack', next], ['previoustrack', prev], ['seekto', d => move(d.seekTime)]]) try { navigator.mediaSession.setActionHandler(k, f); } catch {}
   // Läuft auch weiter, wenn man in einen anderen Tab schaut; nur die Landschaft hält dann an
   document.addEventListener('visibilitychange', scene);
 
   // ---------- Weiterspielen über Seiten hinweg ----------
-  // Cookie statt localStorage, weil Website und Konto verschiedene Adressen haben. Inhalt: Tab.Datei.Sekunde.Lautstärke.verlassen.Zeit – kein Bezug zur Person, nach einer Minute weg
-  const ME = Math.random().toString(36).slice(2, 8), DOM = /(^|\.)freeraconsulting\.com$/.test(location.hostname) ? ';domain=freeraconsulting.com' : '';
-  function cookie(v, age) { document.cookie = `fa_ton=${v};path=/;max-age=${age};samesite=lax${DOM}${location.protocol === 'https:' ? ';secure' : ''}`; }
+  // Cookie statt localStorage, weil Website und Konto verschiedene Adressen haben. Inhalt: Tab.Datei.Sekunde.Lautstärke.verlassen.Zeit – kein Bezug zur Person, nach einer Minute weg. Nur wer stoppt, bekommt „aus“ für ein Jahr, damit es aus bleibt
+  const ME = Math.random().toString(36).slice(2, 8);
   function read() { const m = /(?:^|; )fa_ton=([^;]*)/.exec(document.cookie), [id, file, pos, v, left, time] = (m ? m[1] : '').split('.'); return !m ? null : id === 'aus' ? { aus: true } : { id, i: T.findIndex(x => x.file === file), pos: +pos || 0, vol: +v / 100, left: left === '1', age: Date.now() - time }; }
   function beat(left = 0) { if (audio.paused || !audio.readyState) return; cookie([ME, T[at].file, Math.floor(audio.currentTime), Math.round(vol * 100), left, Date.now()].join('.'), 60); }
   // Startet in einem anderen Tab Musik, wird es hier still
-  setInterval(() => { if (audio.paused) return; const c = read(); if (c && (c.aus || (c.id !== ME && !c.left && c.age < 5000))) return audio.pause(); beat(); }, 2000);
+  const busy = () => !!document.querySelector('#wizard:not([hidden])'); // Einrichtung im Arbeitsbereich: still
+  setInterval(() => { if (audio.paused) return; if (busy()) { audio.pause(); return cookie('', 0); } const c = read(); if (c && (c.aus || (c.id !== ME && !c.left && c.age < 5000))) return audio.pause(); beat(); }, 2000);
   window.addEventListener('pagehide', () => { beat(1); audio.pause(); });
   // Die vorige Seite meldet sich manchmal erst nach dem Laden der neuen ab: kurz nachfragen
-  function follow(n = 25) { const c = read(); if (c && !c.aus && c.i >= 0 && c.age < 45000 && c.id !== ME) { if (c.left) { disarm(); at = c.i; jump = c.pos; vol = c.vol; put('fa-musik', 'an'); play(); return; } disarm(); } if (n > 0 && c && !c.aus) setTimeout(() => { if (audio.paused) follow(n - 1); }, 100); }
+  function follow(n = 25) { if (busy()) return; const c = read(); if (c && !c.aus && c.i >= 0 && c.age < 45000 && c.id !== ME) { if (c.left) { disarm(); at = c.i; jump = c.pos; vol = c.vol; put('fa-musik', 'an'); play(); return; } disarm(); } if (n > 0 && c && !c.aus) setTimeout(() => { if (audio.paused) follow(n - 1); }, 100); }
   window.addEventListener('pageshow', e => { if (e.persisted) follow(); });
   // Start beim ersten Klick, aber nicht bei Links, die von der Seite wegführen
-  const first = e => { if (box.contains(e.target) || mini.contains(e.target)) return; const a = e.target.closest?.('a[href]'); if (a && !(a.getAttribute('href') || '').startsWith('#')) return; disarm(); play(); };
+  const first = e => { if (box.contains(e.target) || mini.contains(e.target)) return; const a = e.target.closest?.('a[href]'); if (a && !(a.getAttribute('href') || '').startsWith('#')) return; if (e.target.closest?.('input,textarea,select,label,#preise')) return; disarm(); vol = Math.min(vol, QUIET); play(SLOW); };
   const arm = () => document.addEventListener('click', first), disarm = () => document.removeEventListener('click', first);
-  if (home && get('fa-musik') !== 'aus' && !read()?.aus && !navigator.connection?.saveData) arm();
+  // Von selbst nur am Computer. Auf Handy und Tablet startet Musik ausschließlich über den Player
+  const touch = navigator.userAgentData?.mobile || window.matchMedia?.('(pointer:coarse)').matches || window.innerWidth < 700;
+  if (home && !touch && get('fa-musik') !== 'aus' && !read()?.aus && !navigator.connection?.saveData) arm();
   for (const x of T) $('.credits ul').append(el('li', { textContent: `„${x.title}“ – ${x.by}, ${x.lic}` }));
   if (window.siteI18n) siteI18n.onChange(paint); paint(); follow(); list.scrollTop = Math.max(0, T[at].row.offsetTop - list.offsetTop - 60);
 })();
