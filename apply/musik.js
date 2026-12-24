@@ -2,6 +2,7 @@
 // Musik auf der Startseite: Player mit Titelliste. Jeder Besuch beginnt mit dem nächsten Stück, Start erst nach dem ersten Klick (Browser erlauben Ton nicht früher).
 // Wer stoppt, hört beim nächsten Besuch nichts mehr, bis er selbst wieder startet. Beim Wechsel auf eine andere Seite läuft das Stück dort weiter (Cookie fa_ton). Die MP3 liegen nur im Website-Repository unter apply/musik/.
 (() => {
+  if (window.top !== window) return; // im Kabinett eingebettet: Musik gehört zur äußeren Seite
   const HERE = document.currentScript?.dataset || {}, BASE = HERE.base || '/apply/musik/', START = HERE.home || '/#musik';
   const DOM = /(^|\.)freeraconsulting\.com$/.test(location.hostname) ? ';domain=freeraconsulting.com' : '';
   function cookie(v, age) { document.cookie = `fa_ton=${v};path=/;max-age=${age};samesite=lax${DOM}${location.protocol === 'https:' ? ';secure' : ''}`; }

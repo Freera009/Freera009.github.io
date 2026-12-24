@@ -2,6 +2,7 @@
 // Support-Chat (KI) für Website, Kundenkonto und Webversion. Nachrichten werden nicht gespeichert.
 // Im Konto ergänzt support-tools.js Schnellaktionen, Karten und das Einlesen von Einladungen (window.faChatTools).
 (() => {
+  if (window.top !== window) return; // im Kabinett eingebettet: Der Chat gehört zur äußeren Seite
   const BASE = 'https://zsmtyajbbyqnximmsrzn.supabase.co/functions/v1/api/v1/', tools = window.faChatTools || null;
   const t = s => (window.siteI18n ? window.siteI18n.t(s) : s);
   const css = `
@@ -49,7 +50,7 @@
   const form = el('form', { id: 'fa-form' }, tools ? [clip, file] : null, input, submit), box = el('div', { id: 'fa-chat', hidden: true }, el('header', {}, el('i', {}, spark()), el('div', {}, name, sub), tools ? again : null, x), msgs, note, form);
   box.setAttribute('role', 'dialog'); document.body.append(btn, box);
   let hist = [], busy = false, started = false, run = 0;
-  const CHIPS = tools ? ['Was kostet Freera Apply?', 'Wie funktioniert der Automatik-Modus?'] : ['Was kostet Freera Apply?', 'Wie funktioniert der Automatik-Modus?', 'Muss mein Computer an sein?', 'Läuft es auf dem Handy?'];
+  const CHIPS = tools ? ['Mein Profil ist fertig. Was jetzt?', 'Warum finde ich wenige Stellen?', 'Wie funktioniert der Automatik-Modus?'] : ['Was kostet Freera Apply?', 'Wie funktioniert der Automatik-Modus?', 'Muss mein Computer an sein?', 'Läuft es auf dem Handy?'];
   const down = () => { msgs.scrollTop = msgs.scrollHeight; };
   // Antwort der KI: nur Absätze, Listen, Fettdruck und https-Links. Nie als HTML einsetzen.
   function inline(text) { return text.split(/(\*\*[^*]+\*\*|https:\/\/[^\s<>()]+[^\s<>().,;:!?])/g).map(p => /^\*\*.+\*\*$/.test(p) ? el('strong', {}, p.slice(2, -2)) : /^https:\/\//.test(p) ? el('a', { href: p, target: '_blank', rel: 'noopener' }, p.replace(/^https:\/\//, '')) : p); }
@@ -77,12 +78,24 @@
     text = String(text || '').trim(); if (!text || busy) return; ui.clear();
     if (tools && tools.text(ui, text)) return;
     text = text.slice(0, 1000); busy = true; ui.me(text); hist.push({ role: 'user', content: text }); const w = ui.wait(), my = run;
-    let answer = '';
+    let answer = '', extra = {};
     try {
-      const r = await fetch(BASE + 'support', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-10) }) });
-      const j = await r.json().catch(() => ({})); if (r.ok && j.reply) { answer = j.reply; if (my === run) hist.push({ role: 'assistant', content: j.reply }); } else if (r.status === 429) answer = t('Zu viele Nachrichten. Bitte später erneut versuchen.');
+      const r = await fetch(BASE + 'support', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-10), ...(tools?.account ? { account: tools.account() } : {}) }) });
+      const j = await r.json().catch(() => ({})); if (r.ok && j.reply) { answer = j.reply; extra = j; if (my === run) hist.push({ role: 'assistant', content: j.reply }); } else if (r.status === 429) answer = t('Zu viele Nachrichten. Bitte später erneut versuchen.');
     } catch (e) { /* Hinweis unten */ }
-    busy = false; w.remove(); if (my === run) ui.say(answer || t('Gerade nicht erreichbar. Schreiben Sie uns: contact@freeraconsulting.com'));
+    busy = false; w.remove(); if (my !== run) return; ui.say(answer || t('Gerade nicht erreichbar. Schreiben Sie uns: contact@freeraconsulting.com'));
+    if (tools?.links && Array.isArray(extra.open)) tools.links(ui, extra.open);
+    if (extra.human) team(text);
+  }
+  // Frage an das Team weitergeben: gleiches Postfach wie das Kontaktformular, erst nach Klick.
+  function team(question) {
+    const me = tools?.account ? tools.account() : {}, who = el('input', { value: me.name || '', maxLength: 120, required: true, autocomplete: 'name' }), mail = el('input', { type: 'email', value: me.email || '', maxLength: 200, required: true, autocomplete: 'email' }), area = el('textarea', { value: question, maxLength: 3000, required: true });
+    const go = el('button', { type: 'submit', className: 'go' }, t('Senden')), hint = el('p', {}, t('Unser Team antwortet Ihnen per E-Mail.'));
+    const f = el('form', { className: 'fa-card' }, el('h4', {}, icon('mail'), t('Frage an das Team senden')), hint, el('label', {}, t('Name'), who), el('label', {}, t('E-Mail'), mail), el('label', {}, t('Ihre Frage …'), area), el('div', { className: 'row' }, go));
+    f.onsubmit = async e => { e.preventDefault(); go.disabled = true;
+      try { const r = await fetch(BASE + 'contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: who.value, email: mail.value, message: '[Support] ' + area.value, lang: (document.documentElement.lang || 'de').slice(0, 2) }) }); if (!r.ok) throw Error(); f.remove(); ui.say(t('Danke, Ihre Frage ist angekommen. Wir antworten per E-Mail.')); }
+      catch { go.disabled = false; hint.textContent = t('Gerade nicht erreichbar. Schreiben Sie uns: contact@freeraconsulting.com'); } };
+    msgs.append(f); down();
   }
   function toggle(open) { box.hidden = !open; btn.setAttribute('aria-expanded', String(open)); if (open) { if (!started) { started = true; hello(); } if (matchMedia('(min-width:561px)').matches) input.focus(); } else btn.focus(); }
   const grow = () => { input.style.height = '42px'; input.style.height = Math.min(130, input.scrollHeight + 2) + 'px'; };
