@@ -9,13 +9,17 @@ function display(stats){
     [stats.interviews,msg('Einladungen','Interview invitations','Müsahibə dəvəti','Mülakat daveti','Приглашения')],
     [stats.invitingCompanies,msg('Einladende Firmen','Inviting companies','Dəvət edən şirkət','Davet eden şirket','Компании')],
     [stats.offers,msg('Angebote','Offers','İş təklifi','İş teklifi','Предложения')],
-    [stats.peopleHired,msg('Arbeitsaufnahmen','People hired','İşə başlayan şəxs','İşe başlayan','Трудоустроены')]
+    [stats.peopleHired,msg('Arbeitsaufnahmen','People hired','İşə başlayan şəxs','İşe başlayan','Трудоустроены')],
+    [stats.sent,msg('Versendete Bewerbungen','Applications sent','Göndərilmiş müraciət','Gönderilen başvuru','Отправлено откликов')],
+    [stats.consentCompanies,msg('Firmen mit Zustimmung','Companies that gave consent','Razılıq verən şirkət','Onay veren şirket','Компании, давшие согласие')],
+    [stats.medianInterviewDays,msg('Tage bis zur ersten Einladung (Median)','Median days to first interview','İlk müsahibəyə qədər median gün','İlk mülakata kadar medyan gün','Медиана дней до первого приглашения')],
+    [stats.applicationsPerInterview,msg('Bewerbungen je Einladung','Applications per interview','Bir müsahibəyə düşən müraciət','Mülakat başına başvuru','Откликов на одно приглашение')]
   ];
   host.replaceChildren();
   if(lines.some(([n])=>n>0)){
     host.append(make('h2',msg('Bestätigte Ergebnisse','Verified outcomes','Təsdiqlənmiş nəticələr','Doğrulanmış sonuçlar','Подтверждённые результаты')));
     const counts=make('div','');counts.className='impact-counts';
-    for(const [n,s] of lines){const item=make('div','');item.append(make('strong',n),make('span',s));counts.append(item);}
+    for(const [n,s] of lines.filter(([n])=>n>0)){const item=make('div','');item.append(make('strong',n),make('span',s));counts.append(item);}
     host.append(counts);
     for(const story of stats.stories.slice(0,6))host.append(make('p',[story.company,story.title,story.month].join(' · ')));
   }
@@ -23,7 +27,7 @@ function display(stats){
 }
 async function refresh(){
   let stats={};try{stats=await impact();}catch{/* Zahlen nicht erreichbar: nur die Bewertung zeigen */}
-  display({interviews:0,invitingCompanies:0,offers:0,peopleHired:0,stories:[],...stats});
+  display({stories:[],...stats});
 }
 if(host){
   refresh();
