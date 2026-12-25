@@ -340,6 +340,9 @@ const T = {
 'Senden hat nicht geklappt. Schreiben Sie uns: contact@freeraconsulting.com': ['Sending failed. Write to us: contact@freeraconsulting.com', 'Gönderilemedi. Bize yazın: contact@freeraconsulting.com', 'Göndərmək alınmadı. Bizə yazın: contact@freeraconsulting.com', 'Не удалось отправить. Напишите нам: contact@freeraconsulting.com'],
 // Navigation und Hero
 'Funktionen': ['Features', 'Özellikler', 'İmkanlar', 'Функции'],
+'Aus dem Ausland nach Deutschland': ['From abroad to Germany', 'Yurt dışından Almanya’ya', 'Xaricdən Almaniyaya', 'Из-за рубежа в Германию'],
+'Sie leben in Aserbaidschan oder einem anderen Land und suchen Arbeit oder eine Ausbildung in Deutschland? Freera prüft Ihr Profil und stellt Sie passenden Betrieben vor. Für Bewerber kostenlos, ohne Paket.': ['Do you live in Azerbaijan or another country and are looking for work or an apprenticeship in Germany? Freera checks your profile and introduces you to matching companies. Free for applicants, no plan needed.', 'Azerbaycan’da veya başka bir ülkede yaşıyor ve Almanya’da iş ya da Ausbildung mu arıyorsunuz? Freera profilinizi inceler ve sizi uygun işletmelere tanıtır. Başvuranlar için ücretsiz, paket gerekmez.', 'Azərbaycanda və ya başqa ölkədə yaşayırsınız, Almaniyada iş və ya Ausbildung axtarırsınız? Freera profilinizi yoxlayır və sizi uyğun şirkətlərə təqdim edir. Namizədlər üçün pulsuzdur, paket lazım deyil.', 'Вы живёте в Азербайджане или другой стране и ищете работу или Ausbildung в Германии? Freera проверяет ваш профиль и представляет вас подходящим компаниям. Для соискателей бесплатно, тариф не нужен.'],
+'Mehr erfahren und Profil anlegen': ['Learn more and create a profile', 'Daha fazla bilgi ve profil', 'Ətraflı bax və profil aç', 'Подробнее и создать профиль'],
 'Rundgang': ['Tour', 'Tur', 'Tanışlıq', 'Обзор'],
 'Preise': ['Pricing', 'Fiyatlar', 'Qiymətlər', 'Цены'],
 'Fragen': ['FAQ', 'SSS', 'Suallar', 'Вопросы'],
