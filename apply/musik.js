@@ -2,11 +2,12 @@
 // Musik auf der Startseite: Player mit Titelliste. Jeder Besuch beginnt mit dem nächsten Stück, Start erst nach dem ersten Klick (Browser erlauben Ton nicht früher).
 // Wer stoppt, hört beim nächsten Besuch nichts mehr, bis er selbst wieder startet. Beim Wechsel auf eine andere Seite läuft das Stück dort weiter (Cookie fa_ton). Die MP3 liegen nur im Website-Repository unter apply/musik/.
 (() => {
-  if (window.top !== window) return; // im Kabinett eingebettet: Musik gehört zur äußeren Seite
+  // Im Kabinett eingebettet: Musik gehört zur äußeren Seite. Ein Klick hier drin zählt dort aber als Start, sonst bliebe es im Dashboard still.
+  if (window.top !== window) { document.addEventListener('click', () => { try { if (parent.location.origin === location.origin) parent.dispatchEvent(new Event('fa-klick')); } catch {} }, { capture: true }); return; }
   const HERE = document.currentScript?.dataset || {}, BASE = HERE.base || '/apply/musik/', START = HERE.home || '/#musik';
   const DOM = /(^|\.)freeraconsulting\.com$/.test(location.hostname) ? ';domain=freeraconsulting.com' : '';
   function cookie(v, age) { document.cookie = `fa_ton=${v};path=/;max-age=${age};samesite=lax${DOM}${location.protocol === 'https:' ? ';secure' : ''}`; }
-  // Anmeldung, Registrierung, Kauf und Vertrag: hier bleibt es still, und danach fängt auch nichts von selbst wieder an
+  // Kauf und Vertrag: hier bleibt es still, und danach fängt auch nichts von selbst wieder an
   if ('still' in HERE) { const hush = () => { if (!/(?:^|; )fa_ton=aus/.test(document.cookie)) cookie('', 0); }; if (document.prerendering) document.addEventListener('prerenderingchange', hush); else hush(); return; }
   const K = 'Kevin MacLeod', BY = 'CC BY 4.0', L4 = 'https://creativecommons.org/licenses/by/4.0/';
   // Weitere Urheber (letzte Spalte)
@@ -119,8 +120,10 @@ finding-movement|Finding Movement|m|116|3ggrkonivnjkhmcpmqkcikuzpqmtjimfkhjiithb
   Object.assign(T.find(x => x.file === 'himalayan-atmosphere'), { lic: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/us/' });
   // Der große Player steht nur auf der Startseite. Auf allen anderen Seiten (auch im Konto unter app.freeraconsulting.com) spielt das laufende Stück im kleinen Player weiter.
   const home = document.getElementById('musik'), box = home || Object.assign(document.createElement('div'), { innerHTML: '<div class="player"><div class="mcover"><img alt=""><div class="now"><b></b><small></small></div></div><div class="keys"></div><div class="seek"><span class="t0"></span><div class="wave"></div><input type="range"><span class="t1"></span></div><div class="vol"><button></button><input type="range"></div><span class="sum"></span><ol class="tracks"></ol></div><div class="credits"><ul></ul></div>' });
-  const $ = s => box.querySelector(s), WORT = { 'Musik abspielen': ['Play music', 'Müziği çal', 'Musiqini oxut', 'Включить музыку'], 'Musik anhalten': ['Pause music', 'Müziği duraklat', 'Musiqini dayandır', 'Остановить музыку'], 'Nächstes Stück': ['Next track', 'Sonraki parça', 'Növbəti musiqi', 'Следующий трек'], 'Vorheriges Stück': ['Previous track', 'Önceki parça', 'Əvvəlki musiqi', 'Предыдущий трек'] },
-    t = s => { if (window.siteI18n) return siteI18n.t(s); const l = document.documentElement.lang; return l === 'de' || !WORT[s] ? s : WORT[s][Math.max(0, ['en', 'tr', 'az', 'ru'].indexOf(l))]; }, get = k => { try { return localStorage.getItem(k); } catch { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const $ = s => box.querySelector(s), WORT = { 'Musik abspielen': ['Play music', 'Müziği çal', 'Musiqini oxut', 'Включить музыку'], 'Musik anhalten': ['Pause music', 'Müziği duraklat', 'Musiqini dayandır', 'Остановить музыку'], 'Nächstes Stück': ['Next track', 'Sonraki parça', 'Növbəti musiqi', 'Следующий трек'], 'Vorheriges Stück': ['Previous track', 'Önceki parça', 'Əvvəlki musiqi', 'Предыдущий трек'],
+    'Musikrichtung': ['Music style', 'Müzik türü', 'Musiqi növü', 'Стиль музыки'], 'Alle Richtungen': ['All styles', 'Tüm türler', 'Bütün növlər', 'Все стили'], 'Jazz im Büro': ['Office jazz', 'Ofis cazı', 'Ofis cazı', 'Офисный джаз'], 'Winterjazz': ['Winter jazz', 'Kış cazı', 'Qış cazı', 'Зимний джаз'], 'Klassik & Piano': ['Classical & piano', 'Klasik ve piyano', 'Klassika və piano', 'Классика и фортепиано'], 'Handpan-Meditation': ['Handpan meditation', 'Handpan meditasyon', 'Handpan meditasiya', 'Ханг, медитация'], 'Meditation': ['Meditation', 'Meditasyon', 'Meditasiya', 'Медитация'], 'Motivation': ['Motivation', 'Motivasyon', 'Motivasiya', 'Мотивация'] },
+    DOCK = 'dock' in HERE, // Kabinett: fester Platz unten links, auch bevor etwas spielt
+    t = s => { const l = document.documentElement.lang, n = ['en', 'tr', 'az', 'ru'].indexOf(l); if (l === 'de') return s; if (WORT[s] && n >= 0) return WORT[s][n]; const x = window.siteI18n ? siteI18n.t(s) : s; return x === s && WORT[s] ? WORT[s][0] : x; }, get = k => { try { return localStorage.getItem(k); } catch { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; }, time = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   const ICON = { play: 'M7 4.5v15l12.5-7.5z', pause: 'M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z', next: 'M5 5v14l10-7zM16.5 5H19v14h-2.5z', prev: 'M19 5v14L9 12zM5 5h2.5v14H5z', loud: 'M4 9v6h4l5 4.5v-15L8 9z', mute: 'M4 9v6h4l5 4.5v-15L8 9z' };
   const LINE = { shuffle: 'M3 6h3.5c6 0 5 12 11 12H21M18 15l3 3-3 3M3 18h3.5c2 0 3.2-1.3 4.2-3M13.3 9c1-1.700 2.2-3 4.2-3H21M18 3l3 3-3 3', repeat: 'M4 11V9a3 3 0 0 1 3-3h12M16 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H5M8 21l-3-3 3-3', loud: 'M16 9a4.2 4.2 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11', mute: 'm16.5 9.5 5 5M21.5 9.5l-5 5' };
@@ -158,10 +161,11 @@ finding-movement|Finding Movement|m|116|3ggrkonivnjkhmcpmqkcikuzpqmtjimfkhjiithb
   // Kleiner Player, der beim Scrollen und auf allen anderen Seiten unten sichtbar bleibt. Stil hier, weil es customer.css nicht überall gibt
   const MINI = '#fa-musik{position:fixed;bottom:24px;inset-inline-start:22px;z-index:55;display:flex;align-items:center;gap:0;width:min(290px,calc(100vw - 118px));padding:5px;border-radius:14px;overflow:hidden;background:#0b2a30f2;color:#fff;box-shadow:0 14px 30px -12px #000b;border:1px solid #ffffff2e;font:650 13.5px/1.3 Inter,system-ui,sans-serif}#fa-musik[hidden]{display:none}#fa-musik a{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:0;color:#fff;text-decoration:none}#fa-musik img{flex:none;width:36px;height:36px;border-radius:8px}#fa-musik b{font:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#fa-musik button{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:40px;height:44px;cursor:pointer;border-radius:10px}#fa-musik button:hover{background:#ffffff1f}#fa-musik button:focus-visible,#fa-musik a:focus-visible{outline:2px solid #ffb596}#fa-musik button[data-m=play]{width:38px;height:38px;margin:3px 2px;border-radius:50%;background:#ff7745;color:#10282d}#fa-musik button[data-m=play]:hover{background:#ff9367}#fa-musik svg{display:block;width:20px;height:20px;fill:currentColor;stroke:none}#fa-musik u{position:absolute;left:0;bottom:0;height:2px;width:var(--p,0%);background:#ff7745}'
     + (home ? '' : '#fa-musik{inset-inline:auto 200px;width:auto}#fa-musik b,#fa-musik [data-m=prev]{display:none}#fa-musik a{padding-inline-end:4px}body:has(#assistant.on) #fa-musik{bottom:128px}')
+    + (DOCK ? '@media(min-width:1001px){#fa-musik.dock{inset-inline:12px auto;bottom:12px!important;width:228px;flex-wrap:wrap;justify-content:center;padding:9px 9px 11px}#fa-musik.dock a{flex:1 0 100%;padding:0}#fa-musik.dock b,#fa-musik.dock [data-m=prev]{display:block}#fa-musik.dock [data-m=prev]{display:grid}#fa-musik.dock select{flex:1;min-width:0;height:34px;margin-inline-start:5px;padding:0 6px;border:1px solid #ffffff3d;border-radius:9px;background:#153b43;color:#fff;font:600 12.5px Inter,system-ui,sans-serif}#fa-musik.dock button{width:34px;height:38px}.musik-dock aside:has(>nav){padding-bottom:128px!important}}@media(min-width:1001px) and (max-width:1160px){#fa-musik.dock{inset-inline-start:8px;width:179px}#fa-musik.dock select{flex:1 0 100%;margin:4px 0 0}.musik-dock aside:has(>nav){padding-bottom:166px!important}}@media(max-width:1000px){#fa-musik.dock{bottom:80px!important}#fa-musik.dock select{display:none}}' : '')
     + '@media(max-width:900px){#fa-musik{bottom:16px;inset-inline:12px auto;' + (home ? 'width:calc(100vw - 96px)' : '') + '}#fa-musik [data-m=prev]{display:none}}@media print{#fa-musik{display:none}}';
   const mini = el('div', { id: 'fa-musik', hidden: true }), mk = {}; mini.append(el('a', { href: home ? '#musik' : START }, el('img', { alt: '', width: 42, height: 42 }), el('b')));
-  for (const k of ['prev', 'play', 'next']) { mk[k] = key(k); mk[k].dataset.m = k; mini.append(mk[k]); } mini.append(el('u')); document.head.append(el('style', { textContent: MINI })); document.body.append(mini);
-  let seen = false; const place = () => { mini.hidden = seen || !audio.src; };
+  for (const k of ['prev', 'play', 'next']) { mk[k] = key(k); mk[k].dataset.m = k; mini.append(mk[k]); } const style = DOCK && mini.appendChild(el('select')); if (DOCK) mini.className = 'dock'; mini.append(el('u')); document.head.append(el('style', { textContent: MINI })); document.body.append(mini);
+  let seen = false; const wide = window.matchMedia('(min-width:1001px)'), place = () => { mini.hidden = seen || (!audio.src && !(DOCK && wide.matches)); document.documentElement.classList.toggle('musik-dock', DOCK && !mini.hidden); }; if (DOCK) wide.addEventListener('change', place);
   if (home && window.IntersectionObserver) new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; place(); }, { threshold: 0.95 }).observe($('.player'));
 
   // Landschaft hinter dem Player, passend zum Genre des laufenden Stücks. Video erst, wenn der Bereich in der Nähe ist; bei Datensparen oder wenig Bewegung nur das Standbild
@@ -190,6 +194,7 @@ finding-movement|Finding Movement|m|116|3ggrkonivnjkhmcpmqkcikuzpqmtjimfkhjiithb
     seek.max = x.sec;
     const label = { shuffle: 'Zufällige Reihenfolge', prev: 'Vorheriges Stück', play: on ? 'Musik anhalten' : 'Musik abspielen', next: 'Nächstes Stück', repeat: 'Stück wiederholen' };
     for (const set of [keys, mk]) for (const [k, b] of Object.entries(set)) { b.setAttribute('aria-label', t(label[k])); b.title = t(label[k]); if (k === 'play') b.innerHTML = icon(on ? 'pause' : 'play'); }
+    if (style) { if (style.dataset.l !== document.documentElement.lang) { style.dataset.l = document.documentElement.lang; style.setAttribute('aria-label', t('Musikrichtung')); style.replaceChildren(...[['', 'Alle Richtungen'], ...Object.entries(KIND)].map(([v, n]) => el('option', { value: v, textContent: t(n) }))); } style.value = mood; }
     keys.shuffle.setAttribute('aria-pressed', String(shuffle)); keys.repeat.setAttribute('aria-pressed', String(repeat));
     loud.value = vol * 100; loud.style.setProperty('--v', vol * 100 + '%'); mute.innerHTML = icon(vol ? 'loud' : 'mute'); mute.setAttribute('aria-label', t('Ton an oder aus'));
     for (const b of box.querySelectorAll('[data-mood]')) b.setAttribute('aria-pressed', String(b.dataset.mood === mood));
@@ -203,10 +208,12 @@ finding-movement|Finding Movement|m|116|3ggrkonivnjkhmcpmqkcikuzpqmtjimfkhjiithb
   // ---------- Steuerung ----------
   // from: Lautstärke, bei der die vorige Seite aufgehört hat
   const rise = (sec, from = 0) => { clearInterval(fade); const t0 = Date.now(), a = Math.min(vol, Math.max(0.005, from)); audio.volume = a; fade = setInterval(() => { const p = Math.min(1, (Date.now() - t0) / 1000 / sec); audio.volume = a + (vol - a) * p * p; if (p === 1) clearInterval(fade); }, 40); };
+  // Lief auf der vorigen Seite Musik, der Browser verlangt hier aber erst eine Eingabe: mit dem ersten Tastendruck oder Klick geht es weiter, egal wo
+  let held = false; const WAKE = ['mousedown', 'touchend', 'keydown'], wake = e => { if (box.contains(e.target) || mini.contains(e.target)) return; if (held) { drop(); play(1.2, vol); } }, drop = () => { held = false; for (const k of WAKE) document.removeEventListener(k, wake, true); }, hold = () => { if (held) return; held = true; for (const k of WAKE) document.addEventListener(k, wake, true); };
   let warm = null; // Stück, das eine im Voraus geladene Seite schon im Speicher hat
   const load = () => { const f = T[at].file, src = warm?.file === f ? warm.url : BASE + f + '.mp3'; if (audio.dataset.file !== f) { audio.dataset.file = f; audio.src = src; } };
-  async function play(sec = 1.2, from) { if (read()?.aus) cookie('', 0); load(); rise(sec, from); try { await audio.play(); fails = 0; beat(); } catch (e) { if (e.name === 'NotAllowedError') arm(); } paint(); }
-  function go(i, back) { if (!back && i !== at) trail = [...trail, at].slice(-60); at = i; jump = 0; put('fa-musik-nr', at + 1); const p = play(); reveal(); return p; }
+  async function play(sec = 1.2, from) { if (read()?.aus) cookie('', 0); load(); rise(sec, from); try { await audio.play(); fails = 0; beat(); } catch (e) { if (e.name === 'NotAllowedError') from === undefined ? arm() : hold(); } paint(); }
+  function go(i, back) { if (!back && i !== at) trail = [...trail, at].slice(-60); at = i; jump = 0; put('fa-musik-nr', at + 1); const p = play(); paint(); reveal(); return p; }
   const pool = () => T.map((_, i) => i).filter(i => !mood || T[i].mood === mood);
   function next() { const l = pool(); if (shuffle) { const rest = l.filter(i => i !== at && !trail.slice(-Math.floor(l.length / 2)).includes(i)); return go(rest[Math.floor(Math.random() * rest.length)] ?? l[0]); } return go(l.find(i => i > at) ?? l[0]); }
   function prev() { if ((audio.readyState ? audio.currentTime : jump) > 3) { move(0); return audio.paused ? play() : 0; } const l = pool(); return trail.length ? go(trail.pop(), true) : go([...l].reverse().find(i => i < at) ?? l[l.length - 1], true); }
@@ -214,11 +221,13 @@ finding-movement|Finding Movement|m|116|3ggrkonivnjkhmcpmqkcikuzpqmtjimfkhjiithb
   const setVol = v => { clearInterval(fade); vol = v; audio.volume = v; put('fa-musik-laut', v); loud.value = v * 100; loud.style.setProperty('--v', v * 100 + '%'); mute.innerHTML = icon(v ? 'loud' : 'mute'); };
   audio.onloadedmetadata = () => { if (jump) { audio.currentTime = jump; jump = 0; } }; audio.ontimeupdate = tick; audio.onplay = audio.onpause = paint;
   audio.onended = () => repeat ? (move(0), play()) : next(); audio.onerror = () => { if (audio.src && ++fails < 4) next(); else paint(); };
+  const choose = m => { mood = m; list.scrollTop = 0; const l = pool(); if (!mood || (T[at].mood === mood && !audio.paused)) return paint(); put('fa-musik', 'an'); trail = [...trail, at].slice(-60); at = l[Math.floor(Math.random() * l.length)]; paint(); return go(at); }; // Genre gewählt: ein Stück daraus läuft sofort
+  if (style) style.onchange = () => { disarm(); choose(style.value); };
   const act = e => {
     const b = e.target.closest('[data-m],[data-mood],[data-track]'); if (!b) return; const m = b.dataset.m; disarm();
     if (m === 'shuffle') { shuffle = !shuffle; put('fa-musik-misch', shuffle ? '1' : '0'); return paint(); }
     if (m === 'repeat') { repeat = !repeat; put('fa-musik-wdh', repeat ? '1' : '0'); return paint(); }
-    if (b.dataset.mood !== undefined) { mood = b.dataset.mood; list.scrollTop = 0; const l = pool(); if (!mood || (T[at].mood === mood && !audio.paused)) return paint(); put('fa-musik', 'an'); trail = [...trail, at].slice(-60); at = l[Math.floor(Math.random() * l.length)]; paint(); return go(at); } // Genre gewählt: ein Stück daraus läuft sofort
+    if (b.dataset.mood !== undefined) return choose(b.dataset.mood);
     const same = b.dataset.track !== undefined && +b.dataset.track === at;
     if ((m === 'play' || same) && !audio.paused) { put('fa-musik', 'aus'); cookie('aus', 31536000); return audio.pause(); }
     put('fa-musik', 'an'); if (m === 'next') next(); else if (m === 'prev') prev(); else if (m === 'play' || same) play(); else go(+b.dataset.track);
@@ -233,7 +242,7 @@ finding-movement|Finding Movement|m|116|3ggrkonivnjkhmcpmqkcikuzpqmtjimfkhjiithb
   // Cookie statt localStorage, weil Website und Konto verschiedene Adressen haben. Inhalt: Tab.Datei.Stelle.Lautstärke.verlassen.Zeit.Pegel – kein Bezug zur Person, nach einer Minute weg. Nur wer stoppt, bekommt „aus“ für ein Jahr, damit es aus bleibt
   const ME = Math.random().toString(36).slice(2, 8);
   function read() { const m = /(?:^|; )fa_ton=([^;]*)/.exec(document.cookie), [id, file, pos, v, left, time, now] = (m ? m[1] : '').split('.'); return !m ? null : id === 'aus' ? { aus: true } : { id, i: T.findIndex(x => x.file === file), pos: (+pos || 0) / 1000, now: (+now || 0) / 1000, vol: +v / 100, left: left === '1', age: Date.now() - time }; }
-  function beat(left = 0) { if (audio.paused || !audio.readyState) return; cookie([ME, T[at].file, Math.round(audio.currentTime * 1000), Math.round(vol * 100), left, Date.now(), Math.round(audio.volume * 1000)].join('.'), 60); }
+  function beat(left = 0) { if (!(held && left) && (audio.paused || !audio.readyState)) return; cookie([ME, T[at].file, Math.round((held ? jump || audio.currentTime : audio.currentTime) * 1000), Math.round(vol * 100), left, Date.now(), Math.round((held ? vol : audio.volume) * 1000)].join('.'), 60); }
   // Startet in einem anderen Tab Musik, wird es hier still
   const busy = () => !!document.querySelector('#wizard:not([hidden])'); // Einrichtung im Arbeitsbereich: still
   setInterval(() => { if (audio.paused) return; if (busy()) { audio.pause(); return cookie('', 0); } const c = read(); if (c && (c.aus || (c.id !== ME && !c.left && c.age < 5000))) return audio.pause(); beat(); }, 2000);
@@ -256,10 +265,11 @@ finding-movement|Finding Movement|m|116|3ggrkonivnjkhmcpmqkcikuzpqmtjimfkhjiithb
   window.addEventListener('pageshow', e => { if (e.persisted) follow(); });
   // Start beim ersten Klick, aber nicht bei Links, die von der Seite wegführen
   const first = e => { if (box.contains(e.target) || mini.contains(e.target)) return; const a = e.target.closest?.('a[href]'); if (a && !(a.getAttribute('href') || '').startsWith('#')) return; if (e.target.closest?.('input,textarea,select,label,#preise')) return; disarm(); vol = Math.min(vol, QUIET); play(SLOW); };
-  const arm = () => document.addEventListener('click', first), disarm = () => document.removeEventListener('click', first);
+  const inside = () => { disarm(); vol = Math.min(vol, QUIET); play(SLOW); };
+  const arm = () => { document.addEventListener('click', first); window.addEventListener('fa-klick', inside); }, disarm = () => { drop(); document.removeEventListener('click', first); window.removeEventListener('fa-klick', inside); };
   // Von selbst nur am Computer. Auf Handy und Tablet startet Musik ausschließlich über den Player
   const touch = navigator.userAgentData?.mobile || window.matchMedia?.('(pointer:coarse)').matches || window.innerWidth < 700;
-  const start = () => { if (home && !touch && get('fa-musik') !== 'aus' && !read()?.aus && !navigator.connection?.saveData) arm(); };
+  const start = () => { if ((home || ('start' in HERE && DOM)) && !touch && !busy() && get('fa-musik') !== 'aus' && !read()?.aus && !navigator.connection?.saveData) arm(); };
   for (const x of T) $('.credits ul').append(el('li', { textContent: `„${x.title}“ – ${x.by}, ${x.lic}` }));
   if (window.siteI18n) siteI18n.onChange(paint); paint(); if (document.prerendering) ready(); else { start(); follow(); } list.scrollTop = Math.max(0, T[at].row.offsetTop - list.offsetTop - 60);
 })();
