@@ -11,7 +11,7 @@
     start:'Konto erstellen|Create account|Hesab yarat|Hesap oluştur|Создать аккаунт',
     note:'Konto kostenlos · Pakete ab 29 € im Monat, monatlich kündbar|Free account · plans from €29 a month, cancel monthly|Hesab pulsuz · paketlər ayda 29 €-dan. Abunəliyi hər ay ləğv edə bilərsiniz (hesablaşma ayının sonuna 2 həftə qalmış)|Hesap ücretsiz · paketler ayda 29 €’dan, aylık iptal|Аккаунт бесплатный · пакеты от 29 € в месяц, отмена помесячно',
     jobs:'Stellen|Jobs|Elanlar|İlanlar|Вакансии',
-    firms:'Für Unternehmen|For companies|Şirkətlər üçün|Şirketler için|Для компаний'
+    firms:'Stelle veröffentlichen|Post a job|İş elanı yerləşdir|İş ilanı ver|Разместить вакансию'
   };
   const langs=['de','en','az','tr','ru'];
   // Weitere Sprachen: Übersetzung vom Server über den deutschen Text (i18n.js)
